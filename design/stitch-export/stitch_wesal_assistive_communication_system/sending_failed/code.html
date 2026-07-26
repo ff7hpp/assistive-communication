@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>فشل إرسال الطلب</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#fcfcfe",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-primary": "#adc6ff",
+                        "outline": "#727785",
+                        "inverse-surface": "#27313f",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-dim": "#d0dbed",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2170e4",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#737577",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fea619",
+                        "surface-variant": "#d9e3f6",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0058be",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface-variant": "#424754",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "tertiary-fixed": "#e1e2e4",
+                        "surface-tint": "#005ac2",
+                        "on-background": "#121c2a",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container-high": "#dee9fc",
+                        "secondary": "#855300",
+                        "on-primary-container": "#fefcff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d8e2ff",
+                        "outline-variant": "#c2c6d6",
+                        "tertiary": "#5a5c5e",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#684000",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#121c2a",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "4xl": "2rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "touch-target-min": "96px",
+                        "stack-gap": "16px",
+                        "gutter": "24px",
+                        "margin-tablet": "40px",
+                        "grid-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Noto Sans Arabic"],
+                        "headline-sm": ["Noto Sans Arabic"],
+                        "headline-md-mobile": ["Noto Sans Arabic"],
+                        "headline-lg": ["Noto Sans Arabic"],
+                        "body-md": ["Noto Sans Arabic"],
+                        "body-lg": ["Noto Sans Arabic"],
+                        "headline-md": ["Noto Sans Arabic"],
+                        "headline-lg-mobile": ["Noto Sans Arabic"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "60px", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @keyframes subtlePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .icon-pulse {
+            animation: subtlePulse 3s ease-in-out infinite;
+        }
+        /* Custom styles based on design system guidance for patient buttons */
+        .patient-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 20px -4px rgba(0,0,0,0.15);
+        }
+        .patient-button:active {
+            box-shadow: none;
+            box-shadow: inset 0 0 0 2px var(--tw-shadow-color);
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-tablet">
+<!-- Patient Interface - Safe fluid grid container -->
+<main class="w-full max-w-4xl flex flex-col items-center justify-center gap-12 bg-surface-container-lowest rounded-[2.5rem] p-8 md:p-16 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.05)] text-center">
+<!-- Error Graphic Area -->
+<div class="flex flex-col items-center gap-8 w-full max-w-2xl">
+<!-- Large Error Icon Container -->
+<div class="w-40 h-40 md:w-48 md:h-48 rounded-[3rem] bg-error-container flex items-center justify-center icon-pulse">
+<span class="material-symbols-outlined text-[80px] md:text-[100px] text-on-error-container" data-icon="wifi_off" style="font-variation-settings: 'FILL' 0, 'wght' 300;">
+                    wifi_off
+                </span>
+</div>
+<!-- Text Content Area -->
+<div class="flex flex-col gap-4">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-error">
+                    لم يتم إرسال الطلب
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">
+                    تحقق من اتصال الإنترنت وحاول مرة أخرى. يرجى التأكد من أن جهازك متصل بالشبكة.
+                </p>
+</div>
+</div>
+<!-- Large Touch Target Actions (Min 96px height for patients) -->
+<div class="flex flex-col sm:flex-row gap-gutter w-full max-w-3xl mt-4">
+<!-- Primary Action: Retry -->
+<button class="patient-button shadow-primary/30 flex-1 min-h-[96px] bg-primary text-on-primary rounded-3xl flex items-center justify-center gap-4 group">
+<span class="material-symbols-outlined text-4xl group-active:scale-90 transition-transform" data-icon="refresh" data-weight="fill">
+                    refresh
+                </span>
+<span class="font-headline-md-mobile text-headline-md-mobile">
+                    إعادة المحاولة
+                </span>
+</button>
+<!-- Secondary Action: Go Back -->
+<button class="patient-button shadow-outline-variant/30 flex-1 min-h-[96px] bg-surface-variant text-on-surface-variant rounded-3xl flex items-center justify-center gap-4 group">
+<span class="material-symbols-outlined text-4xl group-active:scale-90 transition-transform" data-icon="arrow_back">
+                    arrow_back
+                </span>
+<span class="font-headline-md-mobile text-headline-md-mobile">
+                    العودة
+                </span>
+</button>
+</div>
+</main>
+<script>
+        // Ensure material symbols script matches data-icons if dynamically updated later
+        document.querySelectorAll('[data-icon]').forEach(el => {
+            el.textContent = el.getAttribute('data-icon');
+            if (el.getAttribute('data-weight') === 'fill') {
+                let currentStyle = el.getAttribute('style') || '';
+                el.setAttribute('style', currentStyle + "font-variation-settings: 'FILL' 1;");
+            }
+        });
+    </script>
+</body></html>

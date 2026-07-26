@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وصال - الطلبات</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#fcfcfe",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-primary": "#adc6ff",
+                        "outline": "#727785",
+                        "inverse-surface": "#27313f",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-dim": "#d0dbed",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2170e4",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#737577",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fea619",
+                        "surface-variant": "#d9e3f6",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0058be",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface-variant": "#424754",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "tertiary-fixed": "#e1e2e4",
+                        "surface-tint": "#005ac2",
+                        "on-background": "#121c2a",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container-high": "#dee9fc",
+                        "secondary": "#855300",
+                        "on-primary-container": "#fefcff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d8e2ff",
+                        "outline-variant": "#c2c6d6",
+                        "tertiary": "#5a5c5e",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#684000",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#121c2a",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "touch-target-min": "96px",
+                        "stack-gap": "16px",
+                        "gutter": "24px",
+                        "margin-tablet": "40px",
+                        "grid-gap": "24px",
+                        "safe": "env(safe-area-inset-bottom)"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Noto Sans Arabic", "sans-serif"],
+                        "headline-sm": ["Noto Sans Arabic", "sans-serif"],
+                        "headline-md-mobile": ["Noto Sans Arabic", "sans-serif"],
+                        "headline-lg": ["Noto Sans Arabic", "sans-serif"],
+                        "body-md": ["Noto Sans Arabic", "sans-serif"],
+                        "body-lg": ["Noto Sans Arabic", "sans-serif"],
+                        "headline-md": ["Noto Sans Arabic", "sans-serif"],
+                        "headline-lg-mobile": ["Noto Sans Arabic", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "60px", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Noto Sans Arabic', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        
+        /* Hide scrollbar for tabs */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-40">
+<div class="flex flex-row-reverse justify-between items-center px-margin-mobile w-full h-16">
+<span class="font-headline-md-mobile text-headline-md-mobile text-primary dark:text-inverse-primary">وصال</span>
+<button aria-label="Signal" class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-surface-variant dark:hover:bg-on-surface-variant/10 transition-colors text-primary dark:text-inverse-primary">
+<span class="material-symbols-outlined">signal_cellular_alt</span>
+</button>
+</div>
+</header>
+<main class="w-full max-w-lg mx-auto">
+<!-- Tabs -->
+<div class="w-full px-margin-mobile pt-4 pb-2 bg-background sticky top-16 z-30 shadow-sm border-b border-outline-variant/30">
+<div class="flex gap-2 overflow-x-auto no-scrollbar">
+<button class="px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg whitespace-nowrap transition-transform duration-150 scale-95 font-bold shadow-sm ring-1 ring-primary-container">الكل</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-variant/50 transition-colors border border-outline-variant/50">جديدة</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-variant/50 transition-colors border border-outline-variant/50">قيد التنفيذ</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-lg text-label-lg whitespace-nowrap hover:bg-surface-variant/50 transition-colors border border-outline-variant/50">مكتملة</button>
+</div>
+</div>
+<!-- Request List -->
+<div class="flex flex-col gap-4 p-margin-mobile">
+<!-- Card 1: New -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined filled">water_drop</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">أحمد عبد الله</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">طلب مساعدة - ماء</p>
+</div>
+</div>
+<div class="text-left">
+<span class="font-label-lg text-label-lg text-on-surface-variant">منذ ٢ دقيقة</span>
+<div class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full bg-error/10 text-error font-label-lg text-label-lg border border-error/20">
+                            جديد
+                        </div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/30 flex justify-end">
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-primary-fixed-variant transition-colors min-w-[96px]">قبول الطلب</button>
+</div>
+</div>
+<!-- Card 2: In Progress -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-secondary-container"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined filled">assist_walker</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">فاطمة علي</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">طلب مساعدة - حركة</p>
+</div>
+</div>
+<div class="text-left">
+<span class="font-label-lg text-label-lg text-on-surface-variant">منذ ١٥ دقيقة</span>
+<div class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-lg text-label-lg border border-secondary-container/30">
+                            قيد التنفيذ
+                        </div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/30 flex justify-end gap-3">
+<button class="px-6 py-2 bg-surface text-primary border border-primary rounded-lg font-label-lg text-label-lg hover:bg-surface-variant transition-colors min-w-[96px]">إلغاء</button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-primary-fixed-variant transition-colors min-w-[96px]">إكتمال</button>
+</div>
+</div>
+<!-- Card 3: New (Low Priority) -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined filled">tv</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">محمد سعيد</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">طلب عام - تلفاز</p>
+</div>
+</div>
+<div class="text-left">
+<span class="font-label-lg text-label-lg text-on-surface-variant">منذ ٣٠ دقيقة</span>
+<div class="mt-1 inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-lg text-label-lg border border-primary/20">
+                            جديد
+                        </div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/30 flex justify-end">
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg hover:bg-primary-fixed-variant transition-colors min-w-[96px]">قبول الطلب</button>
+</div>
+</div>
+<!-- Card 4: Completed -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/50 opacity-80 relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-outline"></div>
+<div class="flex justify-between items-start mb-1">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined">medication</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-through decoration-outline">نورة سالم</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">تذكير بالدواء</p>
+</div>
+</div>
+<div class="text-left">
+<span class="font-label-lg text-label-lg text-outline">منذ ساعتين</span>
+<div class="mt-1 inline-flex items-center gap-1 text-tertiary font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                            مكتمل
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container dark:bg-inverse-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] shadow-lg docked full-width bottom-0 rounded-t-xl fixed left-0 w-full z-50 flex flex-row-reverse justify-around items-center h-20 px-2 pb-safe md:hidden">
+<!-- Active Tab: الطلبات -->
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-2xl px-6 py-1 scale-90 transition-all duration-200">
+<span class="material-symbols-outlined filled">quick_reference</span>
+<span class="font-label-lg text-label-lg mt-1">الطلبات</span>
+</button>
+<!-- Inactive Tab: المرضى -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-6 py-1 hover:bg-surface-variant/20 transition-colors rounded-2xl">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-lg text-label-lg mt-1">المرضى</span>
+</button>
+<!-- Inactive Tab: الإشعارات -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-6 py-1 hover:bg-surface-variant/20 transition-colors rounded-2xl relative">
+<span class="absolute top-1 right-5 w-2.5 h-2.5 bg-error rounded-full"></span>
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-lg text-label-lg mt-1">الإشعارات</span>
+</button>
+<!-- Inactive Tab: الإعدادات -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-6 py-1 hover:bg-surface-variant/20 transition-colors rounded-2xl">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg text-label-lg mt-1">الإعدادات</span>
+</button>
+</nav>
+</body></html>

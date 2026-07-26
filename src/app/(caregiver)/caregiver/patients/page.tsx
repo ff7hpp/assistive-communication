@@ -1,0 +1,56 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import {
+  CaregiverShell,
+} from "@/components/caregiver/caregiver-shell";
+import {
+  CollectionState,
+  type CollectionPreview,
+} from "@/components/caregiver/collection-state";
+import { PatientProfileCard } from "@/components/caregiver/patient-profile-card";
+import { MaterialIcon } from "@/components/ui/material-icon";
+import { patients } from "@/data/mock-data";
+
+export const metadata: Metadata = {
+  title: "المرضى المرتبطون",
+};
+
+const states = new Set(["loading", "empty", "error", "offline"]);
+
+export default async function CaregiverPatientsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ state?: string }>;
+}) {
+  const { state: requestedState } = await searchParams;
+  const state = states.has(requestedState ?? "")
+    ? (requestedState as CollectionPreview)
+    : undefined;
+  const hideList = state === "loading" || state === "empty" || state === "error";
+
+  return (
+    <CaregiverShell active="patients" title="قائمة المرضى">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-3xl font-bold">قائمة المرضى</h2>
+          <p className="mt-1 text-muted">تابع حالة الأشخاص المرتبطين بحسابك.</p>
+        </div>
+        <Link
+          href="/caregiver/pair"
+          className="flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 font-bold text-on-primary"
+        >
+          <MaterialIcon name="add" />
+          إضافة مريض
+        </Link>
+      </header>
+      <CollectionState state={state} emptyTitle="لا يوجد مرضى حالياً" />
+      {!hideList ? (
+        <section className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {patients.map((patient) => (
+            <PatientProfileCard key={patient.id} patient={patient} />
+          ))}
+        </section>
+      ) : null}
+    </CaregiverShell>
+  );
+}

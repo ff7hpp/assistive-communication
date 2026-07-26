@@ -1,0 +1,44 @@
+# Phase 1 Implementation Plan
+
+## Outcome
+
+Recreate the approved Arabic Stitch interface as a responsive, accessible
+Next.js App Router application using typed mock data only.
+
+## Boundaries
+
+- No Firebase, OneSignal, API routes, authentication, databases, IndexedDB,
+  service workers, or backend behavior.
+- Preserve `/design` byte-for-byte.
+- Use exact six canonical patient requests.
+- Do not claim visual parity without opening the rendered screen.
+
+## Implementation order
+
+1. Capture design inventory, conflicts, routes, components, and durable rules.
+2. Add local Arabic font, approved icon implementation, tests, and scripts.
+3. Build semantic CSS tokens, typed domain models, and mock data.
+4. Build reusable UI/shared components.
+5. Implement patient routes and one-tap simulated request states.
+6. Implement caregiver shells, forms, dashboards, lists, details, and states.
+7. Add component tests and Playwright route/state smoke tests.
+8. Run lint, typecheck, component tests, Playwright tests, and production build.
+9. Capture required viewport screenshots and compare against Stitch references.
+10. Review diff, fix required findings, and create the authorized commit.
+
+## Checkpoints
+
+- Foundation: typecheck and lint pass after shared components.
+- Patient: 1280×800 and 800×1280 grids fit without scrolling.
+- Caregiver: 360×800, 412×915, and 1440×900 layouts render without overflow.
+- Final: all required routes return 200, console stays clean, screenshots exist,
+  automated checks pass, and `/design` hashes remain unchanged.
+
+## Risks and mitigations
+
+- Missing source screenshots: document them and compare against HTML structure.
+- Conflicting token docs: follow authority order in `AGENTS.md`.
+- Arabic copy drift: import canonical request constants everywhere.
+- Large client bundle: keep route pages and noninteractive UI as Server
+  Components; isolate interaction.
+- External asset failure: bundle fonts/icons locally; no runtime design CDN.

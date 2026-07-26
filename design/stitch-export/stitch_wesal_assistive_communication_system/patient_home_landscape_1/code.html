@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وصال - لوحة المريض</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#004395",
+                      "inverse-surface": "#27313f",
+                      "tertiary-fixed": "#e1e2e4",
+                      "outline-variant": "#c2c6d6",
+                      "surface-variant": "#d9e3f6",
+                      "secondary-fixed": "#ffddb8",
+                      "tertiary": "#5a5c5e",
+                      "tertiary-container": "#737577",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container": "#e6eeff",
+                      "on-surface-variant": "#424754",
+                      "on-primary": "#ffffff",
+                      "on-background": "#121c2a",
+                      "secondary": "#855300",
+                      "surface-bright": "#f8f9ff",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#fea619",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "surface-container-highest": "#d9e3f6",
+                      "primary": "#0058be",
+                      "inverse-on-surface": "#eaf1ff",
+                      "inverse-primary": "#adc6ff",
+                      "primary-fixed": "#d8e2ff",
+                      "tertiary-fixed-dim": "#c5c6c8",
+                      "outline": "#727785",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#fefcff",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-primary-fixed": "#001a42",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#d0dbed",
+                      "on-tertiary-container": "#fcfcfe",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#dee9fc",
+                      "primary-container": "#2170e4",
+                      "on-secondary-fixed": "#2a1700",
+                      "on-surface": "#121c2a",
+                      "surface-tint": "#005ac2",
+                      "surface": "#f8f9ff",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9ff",
+                      "on-secondary-container": "#684000",
+                      "secondary-fixed-dim": "#ffb95f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-gap": "16px",
+                      "margin-mobile": "16px",
+                      "touch-target-min": "96px",
+                      "gutter": "24px",
+                      "grid-gap": "24px",
+                      "margin-tablet": "40px"
+              },
+              "fontFamily": {
+                      "headline-md-mobile": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-sm": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-md": [
+                              "Noto Sans Arabic"
+                      ],
+                      "body-md": [
+                              "Noto Sans Arabic"
+                      ],
+                      "label-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "body-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-lg-mobile": [
+                              "Noto Sans Arabic"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        .patient-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        
+        .patient-card:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+        
+        .patient-card:active::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 2px solid rgba(0,0,0,0.1) inset;
+            pointer-events: none;
+        }
+
+        /* Semantic colors explicitly requested */
+        .card-water { background-color: rgba(33, 112, 228, 0.05); border-top: 4px solid #2170e4; }
+        .card-food { background-color: rgba(254, 166, 25, 0.05); border-top: 4px solid #fea619; }
+        .card-bathroom { background-color: rgba(147, 51, 234, 0.05); border-top: 4px solid #9333ea; }
+        .card-pain { background-color: rgba(186, 26, 26, 0.05); border-top: 4px solid #ba1a1a; }
+        .card-help { background-color: rgba(245, 158, 11, 0.05); border-top: 4px solid #f59e0b; }
+        .card-come { background-color: rgba(16, 185, 129, 0.05); border-top: 4px solid #10b981; }
+
+        .pulse-green {
+            animation: pulse-bg 2s infinite;
+        }
+
+        @keyframes pulse-bg {
+            0% { background-color: rgba(16, 185, 129, 0.1); }
+            50% { background-color: rgba(16, 185, 129, 0.2); }
+            100% { background-color: rgba(16, 185, 129, 0.1); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex flex-col font-body-md">
+<!-- Top Bar -->
+<header class="flex justify-between items-center px-margin-tablet py-stack-gap border-b border-surface-container-high bg-surface-lowest shrink-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">مرحباً، أحمد</h1>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container px-6 py-3 rounded-full pulse-green">
+<span class="material-symbols-outlined text-green-600" data-weight="fill" style="font-variation-settings: 'FILL' 1;">wifi</span>
+<span class="font-label-lg text-label-lg text-green-700">متصل بالرعاية</span>
+</div>
+</header>
+<!-- Main Grid Canvas -->
+<main class="flex-1 p-margin-tablet">
+<div class="grid grid-cols-3 grid-rows-2 gap-grid-gap h-full">
+<!-- Water Card -->
+<button aria-label="أريد ماء" class="patient-card card-water rounded-[32px] p-8 flex flex-col items-center justify-center gap-6 relative">
+<span class="material-symbols-outlined text-[80px] text-primary" style="font-variation-settings: 'FILL' 0;">water_drop</span>
+<div class="text-center space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">ماء</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">أريد ماء من فضلك</p>
+</div>
+</button>
+<!-- Food Card -->
+<button aria-label="أريد طعام" class="patient-card card-food rounded-[32px] p-8 flex flex-col items-center justify-center gap-6 relative">
+<span class="material-symbols-outlined text-[80px] text-[#fea619]" style="font-variation-settings: 'FILL' 0;">restaurant</span>
+<div class="text-center space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">طعام</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">أريد أن آكل</p>
+</div>
+</button>
+<!-- Bathroom Card -->
+<button aria-label="أريد الحمام" class="patient-card card-bathroom rounded-[32px] p-8 flex flex-col items-center justify-center gap-6 relative">
+<span class="material-symbols-outlined text-[80px] text-[#9333ea]" style="font-variation-settings: 'FILL' 0;">wc</span>
+<div class="text-center space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">الحمام</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">أريد الذهاب إلى الحمام</p>
+</div>
+</button>
+<!-- Pain Card -->
+<button aria-label="أشعر بألم" class="patient-card card-pain rounded-[32px] p-8 flex flex-col items-center justify-center gap-6 relative">
+<span class="material-symbols-outlined text-[80px] text-error" style="font-variation-settings: 'FILL' 0;">monitor_heart</span>
+<div class="text-center space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-error">ألم</h2>
+<p class="font-body-lg text-body-lg text-error">أشعر بألم</p>
+</div>
+</button>
+<!-- Help Card -->
+<button aria-label="أحتاج مساعدة" class="patient-card card-help rounded-[32px] p-8 flex flex-col items-center justify-center gap-6 relative">
+<span class="material-symbols-outlined text-[80px] text-[#f59e0b]" style="font-variation-settings: 'FILL' 0;">waving_hand</span>
+<div class="text-center space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">مساعدة</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">أحتاج إلى مساعدة</p>
+</div>
+</button>
+<!-- Come to me Card -->
+<button aria-label="تعال إلي" class="patient-card card-come rounded-[32px] p-8 flex flex-col items-center justify-center gap-6 relative">
+<span class="material-symbols-outlined text-[80px] text-[#10b981]" style="font-variation-settings: 'FILL' 0;">notifications_active</span>
+<div class="text-center space-y-2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">تعال إليّ</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">أريدك أن تأتي إليّ</p>
+</div>
+</button>
+</div>
+</main>
+<!-- Hidden Settings Trigger -->
+<div class="absolute bottom-4 left-4">
+<button aria-label="الإعدادات المتقدمة" class="w-12 h-12 flex items-center justify-center rounded-full opacity-20 hover:opacity-100 transition-opacity bg-surface-container">
+<span class="material-symbols-outlined text-outline">settings</span>
+</button>
+</div>
+<script>
+        // Simple feedback interaction
+        document.querySelectorAll('.patient-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const originalIcon = this.querySelector('.material-symbols-outlined').innerText;
+                const iconElement = this.querySelector('.material-symbols-outlined');
+                
+                // Visual feedback of send
+                iconElement.innerText = 'check_circle';
+                iconElement.style.fontVariationSettings = "'FILL' 1";
+                
+                setTimeout(() => {
+                    iconElement.innerText = originalIcon;
+                    iconElement.style.fontVariationSettings = "'FILL' 0";
+                }, 2000);
+            });
+        });
+    </script>
+</body></html>

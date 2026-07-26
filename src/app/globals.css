@@ -1,26 +1,430 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface: #f8f9ff;
+  --surface-dim: #d0dbed;
+  --surface-bright: #f8f9ff;
+  --surface-lowest: #ffffff;
+  --surface-low: #eff4ff;
+  --surface-container: #e6eeff;
+  --surface-high: #dee9fc;
+  --surface-highest: #d9e3f6;
+  --on-surface: #121c2a;
+  --on-surface-variant: #424754;
+  --inverse-surface: #27313f;
+  --inverse-on-surface: #eaf1ff;
+  --outline: #727785;
+  --outline-variant: #c2c6d6;
+  --primary: #0058be;
+  --primary-hover: #004a9f;
+  --on-primary: #ffffff;
+  --primary-container: #2170e4;
+  --primary-fixed: #d8e2ff;
+  --primary-fixed-dim: #adc6ff;
+  --secondary: #855300;
+  --secondary-container: #fea619;
+  --on-secondary-container: #684000;
+  --error: #ba1a1a;
+  --error-strong: #93000a;
+  --error-container: #ffdad6;
+  --success: #087f5b;
+  --success-container: #d8f5e8;
+  --warning: #b45309;
+  --warning-container: #fff1d6;
+  --offline: #5f6672;
+  --request-water: #3b82f6;
+  --request-water-soft: #eef5ff;
+  --request-food: #f97316;
+  --request-food-soft: #fff5ed;
+  --request-bathroom: #8b5cf6;
+  --request-bathroom-soft: #f5f1ff;
+  --request-pain: #dc2626;
+  --request-pain-soft: #fff0f0;
+  --request-help: #d97706;
+  --request-help-soft: #fff8eb;
+  --request-come: #059669;
+  --request-come-soft: #ecfdf5;
+  --shadow-card: 0 8px 20px rgb(18 28 42 / 15%);
+  --shadow-soft: 0 8px 30px rgb(18 28 42 / 8%);
+  --duration-fast: 160ms;
+  --duration-medium: 260ms;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-card: 32px;
+  --touch-patient: 96px;
+  --touch-caregiver: 48px;
+  --gutter-mobile: 16px;
+  --gutter-tablet: 40px;
+  --grid-gap: 24px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Noto Sans Arabic Variable", "Noto Sans Arabic", system-ui, sans-serif;
+  --color-background: var(--surface);
+  --color-surface: var(--surface);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-foreground: var(--on-surface);
+  --color-muted: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-error: var(--error);
+  --color-error-strong: var(--error-strong);
+  --color-error-container: var(--error-container);
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-inverse-surface: var(--inverse-surface);
+  --radius-card: var(--radius-card);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: "Noto Sans Arabic Variable", "Noto Sans Arabic", system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% 10%, rgb(216 226 255 / 38%), transparent 28rem),
+    var(--surface);
+  color: var(--on-surface);
+  font-weight: 400;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+a[href],
+input:not(:disabled),
+select:not(:disabled) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--primary-fixed);
+  color: var(--on-surface);
+}
+
+.material-symbols-outlined {
+  direction: ltr;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 500,
+    "GRAD" 0,
+    "opsz" 48;
+  line-height: 1;
+}
+
+.material-symbols-outlined.text-lg {
+  font-size: 1.125rem;
+}
+
+.material-symbols-outlined.text-2xl {
+  font-size: 1.5rem;
+}
+
+.material-symbols-outlined.text-3xl {
+  font-size: 1.875rem;
+}
+
+.material-symbols-outlined.text-4xl {
+  font-size: 2.25rem;
+}
+
+.material-symbols-outlined.text-5xl {
+  font-size: 3rem;
+}
+
+.material-symbols-outlined.text-7xl {
+  font-size: 4.5rem;
+}
+
+.material-symbols-outlined.text-8xl {
+  font-size: 6rem;
+}
+
+.page-shell {
+  min-height: 100svh;
+  padding: 24px var(--gutter-mobile);
+}
+
+.content-width {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+}
+
+.soft-card {
+  border: 1px solid rgb(194 198 214 / 55%);
+  border-radius: var(--radius-xl);
+  background: var(--surface-lowest);
+  box-shadow: var(--shadow-soft);
+}
+
+.patient-home {
+  display: flex;
+  min-height: 100svh;
+  height: 100svh;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.patient-grid {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.patient-request-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: var(--touch-patient);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.5vh, 18px);
+  overflow: hidden;
+  border: 1px solid rgb(194 198 214 / 48%);
+  border-top: 5px solid var(--request-color);
+  border-radius: clamp(20px, 3vw, 32px);
+  background: var(--request-soft);
+  padding: clamp(10px, 2vw, 28px);
+  color: var(--on-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+  touch-action: manipulation;
+}
+
+.patient-request-card:hover {
+  transform: translateY(-2px);
+}
+
+.patient-request-card:active {
+  transform: translateY(2px) scale(0.985);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--request-color), transparent 28%);
+}
+
+.patient-request-card[data-kind="water"] {
+  --request-color: var(--request-water);
+  --request-soft: var(--request-water-soft);
+}
+
+.patient-request-card[data-kind="food"] {
+  --request-color: var(--request-food);
+  --request-soft: var(--request-food-soft);
+}
+
+.patient-request-card[data-kind="bathroom"] {
+  --request-color: var(--request-bathroom);
+  --request-soft: var(--request-bathroom-soft);
+}
+
+.patient-request-card[data-kind="pain"] {
+  --request-color: var(--request-pain);
+  --request-soft: var(--request-pain-soft);
+}
+
+.patient-request-card[data-kind="help"] {
+  --request-color: var(--request-help);
+  --request-soft: var(--request-help-soft);
+}
+
+.patient-request-card[data-kind="come"] {
+  --request-color: var(--request-come);
+  --request-soft: var(--request-come-soft);
+}
+
+.patient-request-icon {
+  display: grid;
+  width: clamp(52px, 8vw, 92px);
+  height: clamp(52px, 8vw, 92px);
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--request-color), white 84%);
+  color: var(--request-color);
+}
+
+.patient-request-icon .material-symbols-outlined {
+  font-size: clamp(34px, 5vw, 60px);
+}
+
+.patient-request-label {
+  font-size: clamp(1.35rem, 2.4vw, 2.2rem);
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.patient-request-message {
+  font-size: clamp(0.88rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+  text-wrap: balance;
+}
+
+.caregiver-layout {
+  min-height: 100svh;
+  padding-bottom: 104px;
+}
+
+.caregiver-main {
+  width: min(100%, 1120px);
+  margin-inline: auto;
+  padding: 24px var(--gutter-mobile);
+}
+
+.desktop-rail {
+  display: none;
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: 80px;
+  border-top: 1px solid var(--outline-variant);
+  border-radius: 24px 24px 0 0;
+  background: rgb(230 238 255 / 96%);
+  box-shadow: 0 -4px 16px rgb(18 28 42 / 8%);
+  backdrop-filter: blur(12px);
+}
+
+.mobile-bottom-nav a {
+  display: flex;
+  min-width: 0;
+  min-height: 64px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 18px;
+  color: var(--on-surface-variant);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mobile-bottom-nav a[aria-current="page"] {
+  margin: 8px 4px;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.digit-input {
+  width: clamp(42px, 12vw, 56px);
+  height: clamp(58px, 17vw, 72px);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-container);
+  color: var(--primary);
+  text-align: center;
+  font-size: clamp(1.5rem, 6vw, 2.4rem);
+  font-weight: 700;
+  direction: ltr;
+}
+
+.digit-input:focus {
+  border-color: var(--primary);
+  outline: none;
+  background: var(--surface-lowest);
+}
+
+@media (orientation: landscape) and (min-width: 900px) {
+  .patient-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 24px 40px 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .page-shell {
+    padding: 40px;
+  }
+
+  .caregiver-layout {
+    padding-right: 256px;
+    padding-bottom: 0;
+  }
+
+  .caregiver-main {
+    padding: 40px;
+  }
+
+  .desktop-rail {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    width: 256px;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid var(--outline-variant);
+    background: var(--surface-low);
+    padding: 24px 16px;
+  }
+
+  .mobile-bottom-nav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

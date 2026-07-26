@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# وصال
 
-## Getting Started
+واجهة عربية أولاً لتطبيق تواصل مساعد يربط المستخدم غير الناطق بمقدمي
+الرعاية. هذه المرحلة تنفذ واجهة Stitch المعتمدة باستخدام بيانات تجريبية فقط.
 
-First, run the development server:
+## التشغيل
 
-```bash
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+افتح [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## الأوامر
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run test:e2e
+npm run build
+```
 
-## Learn More
+## الهيكل
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app`: مسارات Next.js App Router.
+- `src/components`: مكونات المستخدم ومقدم الرعاية والعناصر المشتركة.
+- `src/constants`: الطلبات الستة الثابتة.
+- `src/data`: البيانات التجريبية المكتوبة TypeScript.
+- `design`: المصدر المرئي الأصلي، لا تعدله.
+- `docs`: جرد التصميم والمسارات وخطة التنفيذ.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## حدود المرحلة
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+لا Firebase، لا OneSignal، لا مصادقة، لا API، لا قاعدة بيانات، ولا Service
+Worker في هذه المرحلة.

@@ -1,0 +1,361 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Caregiver Dashboard - Wessal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-primary-fixed-variant": "#004395",
+                "inverse-surface": "#27313f",
+                "tertiary-fixed": "#e1e2e4",
+                "outline-variant": "#c2c6d6",
+                "surface-variant": "#d9e3f6",
+                "secondary-fixed": "#ffddb8",
+                "tertiary": "#5a5c5e",
+                "tertiary-container": "#737577",
+                "on-tertiary-fixed": "#191c1e",
+                "surface-container": "#e6eeff",
+                "on-surface-variant": "#424754",
+                "on-primary": "#ffffff",
+                "on-background": "#121c2a",
+                "secondary": "#855300",
+                "surface-bright": "#f8f9ff",
+                "error": "#ba1a1a",
+                "secondary-container": "#fea619",
+                "primary-fixed-dim": "#adc6ff",
+                "on-secondary-fixed-variant": "#653e00",
+                "surface-container-highest": "#d9e3f6",
+                "primary": "#0058be",
+                "inverse-on-surface": "#eaf1ff",
+                "inverse-primary": "#adc6ff",
+                "primary-fixed": "#d8e2ff",
+                "tertiary-fixed-dim": "#c5c6c8",
+                "outline": "#727785",
+                "on-error-container": "#93000a",
+                "surface-container-low": "#eff4ff",
+                "on-tertiary": "#ffffff",
+                "on-primary-container": "#fefcff",
+                "on-tertiary-fixed-variant": "#444749",
+                "on-primary-fixed": "#001a42",
+                "surface-container-lowest": "#ffffff",
+                "surface-dim": "#d0dbed",
+                "on-tertiary-container": "#fcfcfe",
+                "error-container": "#ffdad6",
+                "surface-container-high": "#dee9fc",
+                "primary-container": "#2170e4",
+                "on-secondary-fixed": "#2a1700",
+                "on-surface": "#121c2a",
+                "surface-tint": "#005ac2",
+                "surface": "#f8f9ff",
+                "on-secondary": "#ffffff",
+                "on-error": "#ffffff",
+                "background": "#f8f9ff",
+                "on-secondary-container": "#684000",
+                "secondary-fixed-dim": "#ffb95f"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "stack-gap": "16px",
+                "margin-mobile": "16px",
+                "touch-target-min": "96px",
+                "gutter": "24px",
+                "grid-gap": "24px",
+                "margin-tablet": "40px",
+                "safe": "env(safe-area-inset-bottom, 20px)"
+        },
+        "fontFamily": {
+                "headline-md-mobile": [
+                        "Noto Sans Arabic"
+                ],
+                "headline-lg": [
+                        "Noto Sans Arabic"
+                ],
+                "headline-sm": [
+                        "Noto Sans Arabic"
+                ],
+                "headline-md": [
+                        "Noto Sans Arabic"
+                ],
+                "body-md": [
+                        "Noto Sans Arabic"
+                ],
+                "label-lg": [
+                        "Noto Sans Arabic"
+                ],
+                "body-lg": [
+                        "Noto Sans Arabic"
+                ],
+                "headline-lg-mobile": [
+                        "Noto Sans Arabic"
+                ]
+        },
+        "fontSize": {
+                "headline-md-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "60px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-sm": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-lg": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "20px",
+                        {
+                                "lineHeight": "30px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+    /* Base styles to ensure consistency with design system */
+    body {
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    .touch-target {
+        min-height: 48px;
+        min-width: 48px;
+    }
+    
+    /* Patient Card Lift Effect */
+    .patient-card {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.2s ease-in-out;
+    }
+    
+    .patient-card:active {
+        box-shadow: inset 0 0 0 2px var(--tw-colors-primary-container);
+        transform: translateY(2px);
+    }
+    
+    /* Caregiver List Card Minimal Outline */
+    .list-card {
+        border: 1px solid var(--tw-colors-outline-variant);
+        background-color: var(--tw-colors-surface-lowest);
+    }
+    
+    /* Scrollbar hiding for horizontal lists if needed */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+</head>
+<body class="bg-background text-on-background antialiased pb-[100px]">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline flex flex-row-reverse justify-between items-center px-margin-mobile w-full h-16 sticky top-0 z-40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-variation-settings: 'FILL' 1;">signal_cellular_alt</span>
+<span class="font-headline-md-mobile text-headline-md-mobile text-primary dark:text-inverse-primary">وصال</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-label-lg text-label-lg">
+                م
+            </div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-margin-mobile flex flex-col gap-grid-gap max-w-md mx-auto mt-4">
+<!-- Greeting -->
+<section>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">أهلاً، محمد</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">يومك سعيد، إليك آخر التحديثات.</p>
+</section>
+<!-- Summary Row (Bento-style layout for modern feel) -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-primary text-on-primary rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group hover:scale-[1.02] transition-transform duration-200 shadow-md">
+<div class="absolute -left-4 -top-4 opacity-10 transform rotate-12 scale-150">
+<span class="material-symbols-outlined text-9xl">notifications_active</span>
+</div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fiber_new</span>
+<span class="font-headline-md-mobile text-headline-md-mobile font-bold bg-white/20 px-3 py-1 rounded-full">2</span>
+</div>
+<h2 class="font-label-lg text-label-lg relative z-10 mt-auto">طلبات جديدة</h2>
+</div>
+<div class="bg-secondary-container text-on-secondary-container rounded-xl p-4 flex flex-col justify-between h-32 relative overflow-hidden group hover:scale-[1.02] transition-transform duration-200 shadow-md">
+<div class="absolute -left-4 -bottom-4 opacity-10 transform -rotate-12 scale-150">
+<span class="material-symbols-outlined text-9xl">pending_actions</span>
+</div>
+<div class="relative z-10 flex justify-between items-start">
+<span class="material-symbols-outlined">timelapse</span>
+<span class="font-headline-md-mobile text-headline-md-mobile font-bold bg-on-secondary-container/20 px-3 py-1 rounded-full">1</span>
+</div>
+<h2 class="font-label-lg text-label-lg relative z-10 mt-auto">قيد الاستجابة</h2>
+</div>
+</section>
+<!-- Prominent Action Card (Link New User) -->
+<section>
+<button class="w-full bg-primary text-on-primary rounded-xl p-4 flex items-center justify-between group hover:opacity-90 transition-all duration-200 shadow-md">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white/20 text-white flex items-center justify-center">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div class="text-right">
+<h3 class="font-label-lg text-label-lg text-white">إضافة مستخدم جديد</h3>
+<p class="font-body-md text-sm text-white/80">ربط جهاز مريض جديد</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-white group-hover:translate-x-1 transition-transform rtl:group-hover:-translate-x-1">arrow_forward_ios</span>
+</button>
+</section>
+<!-- Main List: Recent Requests -->
+<section class="flex flex-col gap-4">
+<div class="flex justify-between items-end mb-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">الطلبات الحديثة</h2>
+<button class="font-label-lg text-label-lg text-primary hover:underline px-2 py-1 touch-target">عرض الكل</button>
+</div>
+<!-- List Card 1 -->
+<div class="list-card rounded-xl p-4 flex gap-4 items-center relative overflow-hidden active:bg-surface-variant transition-colors touch-target">
+<!-- Status indicator line on the side -->
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div class="flex-grow min-w-0 flex flex-col justify-center">
+<div class="flex justify-between items-center mb-1">
+<h3 class="font-headline-sm text-lg truncate text-on-surface">أحمد</h3>
+<span class="font-label-lg text-xs text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded text-primary">جديد</span>
+</div>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-base text-on-surface-variant font-medium">طلب ماء</p>
+<span class="font-label-lg text-xs text-on-surface-variant">منذ دقيقتين</span>
+</div>
+</div>
+</div>
+<!-- List Card 2 -->
+<div class="list-card rounded-xl p-4 flex gap-4 items-center relative overflow-hidden active:bg-surface-variant transition-colors touch-target">
+<!-- Status indicator line on the side (different color for handled) -->
+<div class="absolute right-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">medication</span>
+</div>
+<div class="flex-grow min-w-0 flex flex-col justify-center">
+<div class="flex justify-between items-center mb-1">
+<h3 class="font-headline-sm text-lg truncate text-on-surface">فاطمة</h3>
+<span class="font-label-lg text-xs text-on-secondary bg-secondary px-2 py-0.5 rounded">تمت الاستجابة</span>
+</div>
+<div class="flex justify-between items-center">
+<p class="font-body-md text-base text-on-surface-variant font-medium">موعد الدواء</p>
+<span class="font-label-lg text-xs text-on-surface-variant">منذ 15 دقيقة</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Generated from JSON) -->
+<nav class="bg-surface-container dark:bg-inverse-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] shadow-lg docked full-width bottom-0 rounded-t-xl fixed bottom-0 left-0 w-full z-50 flex flex-row-reverse justify-around items-center h-20 px-2 pb-safe md:hidden"><!-- الطلبات (Active) -->
+<a class="flex flex-col items-center justify-center text-primary px-6 py-1 active:scale-90 transition-all duration-200 group touch-target" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform mb-1" style="font-variation-settings: 'FILL' 1;">quick_reference</span>
+<span class="font-label-lg text-xs whitespace-nowrap">الطلبات</span>
+</a>
+<!-- المرضى -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-1 hover:bg-surface-variant/20 rounded-2xl transition-colors group touch-target" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform mb-1">group</span>
+<span class="font-label-lg text-xs whitespace-nowrap">المرضى</span>
+</a>
+<!-- الإشعارات -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-1 hover:bg-surface-variant/20 rounded-2xl transition-colors group touch-target" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform mb-1">notifications</span>
+<span class="absolute top-0 right-0 -mt-1 -mr-1 flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error border border-surface"></span>
+</span>
+</div>
+<span class="font-label-lg text-xs whitespace-nowrap">الإشعارات</span>
+</a>
+<!-- الإعدادات -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-6 py-1 hover:bg-surface-variant/20 rounded-2xl transition-colors group touch-target" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform mb-1">settings</span>
+<span class="font-label-lg text-xs whitespace-nowrap">الإعدادات</span>
+</a></nav>
+<!-- SideNavBar (Hidden on mobile, flex on md as per specs, included for structural completeness) -->
+<nav class="hidden md:flex flex-col h-full p-4 gap-2 bg-surface-container-low dark:bg-inverse-surface border-l border-outline-variant dark:border-outline docked full-height right-0 w-64 fixed top-0 bottom-0 z-50">
+<div class="mb-8 px-4 mt-4">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">وصال</h1>
+<p class="font-label-lg text-label-lg text-on-surface-variant">نظام إدارة الرعاية</p>
+</div>
+<a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 active:translate-x-1 duration-200 transition-transform touch-target" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-lg text-label-lg">لوحة التحكم</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 touch-target" href="#">
+<span class="material-symbols-outlined">person_search</span>
+<span class="font-label-lg text-label-lg">إدارة المرضى</span>
+</a>
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 touch-target" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-lg text-label-lg">سجل الطلبات</span>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant transition-colors rounded-lg px-4 py-3 touch-target" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-lg text-label-lg">الإعدادات</span>
+</a>
+</div>
+</nav>
+
+
+</body></html>

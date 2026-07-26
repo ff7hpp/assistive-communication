@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وصال - لوحة المريض</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#004395",
+                      "inverse-surface": "#27313f",
+                      "tertiary-fixed": "#e1e2e4",
+                      "outline-variant": "#c2c6d6",
+                      "surface-variant": "#d9e3f6",
+                      "secondary-fixed": "#ffddb8",
+                      "tertiary": "#5a5c5e",
+                      "tertiary-container": "#737577",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container": "#e6eeff",
+                      "on-surface-variant": "#424754",
+                      "on-primary": "#ffffff",
+                      "on-background": "#121c2a",
+                      "secondary": "#855300",
+                      "surface-bright": "#f8f9ff",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#fea619",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "surface-container-highest": "#d9e3f6",
+                      "primary": "#0058be",
+                      "inverse-on-surface": "#eaf1ff",
+                      "inverse-primary": "#adc6ff",
+                      "primary-fixed": "#d8e2ff",
+                      "tertiary-fixed-dim": "#c5c6c8",
+                      "outline": "#727785",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#fefcff",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-primary-fixed": "#001a42",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#d0dbed",
+                      "on-tertiary-container": "#fcfcfe",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#dee9fc",
+                      "primary-container": "#2170e4",
+                      "on-secondary-fixed": "#2a1700",
+                      "on-surface": "#121c2a",
+                      "surface-tint": "#005ac2",
+                      "surface": "#f8f9ff",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9ff",
+                      "on-secondary-container": "#684000",
+                      "secondary-fixed-dim": "#ffb95f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-gap": "16px",
+                      "margin-mobile": "16px",
+                      "touch-target-min": "96px",
+                      "gutter": "24px",
+                      "grid-gap": "24px",
+                      "margin-tablet": "40px"
+              },
+              "fontFamily": {
+                      "headline-md-mobile": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-sm": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-md": [
+                              "Noto Sans Arabic"
+                      ],
+                      "body-md": [
+                              "Noto Sans Arabic"
+                      ],
+                      "label-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "body-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-lg-mobile": [
+                              "Noto Sans Arabic"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen w-screen overflow-hidden flex flex-col font-body-md">
+<!-- Top Bar -->
+<header class="flex justify-between items-center px-margin-tablet py-stack-gap border-b border-surface-container-high bg-surface-lowest shrink-0">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">مرحباً، أحمد</h1>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-error-container px-6 py-3 rounded-full">
+<span class="material-symbols-outlined text-on-error-container" data-weight="fill" style="font-variation-settings: 'FILL' 1;">wifi_off</span>
+<span class="font-label-lg text-label-lg text-on-error-container">غير متصل</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-margin-tablet flex flex-col items-center justify-center">
+<div class="max-w-3xl text-center space-y-8 flex flex-col items-center w-full">
+<span class="material-symbols-outlined text-[120px] text-outline mb-4">wifi_off</span>
+<div class="space-y-6">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">لا يوجد اتصال بالإنترنت</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto leading-relaxed">
+                تم حفظ الطلب وسيتم إرساله عند عودة الاتصال. لم يستلم مقدم الرعاية الطلب بعد.
+            </p>
+</div>
+<div class="flex gap-6 justify-center pt-8 w-full mt-8">
+<button class="bg-primary text-on-primary px-12 py-5 rounded-full font-label-lg text-[22px] flex items-center gap-3 hover:bg-surface-tint transition-colors shadow-sm">
+<span class="material-symbols-outlined text-3xl">refresh</span>
+                إعادة المحاولة
+            </button>
+<button class="bg-surface-container-highest text-on-surface px-12 py-5 rounded-full font-label-lg text-[22px] flex items-center gap-3 hover:bg-tertiary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-3xl">arrow_forward</span>
+                العودة
+            </button>
+</div>
+</div>
+</main>
+<!-- Hidden Settings Trigger -->
+<div class="absolute bottom-4 left-4">
+<button aria-label="الإعدادات المتقدمة" class="w-12 h-12 flex items-center justify-center rounded-full opacity-20 hover:opacity-100 transition-opacity bg-surface-container">
+<span class="material-symbols-outlined text-outline">settings</span>
+</button>
+</div>
+</body></html>

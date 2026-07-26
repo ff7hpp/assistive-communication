@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>تفعيل الإشعارات - وصال</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#fcfcfe",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-primary": "#adc6ff",
+                        "outline": "#727785",
+                        "inverse-surface": "#27313f",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-dim": "#d0dbed",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2170e4",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#737577",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fea619",
+                        "surface-variant": "#d9e3f6",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0058be",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface-variant": "#424754",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "tertiary-fixed": "#e1e2e4",
+                        "surface-tint": "#005ac2",
+                        "on-background": "#121c2a",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container-high": "#dee9fc",
+                        "secondary": "#855300",
+                        "on-primary-container": "#fefcff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d8e2ff",
+                        "outline-variant": "#c2c6d6",
+                        "tertiary": "#5a5c5e",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#684000",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#121c2a",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "touch-target-min": "96px",
+                        "stack-gap": "16px",
+                        "gutter": "24px",
+                        "margin-tablet": "40px",
+                        "grid-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Noto Sans Arabic"],
+                        "headline-sm": ["Noto Sans Arabic"],
+                        "headline-md-mobile": ["Noto Sans Arabic"],
+                        "headline-lg": ["Noto Sans Arabic"],
+                        "body-md": ["Noto Sans Arabic"],
+                        "body-lg": ["Noto Sans Arabic"],
+                        "headline-md": ["Noto Sans Arabic"],
+                        "headline-lg-mobile": ["Noto Sans Arabic"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "60px", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Ambient subtle pulse for the notification example */
+        @keyframes ambientPulse {
+            0% { box-shadow: 0 4px 20px rgba(33, 112, 228, 0.1); }
+            50% { box-shadow: 0 8px 30px rgba(33, 112, 228, 0.2); }
+            100% { box-shadow: 0 4px 20px rgba(33, 112, 228, 0.1); }
+        }
+        .mock-notification {
+            animation: ambientPulse 3s infinite ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+<!-- TopAppBar (Transactional - Hidden Nav, simplified header) -->
+<header class="bg-surface border-b border-outline-variant flat no shadows flex flex-row-reverse justify-between items-center px-margin-mobile w-full h-16">
+<!-- Empty left side to balance -->
+<div class="w-8"></div>
+<div class="font-headline-md-mobile text-headline-md-mobile text-primary font-bold text-center">
+            وصال
+        </div>
+<!-- Back action on the right in RTL -->
+<button class="text-on-surface-variant hover:bg-surface-variant/20 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col justify-center items-center px-6 py-8 pb-24 md:pb-8 max-w-md mx-auto w-full relative z-10">
+<!-- Illustration / Graphic Area -->
+<div class="w-full flex justify-center mb-8 relative">
+<!-- Background Glow -->
+<div class="absolute inset-0 bg-primary-container/20 blur-3xl rounded-full scale-150 -z-10"></div>
+<div class="relative w-48 h-48 bg-surface-container rounded-full flex items-center justify-center border-4 border-surface shadow-lg">
+<span class="material-symbols-outlined text-[80px] text-primary" data-icon="notifications_active">notifications_active</span>
+<!-- Floating badges -->
+<div class="absolute -top-2 -right-2 bg-error text-on-error w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-md ring-4 ring-surface">1</div>
+<div class="absolute top-1/2 -left-6 bg-secondary-container text-on-secondary-container p-2 rounded-full shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="local_drink">local_drink</span>
+</div>
+</div>
+</div>
+<!-- Text Content -->
+<div class="text-center space-y-4 mb-10 w-full">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">لا تفوت أي طلب!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-sm mx-auto">
+                لتتمكن من الاستجابة السريعة لاحتياجات المرضى، يرجى تفعيل الإشعارات لتلقي التنبيهات فور وصول طلب جديد.
+            </p>
+</div>
+<!-- Mock Notification Example (Visual Proof) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-4 flex gap-4 items-start border border-outline-variant mock-notification mb-auto">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface text-[16px]">طلب عاجل: ألم</h3>
+<span class="font-label-lg text-label-lg text-on-surface-variant text-[12px] font-normal">الآن</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-[14px]">المريض: أحمد خالد (غرفة 302) يحتاج مساعدة فورية.</p>
+</div>
+</div>
+</main>
+<!-- Bottom Actions (Sticky on Mobile) -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-low shadow-[0_-4px_12px_rgba(0,0,0,0.05)] p-6 pb-8 md:pb-6 z-20 flex flex-col gap-4 rounded-t-xl md:static md:bg-transparent md:shadow-none md:p-0 md:max-w-md md:mx-auto md:w-full md:mb-8">
+<button class="w-full min-h-[56px] bg-primary text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-md">
+            تفعيل الإشعارات
+            <span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="w-full min-h-[56px] text-primary hover:bg-surface-variant/30 rounded-xl font-label-lg text-label-lg flex items-center justify-center transition-colors">
+            لاحقاً
+        </button>
+</div>
+</body></html>

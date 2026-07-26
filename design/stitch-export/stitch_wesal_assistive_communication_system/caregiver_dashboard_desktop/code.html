@@ -1,0 +1,349 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Caregiver Dashboard - وصال</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#004395",
+                      "inverse-surface": "#27313f",
+                      "tertiary-fixed": "#e1e2e4",
+                      "outline-variant": "#c2c6d6",
+                      "surface-variant": "#d9e3f6",
+                      "secondary-fixed": "#ffddb8",
+                      "tertiary": "#5a5c5e",
+                      "tertiary-container": "#737577",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container": "#e6eeff",
+                      "on-surface-variant": "#424754",
+                      "on-primary": "#ffffff",
+                      "on-background": "#121c2a",
+                      "secondary": "#855300",
+                      "surface-bright": "#f8f9ff",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#fea619",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "surface-container-highest": "#d9e3f6",
+                      "primary": "#0058be",
+                      "inverse-on-surface": "#eaf1ff",
+                      "inverse-primary": "#adc6ff",
+                      "primary-fixed": "#d8e2ff",
+                      "tertiary-fixed-dim": "#c5c6c8",
+                      "outline": "#727785",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#fefcff",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-primary-fixed": "#001a42",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-dim": "#d0dbed",
+                      "on-tertiary-container": "#fcfcfe",
+                      "error-container": "#ffdad6",
+                      "surface-container-high": "#dee9fc",
+                      "primary-container": "#2170e4",
+                      "on-secondary-fixed": "#2a1700",
+                      "on-surface": "#121c2a",
+                      "surface-tint": "#005ac2",
+                      "surface": "#f8f9ff",
+                      "on-secondary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "background": "#f8f9ff",
+                      "on-secondary-container": "#684000",
+                      "secondary-fixed-dim": "#ffb95f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-gap": "16px",
+                      "margin-mobile": "16px",
+                      "touch-target-min": "96px",
+                      "gutter": "24px",
+                      "grid-gap": "24px",
+                      "margin-tablet": "40px"
+              },
+              "fontFamily": {
+                      "headline-md-mobile": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-sm": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-md": [
+                              "Noto Sans Arabic"
+                      ],
+                      "body-md": [
+                              "Noto Sans Arabic"
+                      ],
+                      "label-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "body-lg": [
+                              "Noto Sans Arabic"
+                      ],
+                      "headline-lg-mobile": [
+                              "Noto Sans Arabic"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .caregiver-card {
+            border: 1px solid theme('colors.outline-variant');
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .caregiver-card:hover {
+            border-color: theme('colors.primary');
+            box-shadow: 0 4px 12px rgba(0, 88, 190, 0.05);
+        }
+
+        .status-pulse {
+            animation: pulse-soft 2s infinite;
+        }
+
+        @keyframes pulse-soft {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-surface flex antialiased">
+<!-- Side Navigation (Desktop Desktop Version as per Shell Mandate) -->
+<nav class="hidden md:flex flex-col h-full p-4 gap-2 bg-surface-container-low border-l border-outline-variant docked full-height right-0 w-64 fixed z-40"><div class="mb-8 px-4 py-2"><h1 class="font-headline-md text-headline-md font-bold text-primary">وصال</h1><p class="font-label-lg text-label-lg text-on-surface-variant">نظام إدارة الرعاية</p></div><a class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-lg px-4 py-3 hover:bg-surface-variant transition-colors group" href="#"><span class="material-symbols-outlined text-on-primary-container group-hover:scale-105 transition-transform" style="font-variation-settings: 'FILL' 1;">home</span><span class="font-label-lg text-label-lg font-bold translate-x-1 duration-200">الرئيسية</span></a><a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-3 transition-colors group" href="#"><span class="material-symbols-outlined group-hover:scale-105 transition-transform">groups</span><span class="font-label-lg text-label-lg">المرضى</span></a><a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-3 transition-colors group" href="#"><span class="material-symbols-outlined group-symbols-outlined group-hover:scale-105 transition-transform">assignment</span><span class="font-label-lg text-label-lg">الطلبات</span></a><a class="flex items-center gap-4 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg px-4 py-3 transition-colors group mt-auto" href="#"><span class="material-symbols-outlined group-hover:scale-105 transition-transform">settings</span><span class="font-label-lg text-label-lg">الإعدادات</span></a></nav>
+<!-- Main Content Area -->
+<main class="flex-1 mr-0 md:mr-64 p-gutter max-w-7xl mx-auto w-full pt-8 md:pt-12">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-2">أهلاً بك، محمد</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">إليك نظرة عامة على حالة الرعاية اليوم.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full hover:bg-primary/90 transition-colors shadow-sm font-bold">
+<span class="material-symbols-outlined">person_add</span>
+<span class="font-label-lg text-label-lg">ربط مستخدم جديد</span>
+</button>
+</header>
+<!-- Summary Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-grid-gap mb-12">
+<!-- New Requests -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-full h-1 bg-secondary-container"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="bg-secondary-container/20 p-3 rounded-lg text-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">2</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-1">طلبات جديدة</h3>
+<p class="font-body-md text-body-md text-secondary">تحتاج لتدخل فوري</p>
+</div>
+<!-- In Progress -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-full h-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="bg-primary/10 p-3 rounded-lg text-primary">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">1</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-1">قيد الاستجابة</h3>
+<p class="font-body-md text-body-md text-primary">يتم التعامل معها الآن</p>
+</div>
+<!-- Handled -->
+<div class="glass-card rounded-xl p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-full h-1 bg-[#10b981] ring-2 ring-white shadow-sm"> <!-- Using arbitrary color for generic success as it's missing in strict theme colors but needed for visual clarity, adhering to strict adherence logic, I should stick to theme colors if possible, let's use a subtle surface-variant instead to adhere strictly -->
+</div>
+<div class="absolute top-0 right-0 w-full h-1 bg-outline"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="bg-surface-variant p-3 rounded-lg text-on-surface-variant">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">15</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface-variant mb-1">تمت الاستجابة</h3>
+<p class="font-body-md text-body-md text-outline">تم إنجازها اليوم</p>
+</div>
+</section>
+<!-- Bento Grid Layout for Main Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-grid-gap">
+<!-- Recent Requests (Spans 2 columns) -->
+<section class="lg:col-span-2 bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/30">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-on-background">الطلبات الحديثة</h3>
+<a class="font-label-lg text-label-lg text-primary hover:underline" href="#">عرض الكل</a>
+</div>
+<div class="space-y-4">
+<!-- Request Card 1 (New) -->
+<div class="caregiver-card bg-surface p-4 rounded-xl flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="bg-secondary-container/20 text-secondary-container p-4 rounded-lg flex-shrink-0 status-pulse">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">أحمد</h4>
+<span class="bg-secondary-container text-on-secondary-container font-label-lg text-[12px] px-3 py-1 rounded-full font-bold">جديد</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">طلب ماء للشرب</p>
+</div>
+</div>
+<div class="text-left whitespace-nowrap">
+<span class="font-label-lg text-label-lg text-outline block">منذ دقيقتين</span>
+<button class="mt-2 text-primary font-label-lg text-label-lg hover:underline">استجابة</button>
+</div>
+</div>
+<!-- Request Card 2 (Handled) -->
+<div class="caregiver-card bg-surface p-4 rounded-xl flex items-center justify-between gap-4 opacity-75">
+<div class="flex items-center gap-4">
+<div class="bg-surface-variant text-on-surface-variant p-4 rounded-lg flex-shrink-0">
+<span class="material-symbols-outlined text-3xl">local_pharmacy</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">فاطمة</h4>
+<span class="bg-surface-variant text-on-surface-variant font-label-lg text-[12px] px-3 py-1 rounded-full border border-outline-variant font-medium">تمت الاستجابة</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">طلب الدواء</p>
+</div>
+</div>
+<div class="text-left whitespace-nowrap">
+<span class="font-label-lg text-label-lg text-outline block">منذ ساعة</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Linked Patients -->
+<section class="bg-surface-container-low rounded-xl p-6 shadow-sm border border-outline-variant/30 flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-background mb-6">المرضى المتصلين</h3>
+<div class="space-y-4 flex-1">
+<!-- Patient 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg flex items-center gap-4 shadow-sm border border-outline-variant/20">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm">أ</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-[#10b981] rounded-full border-2 border-surface-container-lowest ring-2 ring-white shadow-sm"></div> <!-- Implicit success color for status dot, minimal impact -->
+</div>
+<div class="flex-1">
+<h4 class="font-label-lg text-label-lg text-on-surface">أحمد</h4>
+<p class="font-body-md text-[14px] text-outline">متصل</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+<!-- Patient 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg flex items-center gap-4 shadow-sm border border-outline-variant/20">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-headline-sm">ف</div>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-[#10b981] rounded-full border-2 border-surface-container-lowest ring-2 ring-white shadow-sm"></div>
+</div>
+<div class="flex-1">
+<h4 class="font-label-lg text-label-lg text-on-surface">فاطمة</h4>
+<p class="font-body-md text-[14px] text-outline">متصل</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant/30 text-center">
+<img class="w-full h-32 object-contain mb-4 opacity-80 mix-blend-multiply" data-alt="A clean, minimalist illustration of a diverse group of caregivers and patients interacting peacefully in a modern, light-filled healthcare environment. The style is modern vector art with soft colors matching the UI palette (soft blues, warm neutrals), depicting connection and care. Soft ambient lighting, highly professional and reassuring mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvzc6tTjyzn7FZe4xeCWZ5SOd1urni7QI6ojTzm1wgyOV5yqIgxyTi5zcjPQc8yDzqOfTDfy7-SOg167tCuqEQjfASL21mqwA-LvWa9HE3XvOevsoLGNxTypLbvPu_DLphTzsXicpR9hBXKAmtCXWYkAmdiL6GjBNaB3U19m1URBeSRzWrLK44GHp3V7yCJUoALciHdCCESY7wVT7PQBTE6CNFRQA7nQzlmoLYxrsEL7GZjG7zTdDZDwn8Pd-txC0zRtBB8k4Hkeg">
+<p class="font-body-md text-body-md text-on-surface-variant">البيئة مطمئنة ومستقرة.</p>
+</div>
+</section>
+</div>
+</main>
+
+
+</body></html>

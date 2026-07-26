@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>وصال - تم الربط بنجاح</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#fcfcfe",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e6eeff",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-primary": "#adc6ff",
+                        "outline": "#727785",
+                        "inverse-surface": "#27313f",
+                        "on-secondary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-dim": "#d0dbed",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary-container": "#2170e4",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-container": "#737577",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fea619",
+                        "surface-variant": "#d9e3f6",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-secondary": "#ffffff",
+                        "primary": "#0058be",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-surface-variant": "#424754",
+                        "tertiary-fixed-dim": "#c5c6c8",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "tertiary-fixed": "#e1e2e4",
+                        "surface-tint": "#005ac2",
+                        "on-background": "#121c2a",
+                        "surface-container-low": "#eff4ff",
+                        "surface": "#f8f9ff",
+                        "surface-container-highest": "#d9e3f6",
+                        "on-primary-fixed-variant": "#004395",
+                        "surface-container-high": "#dee9fc",
+                        "secondary": "#855300",
+                        "on-primary-container": "#fefcff",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d8e2ff",
+                        "outline-variant": "#c2c6d6",
+                        "tertiary": "#5a5c5e",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-secondary-container": "#684000",
+                        "secondary-fixed": "#ffddb8",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#121c2a",
+                        "on-primary": "#ffffff",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "touch-target-min": "96px",
+                        "stack-gap": "16px",
+                        "gutter": "24px",
+                        "margin-tablet": "40px",
+                        "grid-gap": "24px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Noto Sans Arabic"],
+                        "headline-sm": ["Noto Sans Arabic"],
+                        "headline-md-mobile": ["Noto Sans Arabic"],
+                        "headline-lg": ["Noto Sans Arabic"],
+                        "body-md": ["Noto Sans Arabic"],
+                        "body-lg": ["Noto Sans Arabic"],
+                        "headline-md": ["Noto Sans Arabic"],
+                        "headline-lg-mobile": ["Noto Sans Arabic"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "60px", "fontWeight": "700" }],
+                        "body-md": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-lg": ["20px", { "lineHeight": "30px", "fontWeight": "500" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pulse-bg {
+            animation: pulse-bg 2s infinite ease-in-out;
+        }
+        @keyframes pulse-bg {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.2; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+        .pop-in {
+            animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes pop-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center p-4">
+<!-- Main Content Canvas -->
+<main class="w-full max-w-md mx-auto flex flex-col items-center text-center gap-8 bg-surface-container-lowest p-8 rounded-2xl shadow-lg border border-surface-variant relative overflow-hidden">
+<!-- Decorative Background Element -->
+<div class="absolute -top-24 -left-24 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-48 h-48 bg-secondary/5 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Success Animation & Avatar Container -->
+<div class="relative flex items-center justify-center w-32 h-32 mb-4">
+<!-- Pulsing Background -->
+<div class="absolute inset-0 bg-[#34d399]/20 rounded-full pulse-bg"></div>
+<!-- Avatar -->
+<div class="relative z-10 w-24 h-24 rounded-full overflow-hidden border-4 border-surface-container-lowest shadow-md pop-in bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A gentle, warm portrait illustration of an elderly Arabic man with a friendly smile, representing the patient 'Ahmed'. The illustration should use soft, approachable colors fitting a modern humanist medical app, with a clean light mode aesthetic and a solid pale blue background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuMnZstf-wTpomaQYyh0IarWmgG-21K54gZuy2nJl3Vcu_BhQ2qsRxKG24CaJgyZKxvs6Wd4QsrZeaJHP7tBdV7soi5bHmBr0oJjeR5dDhBSBupAc1opJmgmBIAoNTzCSmnp4HIzk2vBwLJe26zV7tWPI2wWE3B7T11w7yTpc1HuN7A4HhIf388XFldvlfaAn9Cr4O2_D196q9emCCL3GeEbYh-IRPJL7oLZbP8Wir_tt7PbjfdN5HQ4n7E-gAbub062mnmPt84oU"/>
+</div>
+<!-- Success Badge Overlay -->
+<div class="absolute -bottom-2 -right-2 z-20 bg-[#10b981] text-white rounded-full p-2 shadow-lg pop-in flex items-center justify-center" style="animation-delay: 0.2s;">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Text Content -->
+<div class="flex flex-col gap-2 pop-in" style="animation-delay: 0.3s; opacity: 0;">
+<h1 class="font-headline-md-mobile text-headline-md-mobile text-primary">تم ربط المستخدم بنجاح</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">تم إضافة المريض <span class="font-bold text-on-surface">أحمد</span> إلى قائمة الرعاية الخاصة بك.</p>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-4 mt-4 pop-in" style="animation-delay: 0.4s; opacity: 0;">
+<!-- Primary Action -->
+<button class="w-full bg-primary text-on-primary font-label-lg text-label-lg py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors shadow-[0_4px_12px_rgba(0,88,190,0.2)] active:scale-95">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                عرض المستخدم
+            </button>
+<!-- Secondary Action -->
+<button class="w-full bg-surface-container text-primary font-label-lg text-label-lg py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                العودة للرئيسية
+            </button>
+</div>
+</main>
+</body></html>

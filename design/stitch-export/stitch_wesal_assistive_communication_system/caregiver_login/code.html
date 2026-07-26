@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>تسجيل الدخول - وصال</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#fcfcfe",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#e6eeff",
+                    "on-primary-fixed": "#001a42",
+                    "inverse-primary": "#adc6ff",
+                    "outline": "#727785",
+                    "inverse-surface": "#27313f",
+                    "on-secondary-fixed": "#2a1700",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-dim": "#d0dbed",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary-container": "#2170e4",
+                    "on-tertiary-fixed": "#191c1e",
+                    "tertiary-container": "#737577",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#fea619",
+                    "surface-variant": "#d9e3f6",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-secondary": "#ffffff",
+                    "primary": "#0058be",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-surface-variant": "#424754",
+                    "tertiary-fixed-dim": "#c5c6c8",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "tertiary-fixed": "#e1e2e4",
+                    "surface-tint": "#005ac2",
+                    "on-background": "#121c2a",
+                    "surface-container-low": "#eff4ff",
+                    "surface": "#f8f9ff",
+                    "surface-container-highest": "#d9e3f6",
+                    "on-primary-fixed-variant": "#004395",
+                    "surface-container-high": "#dee9fc",
+                    "secondary": "#855300",
+                    "on-primary-container": "#fefcff",
+                    "error-container": "#ffdad6",
+                    "primary-fixed": "#d8e2ff",
+                    "outline-variant": "#c2c6d6",
+                    "tertiary": "#5a5c5e",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "on-secondary-container": "#684000",
+                    "secondary-fixed": "#ffddb8",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#121c2a",
+                    "on-primary": "#ffffff",
+                    "background": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "touch-target-min": "96px",
+                    "stack-gap": "16px",
+                    "gutter": "24px",
+                    "margin-tablet": "40px",
+                    "grid-gap": "24px"
+            },
+            "fontFamily": {
+                    "label-lg": [
+                            "Noto Sans Arabic"
+                    ],
+                    "headline-sm": [
+                            "Noto Sans Arabic"
+                    ],
+                    "headline-md-mobile": [
+                            "Noto Sans Arabic"
+                    ],
+                    "headline-lg": [
+                            "Noto Sans Arabic"
+                    ],
+                    "body-md": [
+                            "Noto Sans Arabic"
+                    ],
+                    "body-lg": [
+                            "Noto Sans Arabic"
+                    ],
+                    "headline-md": [
+                            "Noto Sans Arabic"
+                    ],
+                    "headline-lg-mobile": [
+                            "Noto Sans Arabic"
+                    ]
+            },
+            "fontSize": {
+                    "label-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-sm": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "60px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "20px",
+                            {
+                                    "lineHeight": "30px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-md": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-4">
+<!-- Login Container -->
+<main class="w-full max-w-[400px] bg-surface-container-lowest rounded-[24px] shadow-[0_8px_30px_rgba(0,0,0,0.08)] overflow-hidden flex flex-col p-8 gap-8 relative border border-outline-variant/30">
+<!-- Header -->
+<header class="flex flex-col items-center gap-2 text-center">
+<div class="w-16 h-16 bg-primary-container text-on-primary-container rounded-2xl flex items-center justify-center mb-2 shadow-sm">
+<span class="material-symbols-outlined text-4xl">medical_services</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">وصال</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">بوابة مقدمي الرعاية</p>
+</header>
+<!-- Form -->
+<form action="#" class="flex flex-col gap-6" id="loginForm" method="POST">
+<!-- Email Input -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-on-surface" for="email">البريد الإلكتروني</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">mail</span>
+<input class="w-full bg-surface-container h-[56px] rounded-xl pr-12 pl-4 font-body-md text-body-md text-on-surface border-none focus:ring-2 focus:ring-primary transition-shadow placeholder:text-on-surface-variant/50" dir="ltr" id="email" name="email" placeholder="أدخل بريدك الإلكتروني" required="" style="text-align: right;" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<label class="font-label-lg text-label-lg text-on-surface" for="password">كلمة المرور</label>
+<a class="font-body-md text-[14px] text-primary hover:underline font-medium" href="#">نسيت كلمة المرور؟</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant">lock</span>
+<input class="w-full bg-surface-container h-[56px] rounded-xl pr-12 pl-12 font-body-md text-body-md text-on-surface border-none focus:ring-2 focus:ring-primary transition-shadow placeholder:text-on-surface-variant/50" dir="ltr" id="password" name="password" placeholder="أدخل كلمة المرور" required="" style="text-align: right;" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors focus:outline-none" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-3">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface-container h-[20px] w-[20px]" id="remember" name="remember" type="checkbox"/>
+<label class="font-body-md text-body-md text-on-surface select-none cursor-pointer" for="remember">تذكرني</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-[56px] bg-primary text-on-primary rounded-xl font-label-lg text-label-lg hover:bg-primary-fixed-variant hover:shadow-md transition-all active:scale-[0.98] mt-2 flex justify-center items-center gap-2" type="submit">
+<span>تسجيل الدخول</span>
+<span class="material-symbols-outlined" style="font-size: 20px;">login</span>
+</button>
+</form>
+</main>
+<script>
+        // Simple form interaction (prevent default for demo)
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> <span>جاري الدخول...</span>';
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                // Simulate success or redirect here
+            }, 1500);
+        });
+    </script>
+</body></html>
