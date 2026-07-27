@@ -22,6 +22,11 @@ vi.mock("@/features/auth/profile-display-name", () => ({
   ProfileDisplayName: ({ fallback }: { fallback: string }) => <>{fallback}</>,
 }));
 
+vi.mock("@/components/shared/linked-family-lists", () => ({
+  LinkedCaregiversList: () => <p>لم يتم ربط أي شخص بعد</p>,
+  LinkedPatientsList: () => <p>لم يتم ربط أي شخص بعد</p>,
+}));
+
 const hospitalTerms =
   /مريض|المرضى|غرفة|جناح|مستشفى|عيادة|طاقم طبي|نظام إدارة الرعاية|حالة الرعاية|القسم الطبي/;
 
@@ -77,11 +82,7 @@ describe("family-home product language", () => {
   });
 
   it("shows honest empty states instead of development people or requests", async () => {
-    const { container, unmount } = render(
-      await CaregiverPatientsPage({
-        searchParams: Promise.resolve({}),
-      }),
-    );
+    const { container, unmount } = render(<CaregiverPatientsPage />);
     expect(screen.getAllByText("الأشخاص المرتبطون").length).toBeGreaterThan(0);
     expect(screen.getByText("لم يتم ربط أي شخص بعد")).toBeInTheDocument();
     expect(screen.queryByText("أحمد عبد الله")).not.toBeInTheDocument();

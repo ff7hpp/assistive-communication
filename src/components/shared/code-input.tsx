@@ -3,10 +3,11 @@
 import { useRef, useState } from "react";
 
 interface CodeInputProps {
+  onChange?: (code: string) => void;
   onComplete?: (code: string) => void;
 }
 
-export function CodeInput({ onComplete }: CodeInputProps) {
+export function CodeInput({ onChange, onComplete }: CodeInputProps) {
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const inputs = useRef<Array<HTMLInputElement | null>>([]);
 
@@ -15,6 +16,7 @@ export function CodeInput({ onComplete }: CodeInputProps) {
     const next = [...digits];
     next[index] = digit;
     setDigits(next);
+    onChange?.(next.join(""));
 
     if (digit && index < 5) inputs.current[index + 1]?.focus();
     if (digit && index === 5 && next.every(Boolean)) onComplete?.(next.join(""));

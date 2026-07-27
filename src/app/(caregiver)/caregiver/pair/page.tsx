@@ -22,9 +22,6 @@ export default function PairPage() {
             <p className="mt-3 text-lg leading-8 text-muted">
               أدخل الرمز المكون من ٦ أرقام الظاهر على جهاز المستخدم
             </p>
-            <p className="mt-2 text-sm leading-6 text-muted">
-              الربط الفعلي غير متاح حالياً. يمكنك تجربة إدخال الرمز فقط.
-            </p>
           </div>
           <PairingForm />
           <Link
