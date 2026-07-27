@@ -72,7 +72,10 @@ export function CaregiverLoginForm() {
         parsed.data.password,
       );
       stage = "loading session";
-      const profile = await getUserProfile(credential.user.uid);
+      const profile = await getUserProfile(
+        credential.user.uid,
+        "caregiver",
+      );
 
       if (profile?.role !== "caregiver") {
         await signOut(auth);

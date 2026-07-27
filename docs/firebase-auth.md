@@ -17,10 +17,19 @@ is logged safely but never blocks the sign-in request.
 
 ### Patient
 
-1. Validate the name with Zod.
-2. Sign in with Firebase Anonymous Authentication.
-3. Atomically create `users/{uid}` and `patients/{uid}`.
-4. Load the profile and continue to `/patient`.
+1. Wait for Firebase Authentication session restoration.
+2. If the restored anonymous user already has both profile documents, continue
+   directly to `/patient` without writing them again.
+3. Otherwise validate the name with Zod and sign in anonymously only when no
+   user is already authenticated.
+4. Read `users/{uid}` and `patients/{uid}` in a Firestore transaction.
+5. Create only the missing document, or both documents for a first-time user.
+6. Reload the complete profile and continue to `/patient` only after the
+   transaction succeeds.
+
+The transaction preserves an existing document's `createdAt`, role, ownership,
+and display name. A later intentional name change updates only `displayName`
+and `updatedAt` in both documents.
 
 ### Caregiver registration
 
@@ -76,11 +85,16 @@ The rules:
 - restrict each document to the matching authenticated UID;
 - validate allowed fields and basic field types;
 - require the role-specific document to match `users/{uid}`;
-- prevent role, auth UID, email, and creation timestamp changes;
+- prevent role, auth UID, email, active state, and creation timestamp changes;
+- require patient name updates to keep `users/{uid}` and `patients/{uid}`
+  synchronized;
+- permit an owner to read either patient profile document so an interrupted
+  first-time setup can recover the missing half;
 - deny deletes and all unspecified collections.
 
-The profile pairs are written with a Firestore batch. Rules use `getAfter()` to
-validate the corresponding `users/{uid}` role before the batch commits.
+Patient profile recovery uses a Firestore transaction; caregiver registration
+uses a batch. Rules use `getAfter()` to validate matching profile state before
+either atomic write commits.
 
 ## Manual Firebase steps
 

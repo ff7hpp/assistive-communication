@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { signInAnonymously, signOut } from "firebase/auth";
+import { useEffect, useState, type FormEvent } from "react";
+import { signInAnonymously } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/features/auth/auth-provider";
 import {
@@ -13,23 +13,37 @@ import {
 import { AuthFailureFeedback } from "@/features/auth/auth-failure-feedback";
 import { configureAuthPersistence } from "@/features/auth/auth-persistence";
 import { patientSetupSchema } from "@/features/auth/auth-schemas";
-import { createPatientProfile } from "@/features/auth/firestore-profiles";
+import { ensurePatientProfile } from "@/features/auth/firestore-profiles";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
 import { patients } from "@/data/mock-data";
 import { useHydrated } from "@/features/auth/use-hydrated";
 
 export function PatientSetupForm() {
   const router = useRouter();
-  const { refreshProfile } = useAuth();
+  const { user, profile, loading, refreshProfile } = useAuth();
   const hydrated = useHydrated();
   const [nameError, setNameError] = useState<string | null>(null);
   const [authError, setAuthError] = useState<AuthFailure | null>(null);
   const [pending, setPending] = useState(false);
 
+  useEffect(() => {
+    if (loading || !user || !profile) {
+      return;
+    }
+
+    router.replace(
+      profile.role === "patient" ? "/patient" : "/caregiver/dashboard",
+    );
+  }, [loading, profile, router, user]);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setNameError(null);
     setAuthError(null);
+
+    if (loading) {
+      return;
+    }
 
     const formData = new FormData(event.currentTarget);
     const parsed = patientSetupSchema.safeParse({
@@ -42,28 +56,21 @@ export function PatientSetupForm() {
     }
 
     setPending(true);
-    let auth: ReturnType<typeof getFirebaseClientAuth> | null = null;
-    let createdAnonymousSession = false;
     let stage: AuthStage = "initializing";
 
     try {
-      auth = getFirebaseClientAuth();
+      const auth = getFirebaseClientAuth();
       await configureAuthPersistence(auth, "local");
       stage = "authenticating";
-      const existingAnonymousUser = auth.currentUser?.isAnonymous
-        ? auth.currentUser
-        : null;
-      const credential =
-        existingAnonymousUser
-          ? { user: existingAnonymousUser }
-          : await signInAnonymously(auth);
-      createdAnonymousSession = !existingAnonymousUser;
+      const currentUser = auth.currentUser;
+      if (currentUser && !currentUser.isAnonymous) {
+        throw { code: "failed-precondition" };
+      }
+      const patientUser =
+        currentUser ?? (await signInAnonymously(auth)).user;
 
       stage = "saving profile";
-      await createPatientProfile(
-        credential.user.uid,
-        parsed.data.displayName,
-      );
+      await ensurePatientProfile(patientUser.uid, parsed.data.displayName);
       stage = "loading session";
       const profile = await refreshProfile({ throwOnError: true });
       if (profile?.role !== "patient") {
@@ -71,13 +78,6 @@ export function PatientSetupForm() {
       }
       router.replace("/patient");
     } catch (error) {
-      if (
-        stage !== "loading session" &&
-        createdAnonymousSession &&
-        auth?.currentUser?.isAnonymous
-      ) {
-        await signOut(auth).catch(() => undefined);
-      }
       const failure = createAuthFailure(error, stage);
       logSafeAuthError(failure);
       setAuthError(failure);
@@ -94,7 +94,7 @@ export function PatientSetupForm() {
           name="name"
           autoComplete="name"
           defaultValue={patients[0].name}
-          disabled={!hydrated || pending}
+          disabled={!hydrated || loading || pending}
           required
           aria-invalid={Boolean(nameError)}
           aria-describedby={nameError ? "patient-name-error" : undefined}
@@ -114,7 +114,7 @@ export function PatientSetupForm() {
       ) : null}
       <button
         type="submit"
-        disabled={!hydrated || pending}
+        disabled={!hydrated || loading || pending}
         className="min-h-16 rounded-xl bg-primary px-6 text-xl font-bold text-on-primary shadow-lg disabled:cursor-wait disabled:opacity-70"
       >
         {pending ? "جارٍ بدء الاستخدام..." : "بدء الاستخدام"}

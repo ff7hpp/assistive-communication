@@ -61,7 +61,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(currentUser);
 
     try {
-      const nextProfile = await getUserProfile(currentUser.uid);
+      const nextProfile = await getUserProfile(
+        currentUser.uid,
+        currentUser.isAnonymous ? "patient" : undefined,
+      );
       if (currentObservation === observation.current) {
         setProfile(nextProfile);
         setError(null);
@@ -103,7 +106,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         try {
-          const nextProfile = await getUserProfile(nextUser.uid);
+          const nextProfile = await getUserProfile(
+            nextUser.uid,
+            nextUser.isAnonymous ? "patient" : undefined,
+          );
           if (currentObservation === observation.current) {
             setProfile(nextProfile);
           }

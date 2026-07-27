@@ -16,6 +16,23 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/users/$(uid)).data.role == role;
     }
 
+    function patientProfileMatchesAfter(uid, displayName) {
+      return existsAfter(/databases/$(database)/documents/patients/$(uid))
+        && getAfter(
+          /databases/$(database)/documents/patients/$(uid)
+        ).data.authUid == uid
+        && getAfter(
+          /databases/$(database)/documents/patients/$(uid)
+        ).data.displayName == displayName;
+    }
+
+    function patientUserMatchesAfter(uid, displayName) {
+      return hasRoleAfter(uid, 'patient')
+        && getAfter(
+          /databases/$(database)/documents/users/$(uid)
+        ).data.displayName == displayName;
+    }
+
     function validName(data) {
       return data.displayName is string
         && data.displayName.size() >= 2
@@ -79,13 +96,20 @@ service cloud.firestore {
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.diff(resource.data).affectedKeys()
           .hasOnly(['displayName', 'updatedAt'])
+        && (
+          request.resource.data.role != 'patient'
+          || patientProfileMatchesAfter(
+            uid,
+            request.resource.data.displayName
+          )
+        )
         && request.resource.data.updatedAt == request.time;
       allow delete: if false;
     }
 
     match /patients/{uid} {
       allow create: if isOwner(uid)
-        && hasRoleAfter(uid, 'patient')
+        && patientUserMatchesAfter(uid, request.resource.data.displayName)
         && request.resource.data.authUid == uid
         && request.resource.data.active is bool
         && validName(request.resource.data)
@@ -104,13 +128,13 @@ service cloud.firestore {
           'createdAt',
           'updatedAt'
         ]);
-      allow read: if isOwner(uid) && hasRole(uid, 'patient');
+      allow read: if isOwner(uid);
       allow update: if isOwner(uid)
-        && hasRole(uid, 'patient')
+        && patientUserMatchesAfter(uid, request.resource.data.displayName)
         && request.resource.data.authUid == resource.data.authUid
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['displayName', 'active', 'updatedAt'])
+          .hasOnly(['displayName', 'updatedAt'])
         && request.resource.data.active is bool
         && validName(request.resource.data)
         && request.resource.data.updatedAt == request.time

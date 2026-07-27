@@ -39,4 +39,27 @@ describe("RoleGuard", () => {
     expect(screen.getByText("جارٍ استعادة الجلسة...")).toBeVisible();
     expect(mocks.replace).not.toHaveBeenCalled();
   });
+
+  it("renders an authenticated patient without redirecting back to setup", () => {
+    mocks.useAuth.mockReturnValue({
+      user: { uid: "patient-1", isAnonymous: true },
+      profile: {
+        role: "patient",
+        displayName: "أحمد عبد الله",
+      },
+      loading: false,
+      error: null,
+      refreshProfile: vi.fn(),
+      logout: vi.fn(),
+    });
+
+    render(
+      <RoleGuard role="patient">
+        <p>محتوى محمي</p>
+      </RoleGuard>,
+    );
+
+    expect(screen.getByText("محتوى محمي")).toBeVisible();
+    expect(mocks.replace).not.toHaveBeenCalled();
+  });
 });

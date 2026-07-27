@@ -6,10 +6,23 @@ import { CaregiverRegisterForm } from "@/features/auth/caregiver-register-form";
 import { PatientSetupForm } from "@/features/auth/patient-setup-form";
 
 const mocks = vi.hoisted(() => ({
-  auth: { currentUser: null as null | { isAnonymous?: boolean } },
+  auth: {
+    currentUser: null as null | {
+      uid: string;
+      isAnonymous: boolean;
+    },
+  },
+  authContext: {
+    user: null as null | { uid: string; isAnonymous: boolean },
+    profile: null as null | {
+      role: "patient" | "caregiver";
+      displayName: string;
+    },
+    loading: false,
+  },
   configurePersistence: vi.fn(),
   createCaregiverProfile: vi.fn(),
-  createPatientProfile: vi.fn(),
+  ensurePatientProfile: vi.fn(),
   createUser: vi.fn(),
   deleteUser: vi.fn(),
   getUserProfile: vi.fn(),
@@ -40,13 +53,14 @@ vi.mock("@/lib/firebase/client", () => ({
 
 vi.mock("@/features/auth/auth-provider", () => ({
   useAuth: () => ({
+    ...mocks.authContext,
     refreshProfile: mocks.refreshProfile,
   }),
 }));
 
 vi.mock("@/features/auth/firestore-profiles", () => ({
   createCaregiverProfile: mocks.createCaregiverProfile,
-  createPatientProfile: mocks.createPatientProfile,
+  ensurePatientProfile: mocks.ensurePatientProfile,
   getUserProfile: mocks.getUserProfile,
 }));
 
@@ -66,6 +80,9 @@ describe("Firebase authentication forms", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.auth.currentUser = null;
+    mocks.authContext.user = null;
+    mocks.authContext.profile = null;
+    mocks.authContext.loading = false;
     mocks.configurePersistence.mockResolvedValue("local");
     mocks.deleteUser.mockResolvedValue(undefined);
     mocks.refreshProfile.mockResolvedValue(null);
@@ -88,7 +105,7 @@ describe("Firebase authentication forms", () => {
     mocks.signInAnonymously.mockResolvedValue({
       user: { uid: "patient-1", isAnonymous: true },
     });
-    mocks.createPatientProfile.mockRejectedValue({
+    mocks.ensurePatientProfile.mockRejectedValue({
       code: "permission-denied",
     });
 
@@ -106,6 +123,53 @@ describe("Firebase authentication forms", () => {
       mocks.auth,
       "local",
     );
+  });
+
+  it("creates a first anonymous patient profile once", async () => {
+    const anonymousUser = { uid: "patient-1", isAnonymous: true };
+    mocks.signInAnonymously.mockResolvedValue({ user: anonymousUser });
+    mocks.ensurePatientProfile.mockResolvedValue({
+      role: "patient",
+      displayName: "أحمد عبد الله",
+    });
+    mocks.refreshProfile.mockResolvedValue({
+      role: "patient",
+      displayName: "أحمد عبد الله",
+    });
+
+    render(<PatientSetupForm />);
+    const form = screen.getByRole("button", { name: "بدء الاستخدام" })
+      .closest("form") as HTMLFormElement;
+    dispatchSubmit(form);
+
+    await waitFor(() =>
+      expect(mocks.replace).toHaveBeenCalledWith("/patient"),
+    );
+    expect(mocks.signInAnonymously).toHaveBeenCalledTimes(1);
+    expect(mocks.ensurePatientProfile).toHaveBeenCalledTimes(1);
+    expect(mocks.ensurePatientProfile).toHaveBeenCalledWith(
+      "patient-1",
+      expect.any(String),
+    );
+  });
+
+  it("redirects a returning patient without signing in or rewriting profiles", async () => {
+    mocks.authContext.user = {
+      uid: "patient-1",
+      isAnonymous: true,
+    };
+    mocks.authContext.profile = {
+      role: "patient",
+      displayName: "أحمد عبد الله",
+    };
+
+    render(<PatientSetupForm />);
+
+    await waitFor(() =>
+      expect(mocks.replace).toHaveBeenCalledWith("/patient"),
+    );
+    expect(mocks.signInAnonymously).not.toHaveBeenCalled();
+    expect(mocks.ensurePatientProfile).not.toHaveBeenCalled();
   });
 
   it("prevents normal caregiver login and restores submit after auth failure", async () => {
