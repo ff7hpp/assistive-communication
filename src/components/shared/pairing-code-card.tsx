@@ -9,7 +9,7 @@ export function PairingCodeCard({ code = "482915" }: { code?: string }) {
       <div>
         <h1 className="text-3xl font-bold md:text-4xl">رمز الربط</h1>
         <p className="mt-2 text-lg text-muted">
-          أعطِ هذا الرمز لمقدم الرعاية لربط جهازه
+          رمز تجريبي للمعاينة فقط؛ الربط الفعلي غير متاح حالياً
         </p>
       </div>
       <div className="flex gap-2" dir="ltr" aria-label={`رمز الربط ${code}`}>
@@ -24,7 +24,7 @@ export function PairingCodeCard({ code = "482915" }: { code?: string }) {
       </div>
       <p className="flex items-center gap-2 rounded-xl bg-surface-low px-4 py-3 text-muted">
         <MaterialIcon name="timer" />
-        ينتهي الرمز خلال 04:59 دقيقة
+        ميزة الربط ستتوفر في مرحلة لاحقة
       </p>
     </section>
   );

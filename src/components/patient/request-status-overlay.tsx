@@ -18,24 +18,23 @@ interface RequestStatusOverlayProps {
 const stateCopy = {
   sending: {
     icon: "send",
-    title: "جارٍ إرسال الطلب...",
-    description: "سيصل طلبك إلى مقدم الرعاية خلال لحظات.",
+    title: "جارٍ تجهيز الطلب...",
+    description: "هذه معاينة محلية للطلب.",
   },
   success: {
     icon: "check_circle",
-    title: "تم إرسال طلبك",
-    description: "استلم مقدم الرعاية طلبك.",
+    title: "تم اختيار طلبك",
+    description: "هذه معاينة على هذا الجهاز فقط. لم يُرسل الطلب إلى فرد العائلة.",
   },
   failure: {
     icon: "wifi_off",
-    title: "لم يتم إرسال الطلب",
-    description: "تحقق من اتصال الإنترنت وحاول مرة أخرى.",
+    title: "تعذر تجهيز الطلب",
+    description: "لم يُحفظ الطلب ولم يُرسل. حاول مرة أخرى.",
   },
   offline: {
     icon: "cloud_off",
     title: "لا يوجد اتصال بالإنترنت",
-    description:
-      "تم حفظ الطلب وسيتم إرساله عند عودة الاتصال. لم يستلم مقدم الرعاية الطلب بعد.",
+    description: "هذه معاينة فقط. لم يُحفظ الطلب ولم يُرسل بعد.",
   },
 } as const;
 
@@ -96,7 +95,7 @@ export function RequestStatusOverlay({
         {state === "offline" ? (
           <span className="inline-flex items-center gap-2 rounded-full bg-surface-highest px-5 py-2 font-bold text-muted">
             <MaterialIcon name="cloud_off" />
-            محفوظ دون اتصال
+            حالة تجريبية: غير مرسل
           </span>
         ) : null}
         {success ? (

@@ -19,7 +19,7 @@ export default function PatientSetupPage() {
             </span>
             <h2 className="mt-5 text-3xl font-bold">مرحباً بك في وصال</h2>
             <p className="mt-2 leading-7 text-muted">
-              اكتب الاسم الذي سيظهر لمقدمي الرعاية.
+              اكتب الاسم الذي سيظهر لأفراد عائلتك.
             </p>
           </div>
           <PatientSetupForm />

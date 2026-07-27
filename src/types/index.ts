@@ -8,6 +8,7 @@ export type PatientRequestId =
 
 export type RequestStatus =
   | "new"
+  | "seen"
   | "responding"
   | "completed"
   | "failed"
@@ -32,7 +33,7 @@ export interface Caregiver {
 export interface Patient {
   id: string;
   name: string;
-  room: string;
+  relationship: string;
   connection: ConnectionStatus;
   lastSeen: string;
   latestRequestId: PatientRequestId;

@@ -7,10 +7,15 @@ export type CaregiverDestination =
   | "dashboard"
   | "requests"
   | "patients"
-  | "notifications"
   | "settings";
 
 const destinations = [
+  {
+    id: "dashboard",
+    href: "/caregiver/dashboard",
+    label: "الرئيسية",
+    icon: "home",
+  },
   {
     id: "requests",
     href: "/caregiver/requests",
@@ -20,14 +25,8 @@ const destinations = [
   {
     id: "patients",
     href: "/caregiver/patients",
-    label: "المرضى",
+    label: "الأشخاص",
     icon: "group",
-  },
-  {
-    id: "notifications",
-    href: "/caregiver/notifications",
-    label: "الإشعارات",
-    icon: "notifications",
   },
   {
     id: "settings",
@@ -37,15 +36,7 @@ const destinations = [
   },
 ] as const;
 
-const desktopDestinations = [
-  {
-    id: "dashboard",
-    href: "/caregiver/dashboard",
-    label: "الرئيسية",
-    icon: "home",
-  },
-  ...destinations.filter((destination) => destination.id !== "notifications"),
-] as const;
+const desktopDestinations = destinations;
 
 function DestinationLink({
   destination,
@@ -74,7 +65,7 @@ export function CaregiverBottomNavigation({
   active: CaregiverDestination;
 }) {
   return (
-    <nav className="mobile-bottom-nav" aria-label="تنقل مقدم الرعاية">
+    <nav className="mobile-bottom-nav" aria-label="تنقل أفراد العائلة">
       {destinations.map((destination) => (
         <Link
           key={destination.id}
@@ -102,7 +93,7 @@ export function CaregiverShell({
     <div className="caregiver-layout">
       <aside className="desktop-rail" aria-label="تنقل سطح المكتب">
         <BrandMark compact />
-        <p className="mb-4 mt-1 text-sm text-muted">نظام إدارة الرعاية</p>
+        <p className="mb-4 mt-1 text-sm text-muted">تواصل عائلي بسيط</p>
         <nav className="grid gap-2">
           {desktopDestinations.map((destination) => (
             <DestinationLink
@@ -114,8 +105,8 @@ export function CaregiverShell({
         </nav>
         <div className="mt-auto rounded-2xl bg-white p-4 text-sm leading-6 text-muted">
           <MaterialIcon name="verified_user" className="mb-2 text-3xl text-primary" />
-          <p className="font-bold text-foreground">وصال قريب دائماً</p>
-          <p>البيئة مطمئنة ومستقرة.</p>
+          <p className="font-bold text-foreground">وصال يبقي عائلتك قريبة</p>
+          <p>تواصل بسيط بينك وبين عائلتك.</p>
         </div>
       </aside>
       <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between border-b border-outline-variant bg-white/95 px-4 backdrop-blur md:px-10">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { AppHeader } from "@/components/shared/app-header";
 import { MaterialIcon } from "@/components/ui/material-icon";
+import { patients } from "@/data/mock-data";
 
 export const metadata: Metadata = {
   title: "إعدادات المستخدم",
@@ -11,13 +12,19 @@ const preferences = [
   {
     id: "sound",
     icon: "volume_up",
-    title: "تنبيهات صوتية",
+    title: "الصوت عند الضغط",
     defaultChecked: true,
   },
   {
-    id: "flash",
-    icon: "highlight",
-    title: "فلاش مرئي",
+    id: "speech",
+    icon: "record_voice_over",
+    title: "قراءة الطلب بصوت مرتفع",
+    defaultChecked: true,
+  },
+  {
+    id: "visual",
+    icon: "visibility",
+    title: "التأكيد المرئي",
     defaultChecked: false,
   },
 ];
@@ -28,22 +35,16 @@ export default function PatientSettingsPage() {
       <AppHeader title="الإعدادات" backHref="/patient" />
       <main className="page-shell">
         <div className="mx-auto grid w-full max-w-4xl gap-6">
-          <section className="soft-card flex flex-wrap items-center justify-between gap-5 p-6 md:p-8">
+          <section className="soft-card flex items-center gap-5 p-6 md:p-8">
             <div className="flex items-center gap-4">
               <span className="grid size-16 place-items-center rounded-full bg-primary-fixed text-primary">
                 <MaterialIcon name="person" className="text-4xl" />
               </span>
               <div>
                 <p className="text-sm text-muted">اسم المستخدم</p>
-                <h2 className="text-2xl font-bold">المريض أحمد</h2>
+                <h2 className="text-2xl font-bold">{patients[0].name}</h2>
               </div>
             </div>
-            <button
-              aria-label="تعديل اسم المستخدم"
-              className="grid size-12 place-items-center rounded-xl bg-surface-container text-primary"
-            >
-              <MaterialIcon name="edit" />
-            </button>
           </section>
           <section className="grid gap-6 md:grid-cols-2">
             {preferences.map((preference) => (
@@ -77,17 +78,14 @@ export default function PatientSettingsPage() {
               <MaterialIcon name="chevron_left" />
             </Link>
             <Link
-              href="/patient/pairing"
+              href="/patient/install"
               className="flex min-h-20 items-center justify-between px-6 font-bold hover:bg-surface-low"
             >
               <span className="flex items-center gap-3">
-                <MaterialIcon name="language" className="text-3xl text-primary" />
-                اللغة
+                <MaterialIcon name="get_app" className="text-3xl text-primary" />
+                تثبيت التطبيق
               </span>
-              <span className="flex items-center gap-2 text-muted">
-                العربية
-                <MaterialIcon name="chevron_left" />
-              </span>
+              <MaterialIcon name="chevron_left" />
             </Link>
           </nav>
         </div>

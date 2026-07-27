@@ -5,9 +5,10 @@ import {
 } from "@/components/caregiver/caregiver-shell";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { LogoutButton } from "@/features/auth/logout-button";
+import { caregiverProfile } from "@/data/mock-data";
 
 export const metadata: Metadata = {
-  title: "إعدادات مقدم الرعاية",
+  title: "الإعدادات",
 };
 
 const settings = [
@@ -17,20 +18,9 @@ const settings = [
     label: "تنبيهات التطبيق",
   },
   {
-    href: "/caregiver/settings",
-    icon: "volume_up",
-    label: "إعدادات الصوت",
-  },
-  {
     href: "/caregiver/patients",
     icon: "devices",
     label: "الأجهزة المرتبطة",
-  },
-  {
-    href: "/caregiver/settings",
-    icon: "language",
-    label: "اللغة",
-    value: "العربية",
   },
   {
     href: "/caregiver/install",
@@ -48,11 +38,23 @@ export default function CaregiverSettingsPage() {
             <MaterialIcon name="person" className="text-5xl" />
           </span>
           <div>
-            <h2 className="text-2xl font-bold">أحمد عبدالله</h2>
-            <p className="text-muted">مقدم رعاية</p>
+            <h2 className="text-2xl font-bold">{caregiverProfile.name}</h2>
+            <p className="text-muted">{caregiverProfile.role}</p>
           </div>
         </section>
         <nav className="soft-card mt-6 overflow-hidden">
+          <label className="flex min-h-18 items-center gap-4 border-b border-outline-variant/50 px-5 py-4 hover:bg-surface-low">
+            <span className="grid size-11 place-items-center rounded-full bg-primary-fixed text-primary">
+              <MaterialIcon name="volume_up" className="text-2xl" />
+            </span>
+            <strong>إعدادات الصوت</strong>
+            <input
+              type="checkbox"
+              defaultChecked
+              aria-label="إعدادات الصوت"
+              className="mr-auto size-6 accent-primary"
+            />
+          </label>
           {settings.map((setting) => (
             <Link
               key={`${setting.icon}-${setting.label}`}
@@ -64,7 +66,6 @@ export default function CaregiverSettingsPage() {
               </span>
               <strong>{setting.label}</strong>
               <span className="mr-auto flex items-center gap-2 text-muted">
-                {setting.value}
                 <MaterialIcon name="chevron_left" />
               </span>
             </Link>

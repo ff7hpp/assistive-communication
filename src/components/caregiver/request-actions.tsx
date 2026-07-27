@@ -20,16 +20,16 @@ export function RequestActions() {
         <Button
           variant="secondary"
           fullWidth
-          onClick={() => setMessage("تم تحديث الحالة إلى قيد الاستجابة")}
+          onClick={() => setMessage("تم تحديث المعاينة على هذا الجهاز فقط.")}
         >
-          سأقوم بذلك
+          سأساعد
         </Button>
         <ConfirmDialog
-          triggerLabel="تم التنفيذ"
-          title="تأكيد اكتمال الطلب"
-          description="سيظهر الطلب كمكتمل لجميع مقدمي الرعاية."
-          confirmLabel="تأكيد الاكتمال"
-          onConfirm={() => setMessage("تم تحديث الحالة إلى مكتمل")}
+          triggerLabel="تمت المساعدة"
+          title="تأكيد المساعدة"
+          description="هذا تحديث محلي للمعاينة فقط، ولن يُرسل إلى أفراد العائلة."
+          confirmLabel="تأكيد المساعدة"
+          onConfirm={() => setMessage("تم تحديث المعاينة على هذا الجهاز فقط.")}
         />
       </div>
       <Toast message={message} visible={Boolean(message)} />

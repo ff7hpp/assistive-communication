@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     default: "وصال",
     template: "%s | وصال",
   },
-  description: "تطبيق تواصل مساعد يربط المستخدم بمقدمي الرعاية.",
+  description: "تطبيق تواصل بسيط وواضح بين أفراد العائلة.",
 };
 
 export const viewport: Viewport = {

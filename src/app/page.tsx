@@ -10,7 +10,7 @@ export default function WelcomePage() {
           <h1 className="sr-only">وصال - اختر دورك</h1>
           <BrandMark />
           <p className="text-lg leading-8 text-muted">
-            تطبيق التواصل الميسر لمساعدة أحبائك.
+            تواصل بسيط وواضح بين أفراد العائلة.
           </p>
         </header>
         <section className="grid w-full gap-4" aria-label="اختر دورك">
@@ -28,9 +28,9 @@ export default function WelcomePage() {
             className="soft-card group flex min-h-40 flex-col items-center justify-center gap-4 border-2 border-transparent p-7 transition hover:border-secondary-container active:scale-[0.99]"
           >
             <span className="grid size-16 place-items-center rounded-full bg-warning-container text-secondary">
-              <MaterialIcon name="medical_services" className="text-4xl" />
+              <MaterialIcon name="family_restroom" className="text-4xl" />
             </span>
-            <strong className="text-2xl">أنا مقدم الرعاية</strong>
+            <strong className="text-2xl">أنا من أفراد العائلة</strong>
           </Link>
         </section>
       </div>

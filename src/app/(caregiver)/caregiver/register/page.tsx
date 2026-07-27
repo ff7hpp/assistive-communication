@@ -15,7 +15,7 @@ export default function CaregiverRegisterPage() {
           <header>
             <h1 className="text-3xl font-bold text-primary">إنشاء حساب</h1>
             <p className="mt-2 text-muted">
-              سجل كمقدم رعاية للبدء في استخدام وصال
+              أنشئ حساباً لتبقى قريباً من أفراد عائلتك
             </p>
           </header>
           <CaregiverRegisterForm />

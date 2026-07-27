@@ -10,10 +10,10 @@ import {
 } from "@/components/caregiver/collection-state";
 import { DashboardMetric } from "@/components/caregiver/dashboard-metric";
 import { MaterialIcon } from "@/components/ui/material-icon";
-import { careRequests, patients } from "@/data/mock-data";
+import { caregiverProfile, careRequests, patients } from "@/data/mock-data";
 
 export const metadata: Metadata = {
-  title: "لوحة مقدم الرعاية",
+  title: "الرئيسية",
 };
 
 const stateValues = new Set(["loading", "empty", "error", "offline"]);
@@ -31,11 +31,13 @@ export default async function CaregiverDashboardPage({
     state === "loading" || state === "empty" || state === "error";
 
   return (
-    <CaregiverShell active="dashboard" title="لوحة التحكم">
+    <CaregiverShell active="dashboard" title="الرئيسية">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold md:text-4xl">أهلاً بك، محمد</h2>
-          <p className="mt-2 text-muted">إليك نظرة عامة على حالة الرعاية اليوم.</p>
+          <h2 className="text-3xl font-bold md:text-4xl">
+            أهلاً بك، {caregiverProfile.name.split(" ")[0]}
+          </h2>
+          <p className="mt-2 text-muted">تابع طلبات أفراد عائلتك بسهولة</p>
         </div>
         <Link
           href="/caregiver/pair"
@@ -53,21 +55,21 @@ export default async function CaregiverDashboardPage({
               icon="notifications_active"
               value="٢"
               label="طلبات جديدة"
-              description="تحتاج لتدخل فوري"
+              description="بانتظار الاطلاع"
             />
             <DashboardMetric
               icon="pending_actions"
               value="١"
-              label="قيد الاستجابة"
-              description="يتم التعامل معها الآن"
+              label="قيد المساعدة"
+              description="يقوم أحد أفراد العائلة بالمساعدة"
               tone="warning"
             />
             <div className="hidden md:block">
               <DashboardMetric
                 icon="task_alt"
                 value="١٥"
-                label="مكتمل"
-                description="تم إنجازها اليوم"
+                label="تمت المساعدة"
+                description="تمت مساعدتها اليوم"
                 tone="success"
               />
             </div>
@@ -92,7 +94,7 @@ export default async function CaregiverDashboardPage({
             </section>
             <section className="soft-card p-5 md:p-6">
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-2xl font-bold">المرضى المتصلون</h2>
+                <h2 className="text-2xl font-bold">الأشخاص المتصلون</h2>
                 <Link href="/caregiver/patients" className="font-bold text-primary">
                   عرض الكل
                 </Link>

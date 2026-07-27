@@ -26,8 +26,8 @@ export function CaregiverRequestCard({
             {patient.name.charAt(0)}
           </span>
           <div className="min-w-0">
-            <h2 className="truncate text-lg font-bold">{patient.name}</h2>
-            <p className="truncate text-sm text-muted">{patient.room}</p>
+            <h2 className="break-words text-lg font-bold">{patient.name}</h2>
+            <p className="break-words text-sm text-muted">{patient.relationship}</p>
           </div>
         </div>
         <StatusBadge status={request.status} />
@@ -50,7 +50,7 @@ export function CaregiverRequestCard({
           href={`/caregiver/requests/${request.id}`}
           className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 font-bold text-on-primary ${compact ? "text-sm" : ""}`}
         >
-          تفاصيل الطلب
+          عرض التفاصيل
         </Link>
       </div>
     </article>

@@ -119,12 +119,7 @@ export function CaregiverLoginForm() {
           ) : null}
         </label>
         <div className="grid gap-2 font-bold">
-          <span className="flex justify-between gap-3">
-            <label htmlFor="password">كلمة المرور</label>
-            <button type="button" className="text-sm text-primary">
-              نسيت كلمة المرور؟
-            </button>
-          </span>
+          <label htmlFor="password">كلمة المرور</label>
           <span className="relative">
             <MaterialIcon
               name="lock"

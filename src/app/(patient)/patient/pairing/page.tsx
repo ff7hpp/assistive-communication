@@ -14,13 +14,9 @@ export default function PatientPairingPage() {
         <PairingCodeCard />
         <p className="flex items-center gap-2 rounded-xl bg-surface-container px-5 py-3 text-muted">
           <MaterialIcon name="group" />
-          عدد مقدمي الرعاية المرتبطين: ٢
+          عدد أفراد العائلة المرتبطين: ٢
         </p>
-        <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
-          <button className="min-h-16 rounded-xl bg-primary px-5 font-bold text-on-primary">
-            <MaterialIcon name="refresh" className="ml-2 align-middle" />
-            إنشاء رمز جديد
-          </button>
+        <div className="grid w-full grid-cols-1 gap-3">
           <Link
             href="/patient/settings"
             className="flex min-h-16 items-center justify-center rounded-xl bg-surface-container px-5 font-bold"

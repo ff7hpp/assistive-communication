@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "وصال - التواصل المساعد",
+    name: "وصال - تواصل عائلي بسيط",
     short_name: "وصال",
-    description: "تطبيق تواصل مساعد يربط المستخدم بمقدمي الرعاية.",
+    description: "تطبيق تواصل بسيط وواضح بين أفراد العائلة.",
     start_url: "/",
     display: "standalone",
     background_color: "#f8f9ff",

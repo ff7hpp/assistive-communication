@@ -12,7 +12,7 @@ import { MaterialIcon } from "@/components/ui/material-icon";
 import { patients } from "@/data/mock-data";
 
 export const metadata: Metadata = {
-  title: "المرضى المرتبطون",
+  title: "الأشخاص المرتبطون",
 };
 
 const states = new Set(["loading", "empty", "error", "offline"]);
@@ -29,10 +29,10 @@ export default async function CaregiverPatientsPage({
   const hideList = state === "loading" || state === "empty" || state === "error";
 
   return (
-    <CaregiverShell active="patients" title="قائمة المرضى">
+    <CaregiverShell active="patients" title="الأشخاص المرتبطون">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold">قائمة المرضى</h2>
+          <h2 className="text-3xl font-bold">الأشخاص المرتبطون</h2>
           <p className="mt-1 text-muted">تابع حالة الأشخاص المرتبطين بحسابك.</p>
         </div>
         <Link
@@ -40,10 +40,10 @@ export default async function CaregiverPatientsPage({
           className="flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 font-bold text-on-primary"
         >
           <MaterialIcon name="add" />
-          إضافة مريض
+          ربط مستخدم جديد
         </Link>
       </header>
-      <CollectionState state={state} emptyTitle="لا يوجد مرضى حالياً" />
+      <CollectionState state={state} emptyTitle="لا يوجد أشخاص مرتبطون حالياً" />
       {!hideList ? (
         <section className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {patients.map((patient) => (

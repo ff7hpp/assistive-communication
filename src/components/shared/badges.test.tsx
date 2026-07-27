@@ -5,8 +5,9 @@ import type { RequestStatus } from "@/types";
 
 const labels: Record<RequestStatus, string> = {
   new: "جديد",
-  responding: "قيد الاستجابة",
-  completed: "مكتمل",
+  seen: "تمت المشاهدة",
+  responding: "قيد المساعدة",
+  completed: "تمت المساعدة",
   failed: "فشل الإرسال",
   queued: "محفوظ دون اتصال",
 };

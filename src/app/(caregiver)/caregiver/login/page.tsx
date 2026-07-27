@@ -13,7 +13,7 @@ export default function CaregiverLoginPage() {
         <header className="flex flex-col items-center gap-3 text-center">
           <h1 className="sr-only">تسجيل الدخول</h1>
           <BrandMark compact />
-          <p className="text-muted">بوابة مقدمي الرعاية</p>
+          <p className="text-muted">تواصل عائلي بسيط</p>
         </header>
         <CaregiverLoginForm />
       </section>

@@ -8,14 +8,14 @@ import type {
 export const caregiverProfile = {
   id: "caregiver-mohammed",
   name: "محمد خالد",
-  role: "مقدم رعاية",
+  role: "فرد من العائلة",
 };
 
 export const patients: Patient[] = [
   {
     id: "ahmed",
     name: "أحمد عبد الله",
-    room: "الغرفة ٤ - الجناح أ",
+    relationship: "والدي",
     connection: "online",
     lastSeen: "نشط الآن",
     latestRequestId: "water",
@@ -23,7 +23,7 @@ export const patients: Patient[] = [
   {
     id: "fatimah",
     name: "فاطمة علي",
-    room: "الغرفة ١٢ - الجناح ب",
+    relationship: "والدتي",
     connection: "online",
     lastSeen: "منذ ٥ دقائق",
     latestRequestId: "pain",
@@ -31,7 +31,7 @@ export const patients: Patient[] = [
   {
     id: "mahmoud",
     name: "محمود سعيد",
-    room: "المنزل",
+    relationship: "أخي",
     connection: "offline",
     lastSeen: "أمس",
     latestRequestId: "bathroom",
@@ -83,7 +83,7 @@ export const linkedCaregivers: Caregiver[] = [
   {
     id: "fatimah-caregiver",
     name: "فاطمة أحمد",
-    relation: "مقدمة رعاية",
+    relation: "ابنتي",
     connection: "offline",
   },
 ];
@@ -91,13 +91,13 @@ export const linkedCaregivers: Caregiver[] = [
 export const requestActivity: ActivityItem[] = [
   {
     id: "seen",
-    label: "تمت المشاهدة",
+    label: "تم اختيار الطلب في المعاينة",
     time: "منذ لحظات",
     complete: true,
   },
   {
     id: "sent",
-    label: "تم الإرسال",
+    label: "تم إنشاء السجل التجريبي محلياً",
     time: "منذ دقيقتين",
     complete: true,
   },

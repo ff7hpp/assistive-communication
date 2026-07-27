@@ -8,7 +8,7 @@ import { MaterialIcon } from "@/components/ui/material-icon";
 import { careRequests, getPatient } from "@/data/mock-data";
 
 export const metadata: Metadata = {
-  title: "تفاصيل المريض",
+  title: "تفاصيل المستخدم",
 };
 
 export default async function PatientDetailsPage({
@@ -23,7 +23,7 @@ export default async function PatientDetailsPage({
     .slice(0, 2);
 
   return (
-    <CaregiverShell active="patients" title="تفاصيل المريض">
+    <CaregiverShell active="patients" title="تفاصيل المستخدم">
       <section className="soft-card p-6 md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="flex items-center gap-4">
@@ -31,11 +31,11 @@ export default async function PatientDetailsPage({
               {patient.name.charAt(0)}
             </span>
             <div>
-              <p className="text-sm text-muted">ملف المريض</p>
+              <p className="text-sm text-muted">ملف المستخدم</p>
               <h2 className="text-3xl font-bold">{patient.name}</h2>
               <p className="mt-1 flex items-center gap-2 text-muted">
-                <MaterialIcon name="location_on" />
-                {patient.room}
+                <MaterialIcon name="family_restroom" />
+                {patient.relationship}
               </p>
             </div>
           </div>
@@ -52,7 +52,7 @@ export default async function PatientDetailsPage({
           </div>
         ) : (
           <div className="soft-card p-8 text-center text-muted">
-            لا توجد طلبات حديثة لهذا المريض.
+            لا توجد طلبات حديثة لهذا المستخدم.
           </div>
         )}
       </section>

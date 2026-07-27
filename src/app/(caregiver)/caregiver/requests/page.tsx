@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CaregiverRequestCard } from "@/components/caregiver/caregiver-request-card";
+import { RequestList } from "@/components/caregiver/request-list";
 import {
   CaregiverShell,
 } from "@/components/caregiver/caregiver-shell";
@@ -14,8 +14,6 @@ export const metadata: Metadata = {
 };
 
 const states = new Set(["loading", "empty", "error", "offline"]);
-const filters = ["الكل", "جديدة", "قيد الاستجابة", "مكتملة"];
-
 export default async function RequestsPage({
   searchParams,
 }: {
@@ -31,30 +29,12 @@ export default async function RequestsPage({
     <CaregiverShell active="requests" title="الطلبات">
       <header>
         <h2 className="text-3xl font-bold">الطلبات</h2>
-        <div className="mt-5 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="تصفية الطلبات">
-          {filters.map((filter, index) => (
-            <button
-              key={filter}
-              className={`min-h-11 shrink-0 rounded-full px-5 font-bold ${
-                index === 0
-                  ? "bg-primary text-on-primary"
-                  : "border border-outline-variant bg-surface-container text-muted"
-              }`}
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
       </header>
       <div className="mt-5">
         <CollectionState state={state} emptyTitle="لا توجد طلبات حالياً" />
       </div>
       {!hideList ? (
-        <section className="mt-5 grid gap-4 lg:grid-cols-2">
-          {careRequests.map((request) => (
-            <CaregiverRequestCard key={request.id} request={request} />
-          ))}
-        </section>
+        <RequestList requests={careRequests} />
       ) : null}
     </CaregiverShell>
   );

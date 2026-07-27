@@ -10,13 +10,18 @@ const statusDetails: Record<
     icon: "fiber_new",
     className: "bg-error-container text-error",
   },
+  seen: {
+    label: "تمت المشاهدة",
+    icon: "visibility",
+    className: "bg-primary-fixed text-primary",
+  },
   responding: {
-    label: "قيد الاستجابة",
+    label: "قيد المساعدة",
     icon: "pending_actions",
     className: "bg-warning-container text-warning",
   },
   completed: {
-    label: "مكتمل",
+    label: "تمت المساعدة",
     icon: "check_circle",
     className: "bg-success-container text-success",
   },

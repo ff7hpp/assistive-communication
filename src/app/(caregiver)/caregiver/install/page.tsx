@@ -30,11 +30,11 @@ export default function InstallGuidePage() {
         <section className="soft-card w-full max-w-md overflow-hidden">
           <header className="flex flex-col items-center gap-3 border-b border-outline-variant bg-surface-low p-7 text-center">
             <span className="grid size-20 place-items-center rounded-2xl bg-primary-fixed text-primary">
-              <MaterialIcon name="health_and_safety" className="text-5xl" />
+              <MaterialIcon name="family_home" className="text-5xl" />
             </span>
             <h2 className="text-3xl font-bold">تطبيق وصال</h2>
             <p className="leading-7 text-muted">
-              الرعاية بين يديك. ثبت التطبيق للوصول السريع.
+              ابقَ قريباً من عائلتك. ثبّت التطبيق للوصول السريع.
             </p>
           </header>
           <div className="p-7">

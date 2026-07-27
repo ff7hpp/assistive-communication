@@ -12,6 +12,7 @@ const protectedPatientRoutes = [
   "/patient/pairing",
   "/patient/settings",
   "/patient/caregivers",
+  "/patient/install",
 ] as const;
 
 const protectedCaregiverRoutes = [

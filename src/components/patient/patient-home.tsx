@@ -10,6 +10,8 @@ import {
 } from "@/components/patient/request-status-overlay";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { PATIENT_REQUESTS } from "@/constants/patient-requests";
+import { patients } from "@/data/mock-data";
+import { useAuth } from "@/features/auth/auth-provider";
 import type { PatientRequestDefinition } from "@/types";
 
 interface PatientHomeProps {
@@ -17,6 +19,7 @@ interface PatientHomeProps {
 }
 
 export function PatientHome({ preview }: PatientHomeProps) {
+  const { profile } = useAuth();
   const [state, setState] = useState<PatientRequestState>(preview ?? "idle");
   const [selectedRequest, setSelectedRequest] =
     useState<PatientRequestDefinition>(PATIENT_REQUESTS[0]);
@@ -60,7 +63,7 @@ export function PatientHome({ preview }: PatientHomeProps) {
             <MaterialIcon name="account_circle" className="text-3xl md:text-4xl" />
           </span>
           <p className="truncate text-lg font-bold md:text-2xl">
-            مرحباً، أحمد
+            مرحباً، {profile?.displayName ?? patients[0].name}
           </p>
         </div>
         <div className="flex items-center gap-2 md:gap-4">

@@ -6,13 +6,13 @@ import { linkedCaregivers } from "@/data/mock-data";
 import { MaterialIcon } from "@/components/ui/material-icon";
 
 export const metadata: Metadata = {
-  title: "مقدمو الرعاية",
+  title: "أفراد العائلة المرتبطون",
 };
 
 export default function LinkedCaregiversPage() {
   return (
     <>
-      <AppHeader title="مقدمو الرعاية" backHref="/patient/settings" />
+      <AppHeader title="أفراد العائلة المرتبطون" backHref="/patient/settings" />
       <main className="page-shell">
         <div className="mx-auto w-full max-w-4xl">
           <p className="mb-6 text-lg leading-8 text-muted">
@@ -28,7 +28,7 @@ export default function LinkedCaregiversPage() {
             className="mt-6 flex min-h-16 items-center justify-center gap-3 rounded-2xl bg-primary px-6 text-lg font-bold text-on-primary"
           >
             <MaterialIcon name="person_add" className="text-3xl" />
-            إضافة مقدم رعاية
+            إضافة فرد من العائلة
           </Link>
         </div>
       </main>

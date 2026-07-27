@@ -16,7 +16,7 @@ export function PatientProfileCard({ patient }: { patient: Patient }) {
           </span>
           <div>
             <h2 className="text-xl font-bold">{patient.name}</h2>
-            <p className="text-sm text-muted">{patient.room}</p>
+            <p className="text-sm text-muted">{patient.relationship}</p>
           </div>
         </div>
         <ConnectionBadge status={patient.connection} compact />

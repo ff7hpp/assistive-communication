@@ -34,7 +34,7 @@ export default async function RequestDetailsPage({
           <div className="flex items-start justify-between gap-3 text-right">
             <div>
               <h2 className="text-2xl font-bold">{patient.name}</h2>
-              <p className="text-muted">{patient.room}</p>
+              <p className="text-muted">{patient.relationship}</p>
             </div>
             <StatusBadge status={request.status} />
           </div>
@@ -52,6 +52,9 @@ export default async function RequestDetailsPage({
         <section className="soft-card p-6">
           <h2 className="mb-6 text-2xl font-bold">سجل الحالة</h2>
           <ActivityTimeline items={requestActivity} />
+          <p className="mt-5 rounded-xl bg-primary-fixed p-4 text-sm leading-6 text-primary">
+            هذا سجل تجريبي على هذا الجهاز فقط، ولا يثبت وصول طلب فعلي.
+          </p>
         </section>
         <RequestActions />
       </div>

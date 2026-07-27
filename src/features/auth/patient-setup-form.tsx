@@ -8,6 +8,7 @@ import { patientSetupSchema } from "@/features/auth/auth-schemas";
 import { getFirebaseAuthErrorMessage } from "@/features/auth/firebase-errors";
 import { createPatientProfile } from "@/features/auth/firestore-profiles";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
+import { patients } from "@/data/mock-data";
 
 export function PatientSetupForm() {
   const router = useRouter();
@@ -68,7 +69,7 @@ export function PatientSetupForm() {
         <input
           id="patient-name"
           name="name"
-          defaultValue="أحمد"
+          defaultValue={patients[0].name}
           required
           aria-invalid={Boolean(nameError)}
           aria-describedby={nameError ? "patient-name-error" : undefined}
