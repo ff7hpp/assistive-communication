@@ -1,6 +1,8 @@
 "use client";
 
 import { MaterialIcon } from "@/components/ui/material-icon";
+import { AuthFailureFeedback } from "@/features/auth/auth-failure-feedback";
+import type { AuthFailure } from "@/features/auth/auth-diagnostics";
 
 export function AuthLoadingScreen({
   message = "جارٍ استعادة الجلسة...",
@@ -25,20 +27,19 @@ export function AuthLoadingScreen({
 }
 
 export function AuthErrorScreen({
-  message,
+  failure,
   onRetry,
 }: {
-  message: string;
+  failure: AuthFailure;
   onRetry: () => void;
 }) {
   return (
     <main className="page-shell flex items-center justify-center">
       <div
         className="soft-card grid max-w-md justify-items-center gap-4 p-8 text-center"
-        role="alert"
       >
         <MaterialIcon name="error" className="text-5xl text-error" />
-        <p className="font-bold">{message}</p>
+        <AuthFailureFeedback failure={failure} />
         <button
           type="button"
           onClick={onRetry}

@@ -45,6 +45,30 @@ test("public authentication routes load without browser errors", async ({
   expect(errors).toEqual([]);
 });
 
+test("authentication forms cannot submit before hydration", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+
+  for (const route of [
+    "/patient/setup",
+    "/caregiver/login",
+    "/caregiver/register",
+  ]) {
+    await page.goto(route);
+    expect(
+      await page.locator("form input").evaluateAll((inputs) =>
+        inputs.every((input) => (input as HTMLInputElement).disabled),
+      ),
+    ).toBe(true);
+    await expect(page.locator('form button[type="submit"]')).toBeDisabled();
+    expect(new URL(page.url()).search).toBe("");
+  }
+
+  await context.close();
+});
+
 test("signed-out users cannot open patient routes", async ({ page }) => {
   for (const route of protectedPatientRoutes) {
     await page.goto(route);

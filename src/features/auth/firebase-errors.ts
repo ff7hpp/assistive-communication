@@ -1,5 +1,7 @@
 const arabicAuthErrors: Record<string, string> = {
   "auth/email-already-in-use": "البريد الإلكتروني مستخدم بالفعل.",
+  "auth/unauthorized-domain":
+    "هذا النطاق غير مصرح له في Firebase Authentication.",
   "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   "auth/invalid-email": "أدخل بريداً إلكترونياً صحيحاً.",
   "auth/network-request-failed": "تعذر الاتصال بالشبكة. حاول مرة أخرى.",
@@ -11,23 +13,27 @@ const arabicAuthErrors: Record<string, string> = {
   "auth/wrong-password": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
   "permission-denied": "ليس لديك صلاحية لإتمام هذه العملية.",
   unavailable: "الخدمة غير متاحة حالياً. حاول مرة أخرى.",
+  "failed-precondition": "إعداد الخدمة غير مكتمل. راجع إعداد Firebase.",
 };
 
-function getErrorCode(error: unknown): string | undefined {
+export function getSafeFirebaseErrorCode(error: unknown): string | undefined {
   if (
     typeof error === "object" &&
     error !== null &&
     "code" in error &&
     typeof error.code === "string"
   ) {
-    return error.code;
+    const code = error.code;
+    return /^[a-z][a-z0-9-]*(?:\/[a-z][a-z0-9-]*)?$/.test(code)
+      ? code
+      : undefined;
   }
 
   return undefined;
 }
 
 export function getFirebaseAuthErrorMessage(error: unknown): string {
-  const code = getErrorCode(error);
+  const code = getSafeFirebaseErrorCode(error);
 
   return (
     (code ? arabicAuthErrors[code] : undefined) ??

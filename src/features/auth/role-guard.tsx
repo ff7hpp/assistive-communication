@@ -51,7 +51,7 @@ export function RoleGuard({
   if (error) {
     return (
       <AuthErrorScreen
-        message={error}
+        failure={error}
         onRetry={() => {
           void refreshProfile();
         }}

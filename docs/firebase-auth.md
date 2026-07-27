@@ -11,6 +11,10 @@ authorization. `firestore.rules` is the enforcement boundary for profile data.
 
 ## Authentication flows
 
+Before sign-in, the browser tries local Firebase Auth persistence. If local
+storage is unavailable, it falls back to session persistence. A storage failure
+is logged safely but never blocks the sign-in request.
+
 ### Patient
 
 1. Validate the name with Zod.
@@ -94,3 +98,27 @@ validate the corresponding `users/{uid}` role before the batch commits.
 
 No `.firebaserc` is committed, so the project selection remains local. This
 phase does not deploy Firebase or Vercel and does not enable billing.
+
+## Android LAN testing
+
+Start Next.js on all local interfaces:
+
+```powershell
+npm run dev:lan
+```
+
+Open `http://<computer-lan-ip>:3000` on Android Chrome while both devices use
+the same network. HTTP on a private IP is normally not a secure context, but
+anonymous and email/password Firebase methods do not use an OAuth redirect.
+`next.config.ts` allows the current development host (`192.168.1.139`) so
+Next.js can hydrate the page over LAN. If the computer LAN address changes,
+replace that value in `allowedDevOrigins` and restart the development server.
+The development-only failure panel reports hostname, secure-context state,
+configuration presence booleans, stage, and safe error codes. It never reports
+configuration values, tokens, or passwords.
+
+Firebase Authorized Domains normally do not need the private IP for the
+anonymous or email/password methods used here. They are required for OAuth
+popup/redirect flows. If the safe error is `auth/unauthorized-domain`, add the
+exact hostname in Firebase Console under Authentication > Settings >
+Authorized domains.

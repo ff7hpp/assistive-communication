@@ -2,9 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import {
-  browserLocalPersistence,
-  browserSessionPersistence,
-  setPersistence,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
@@ -12,10 +9,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { useAuth } from "@/features/auth/auth-provider";
+import {
+  createAuthFailure,
+  logSafeAuthError,
+  type AuthFailure,
+  type AuthStage,
+} from "@/features/auth/auth-diagnostics";
+import { AuthFailureFeedback } from "@/features/auth/auth-failure-feedback";
+import { configureAuthPersistence } from "@/features/auth/auth-persistence";
 import { caregiverLoginSchema } from "@/features/auth/auth-schemas";
-import { getFirebaseAuthErrorMessage } from "@/features/auth/firebase-errors";
 import { getUserProfile } from "@/features/auth/firestore-profiles";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
+import { useHydrated } from "@/features/auth/use-hydrated";
 
 type FieldErrors = {
   email?: string;
@@ -25,8 +30,9 @@ type FieldErrors = {
 export function CaregiverLoginForm() {
   const router = useRouter();
   const { refreshProfile } = useAuth();
+  const hydrated = useHydrated();
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<AuthFailure | null>(null);
   const [pending, setPending] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -51,36 +57,43 @@ export function CaregiverLoginForm() {
 
     setPending(true);
     let auth: ReturnType<typeof getFirebaseClientAuth> | null = null;
+    let stage: AuthStage = "initializing";
 
     try {
       auth = getFirebaseClientAuth();
-      await setPersistence(
+      await configureAuthPersistence(
         auth,
-        formData.get("remember") === "on"
-          ? browserLocalPersistence
-          : browserSessionPersistence,
+        formData.get("remember") === "on" ? "local" : "session",
       );
+      stage = "authenticating";
       const credential = await signInWithEmailAndPassword(
         auth,
         parsed.data.email,
         parsed.data.password,
       );
+      stage = "loading session";
       const profile = await getUserProfile(credential.user.uid);
 
       if (profile?.role !== "caregiver") {
         await signOut(auth);
-        setAuthError("هذا الحساب غير مسجل كمقدم رعاية.");
+        setAuthError({
+          message: "هذا الحساب غير مسجل كمقدم رعاية.",
+          code: "failed-precondition",
+          stage,
+        });
         setPending(false);
         return;
       }
 
-      await refreshProfile();
+      await refreshProfile({ throwOnError: true });
       router.replace("/caregiver/dashboard");
     } catch (error) {
       if (auth?.currentUser) {
         await signOut(auth).catch(() => undefined);
       }
-      setAuthError(getFirebaseAuthErrorMessage(error));
+      const failure = createAuthFailure(error, stage);
+      logSafeAuthError(failure);
+      setAuthError(failure);
       setPending(false);
     }
   }
@@ -101,6 +114,8 @@ export function CaregiverLoginForm() {
               type="email"
               dir="ltr"
               placeholder="name@example.com"
+              autoComplete="email"
+              disabled={!hydrated || pending}
               required
               aria-invalid={Boolean(fieldErrors.email)}
               aria-describedby={
@@ -130,6 +145,8 @@ export function CaregiverLoginForm() {
               name="password"
               type="password"
               dir="ltr"
+              autoComplete="current-password"
+              disabled={!hydrated || pending}
               required
               aria-invalid={Boolean(fieldErrors.password)}
               aria-describedby={
@@ -151,17 +168,18 @@ export function CaregiverLoginForm() {
           <input
             type="checkbox"
             name="remember"
+            defaultChecked
+            disabled={!hydrated || pending}
             className="size-5 accent-primary"
           />
           تذكرني
         </label>
         {authError ? (
-          <p className="text-sm font-bold text-error" role="alert">
-            {authError}
-          </p>
+          <AuthFailureFeedback failure={authError} />
         ) : null}
         <button
-          disabled={pending}
+          type="submit"
+          disabled={!hydrated || pending}
           className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-bold text-on-primary shadow-lg disabled:cursor-wait disabled:opacity-70"
         >
           {pending ? "جارٍ تسجيل الدخول..." : "تسجيل الدخول"}

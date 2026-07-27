@@ -15,7 +15,11 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { getFirebaseAuthErrorMessage } from "@/features/auth/firebase-errors";
+import {
+  createAuthFailure,
+  logSafeAuthError,
+  type AuthFailure,
+} from "@/features/auth/auth-diagnostics";
 import { getUserProfile } from "@/features/auth/firestore-profiles";
 import type { UserProfile } from "@/features/auth/profile-types";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
@@ -24,8 +28,10 @@ type AuthContextValue = {
   user: User | null;
   profile: UserProfile | null;
   loading: boolean;
-  error: string | null;
-  refreshProfile: () => Promise<UserProfile | null>;
+  error: AuthFailure | null;
+  refreshProfile: (options?: {
+    throwOnError?: boolean;
+  }) => Promise<UserProfile | null>;
   logout: () => Promise<void>;
 };
 
@@ -35,10 +41,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<AuthFailure | null>(null);
   const observation = useRef(0);
 
-  const refreshProfile = useCallback(async () => {
+  const refreshProfile = useCallback(async (options?: {
+    throwOnError?: boolean;
+  }) => {
     const currentUser = getFirebaseClientAuth().currentUser;
     const currentObservation = ++observation.current;
     setLoading(true);
@@ -60,9 +68,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       return nextProfile;
     } catch (profileError) {
+      const failure = createAuthFailure(profileError, "loading session");
+      logSafeAuthError(failure);
       if (currentObservation === observation.current) {
         setProfile(null);
-        setError(getFirebaseAuthErrorMessage(profileError));
+        setError(failure);
+      }
+      if (options?.throwOnError) {
+        throw profileError;
       }
       return null;
     } finally {
@@ -95,9 +108,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             setProfile(nextProfile);
           }
         } catch (profileError) {
+          const failure = createAuthFailure(profileError, "loading session");
+          logSafeAuthError(failure);
           if (currentObservation === observation.current) {
             setProfile(null);
-            setError(getFirebaseAuthErrorMessage(profileError));
+            setError(failure);
           }
         } finally {
           if (currentObservation === observation.current) {
@@ -106,9 +121,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       });
     } catch (initializationError) {
-      const message = getFirebaseAuthErrorMessage(initializationError);
+      const failure = createAuthFailure(initializationError, "initializing");
+      logSafeAuthError(failure);
       queueMicrotask(() => {
-        setError(message);
+        setError(failure);
         setLoading(false);
       });
     }

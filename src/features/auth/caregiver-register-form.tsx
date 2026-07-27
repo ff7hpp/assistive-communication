@@ -11,10 +11,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { useAuth } from "@/features/auth/auth-provider";
+import {
+  createAuthFailure,
+  logSafeAuthError,
+  type AuthFailure,
+  type AuthStage,
+} from "@/features/auth/auth-diagnostics";
+import { AuthFailureFeedback } from "@/features/auth/auth-failure-feedback";
+import { configureAuthPersistence } from "@/features/auth/auth-persistence";
 import { caregiverRegistrationSchema } from "@/features/auth/auth-schemas";
-import { getFirebaseAuthErrorMessage } from "@/features/auth/firebase-errors";
 import { createCaregiverProfile } from "@/features/auth/firestore-profiles";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
+import { useHydrated } from "@/features/auth/use-hydrated";
 
 const fields = [
   { id: "name", label: "الاسم الكامل", type: "text", icon: "person" },
@@ -33,8 +41,9 @@ type FieldErrors = Partial<Record<(typeof fields)[number]["id"], string>>;
 export function CaregiverRegisterForm() {
   const router = useRouter();
   const { refreshProfile } = useAuth();
+  const hydrated = useHydrated();
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<AuthFailure | null>(null);
   const [pending, setPending] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -66,9 +75,13 @@ export function CaregiverRegisterForm() {
     let createdUser: Awaited<
       ReturnType<typeof createUserWithEmailAndPassword>
     >["user"] | null = null;
+    let stage: AuthStage = "initializing";
+    let profileSaved = false;
 
     try {
       auth = getFirebaseClientAuth();
+      await configureAuthPersistence(auth, "local");
+      stage = "authenticating";
       const credential = await createUserWithEmailAndPassword(
         auth,
         parsed.data.email,
@@ -78,18 +91,26 @@ export function CaregiverRegisterForm() {
       await updateProfile(createdUser, {
         displayName: parsed.data.displayName,
       });
+      stage = "saving profile";
       await createCaregiverProfile(createdUser, parsed.data.displayName);
-      await refreshProfile();
+      profileSaved = true;
+      stage = "loading session";
+      const profile = await refreshProfile({ throwOnError: true });
+      if (profile?.role !== "caregiver") {
+        throw { code: "failed-precondition" };
+      }
       router.replace("/caregiver/notifications");
     } catch (error) {
-      if (createdUser) {
+      if (createdUser && !profileSaved) {
         await deleteUser(createdUser).catch(async () => {
           if (auth) {
             await signOut(auth).catch(() => undefined);
           }
         });
       }
-      setAuthError(getFirebaseAuthErrorMessage(error));
+      const failure = createAuthFailure(error, stage);
+      logSafeAuthError(failure);
+      setAuthError(failure);
       setPending(false);
     }
   }
@@ -116,6 +137,14 @@ export function CaregiverRegisterForm() {
                   id={field.id}
                   name={field.id}
                   type={field.type}
+                  autoComplete={
+                    field.id === "name"
+                      ? "name"
+                      : field.id === "email"
+                        ? "email"
+                        : "new-password"
+                  }
+                  disabled={!hydrated || pending}
                   required
                   dir={field.type === "email" ? "ltr" : undefined}
                   aria-invalid={Boolean(error)}
@@ -135,12 +164,11 @@ export function CaregiverRegisterForm() {
           );
         })}
         {authError ? (
-          <p className="text-sm font-bold text-error" role="alert">
-            {authError}
-          </p>
+          <AuthFailureFeedback failure={authError} />
         ) : null}
         <button
-          disabled={pending}
+          type="submit"
+          disabled={!hydrated || pending}
           className="mt-2 flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-bold text-on-primary shadow-lg disabled:cursor-wait disabled:opacity-70"
         >
           {pending ? "جارٍ إنشاء الحساب..." : "إنشاء حساب"}
