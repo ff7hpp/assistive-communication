@@ -45,3 +45,5 @@ next-env.d.ts
 
 # Allow the safe environment template
 !.env.example
+
+.env.local
