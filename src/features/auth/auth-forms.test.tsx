@@ -120,7 +120,7 @@ describe("Firebase authentication forms", () => {
     expect(
       await screen.findByText(/نجحت المصادقة، لكن تعذر حفظ ملف المستخدم/),
     ).toBeVisible();
-    expect(screen.getByText("permission-denied")).toBeVisible();
+    expect(screen.queryByText("permission-denied")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "بدء الاستخدام" })).toBeEnabled();
     expect(mocks.configurePersistence).toHaveBeenCalledWith(
       mocks.auth,
@@ -195,8 +195,11 @@ describe("Firebase authentication forms", () => {
 
     expect(dispatchSubmit(form).defaultPrevented).toBe(true);
     expect(
-      await screen.findByText("auth/network-request-failed"),
+      await screen.findByText("تعذر الاتصال بالشبكة. حاول مرة أخرى."),
     ).toBeVisible();
+    expect(
+      screen.queryByText("auth/network-request-failed"),
+    ).not.toBeInTheDocument();
     await waitFor(() =>
       expect(
         screen.getByRole("button", { name: /تسجيل الدخول/ }),
@@ -233,7 +236,12 @@ describe("Firebase authentication forms", () => {
       .closest("form") as HTMLFormElement;
 
     expect(dispatchSubmit(form).defaultPrevented).toBe(true);
-    expect(await screen.findByText("auth/email-already-in-use")).toBeVisible();
+    expect(
+      await screen.findByText("البريد الإلكتروني مستخدم بالفعل."),
+    ).toBeVisible();
+    expect(
+      screen.queryByText("auth/email-already-in-use"),
+    ).not.toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /إنشاء حساب/ }),
     ).toBeEnabled();

@@ -1,5 +1,13 @@
-import { describe, expect, it } from "vitest";
-import { getSafeAuthDiagnostics } from "@/features/auth/auth-diagnostics";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  getSafeAuthDiagnostics,
+  logSafeAuthError,
+} from "@/features/auth/auth-diagnostics";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+});
 
 describe("getSafeAuthDiagnostics", () => {
   it("accepts a private LAN hostname without treating it as an error", () => {
@@ -23,5 +31,18 @@ describe("getSafeAuthDiagnostics", () => {
     ).toBe(true);
     expect(JSON.stringify(diagnostics)).not.toContain("AIza");
     expect(JSON.stringify(diagnostics)).not.toContain("token");
+  });
+
+  it("does not write authentication diagnostics in production", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    logSafeAuthError({
+      message: "تعذر إكمال العملية.",
+      code: "auth/network-request-failed",
+      stage: "authenticating",
+    });
+
+    expect(consoleError).not.toHaveBeenCalled();
   });
 });

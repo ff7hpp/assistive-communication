@@ -58,4 +58,19 @@ describe("caregiverLoginSchema", () => {
       }).success,
     ).toBe(false);
   });
+
+  it("rejects oversized credentials before calling Firebase", () => {
+    expect(
+      caregiverLoginSchema.safeParse({
+        email: `${"a".repeat(250)}@example.com`,
+        password: "secure-pass-123",
+      }).success,
+    ).toBe(false);
+    expect(
+      caregiverLoginSchema.safeParse({
+        email: "carer@example.com",
+        password: "a".repeat(129),
+      }).success,
+    ).toBe(false);
+  });
 });

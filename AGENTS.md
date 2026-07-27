@@ -1,15 +1,17 @@
 # Codex Project Instructions
 
-## Current phase
+## Current release
 
-Phase 3 adds Firebase JavaScript Authentication and the basic Firestore profile
-documents only. Patient setup uses anonymous authentication. Caregivers use
-email/password authentication. Keep all request, pairing, relationship, and
-notification behavior on typed mock data.
+Production candidate includes Firebase JavaScript Authentication and basic
+Firestore profile documents only. Patient setup uses anonymous authentication.
+Caregivers use email/password authentication. Keep all request, pairing,
+relationship, and notification behavior unavailable or explicitly marked as
+development preview data.
 
 Do not add Firebase Admin, API routes, pairing codes, patient-caregiver links,
 request persistence, OneSignal, push notifications, offline queues, service
-workers, IndexedDB, deployment, or billing changes.
+workers, IndexedDB, or billing changes without a new explicit phase. Vercel may
+deploy the verified current feature set; never claim missing backends work.
 
 ## Design authority
 

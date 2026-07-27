@@ -44,6 +44,14 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
+    function validCaregiverEmail(data) {
+      return data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && request.auth.token.email is string
+        && request.auth.token.email == data.email;
+    }
+
     function validUserShape(data) {
       return validName(data)
         && (
@@ -65,8 +73,7 @@ service cloud.firestore {
           ||
           (
             data.role == 'caregiver'
-            && data.email is string
-            && request.auth.token.email == data.email
+            && validCaregiverEmail(data)
             && data.keys().hasAll([
               'role',
               'displayName',
@@ -152,8 +159,7 @@ service cloud.firestore {
       allow create: if isOwner(uid)
         && hasRoleAfter(uid, 'caregiver')
         && request.resource.data.authUid == uid
-        && request.resource.data.email is string
-        && request.auth.token.email == request.resource.data.email
+        && validCaregiverEmail(request.resource.data)
         && validName(request.resource.data)
         && validCreateTimestamps(request.resource.data)
         && request.resource.data.keys().hasAll([

@@ -110,8 +110,9 @@ either atomic write commits.
    firebase deploy --only firestore
    ```
 
-No `.firebaserc` is committed, so the project selection remains local. This
-phase does not deploy Firebase or Vercel and does not enable billing.
+No `.firebaserc` is committed, so the project selection remains local. Vercel
+deployment instructions are in `docs/vercel-deployment.md`; deployment does not
+enable billing.
 
 ## Android LAN testing
 

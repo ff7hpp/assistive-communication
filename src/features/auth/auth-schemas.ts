@@ -10,6 +10,7 @@ const email = z
   .string()
   .trim()
   .toLowerCase()
+  .max(254, "البريد الإلكتروني طويل جداً.")
   .email("أدخل بريداً إلكترونياً صحيحاً.");
 
 const password = z
@@ -23,7 +24,10 @@ export const patientSetupSchema = z.object({
 
 export const caregiverLoginSchema = z.object({
   email,
-  password: z.string().min(1, "أدخل كلمة المرور."),
+  password: z
+    .string()
+    .min(1, "أدخل كلمة المرور.")
+    .max(128, "كلمة المرور طويلة جداً."),
 });
 
 export const caregiverRegistrationSchema = z

@@ -74,6 +74,10 @@ export function createAuthFailure(
 }
 
 export function logSafeAuthError(failure: AuthFailure): void {
+  if (process.env.NODE_ENV === "production") {
+    return;
+  }
+
   const diagnostics = getSafeAuthDiagnostics(
     failure.stage,
     undefined,

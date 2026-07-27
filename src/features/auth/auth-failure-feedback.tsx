@@ -4,23 +4,22 @@ import type { AuthFailure } from "@/features/auth/auth-diagnostics";
 import { getSafeAuthDiagnostics } from "@/features/auth/auth-diagnostics";
 
 export function AuthFailureFeedback({ failure }: { failure: AuthFailure }) {
-  const diagnostics = getSafeAuthDiagnostics(
-    failure.stage,
-    undefined,
-    failure.code,
-  );
+  const isDevelopment = process.env.NODE_ENV === "development";
+  const diagnostics = isDevelopment
+    ? getSafeAuthDiagnostics(failure.stage, undefined, failure.code)
+    : null;
 
   return (
     <div className="grid gap-3" role="alert">
       <p className="text-sm font-bold text-error">
         {failure.message}
-        {failure.code ? (
+        {isDevelopment && failure.code ? (
           <span className="mt-1 block font-mono" dir="ltr">
             {failure.code}
           </span>
         ) : null}
       </p>
-      {process.env.NODE_ENV === "development" ? (
+      {diagnostics ? (
         <details className="rounded-xl bg-surface-low p-3 text-xs leading-6 text-muted">
           <summary className="cursor-pointer font-bold">
             تشخيص المصادقة الآمن
