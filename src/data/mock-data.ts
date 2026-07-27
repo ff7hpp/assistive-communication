@@ -1,15 +1,11 @@
 import type {
   ActivityItem,
-  Caregiver,
   CareRequest,
   Patient,
 } from "@/types";
 
-export const caregiverProfile = {
-  id: "caregiver-mohammed",
-  name: "محمد خالد",
-  role: "فرد من العائلة",
-};
+// Development-only preview fixtures. Default application routes never render
+// these records as Firebase-backed people or requests.
 
 export const patients: Patient[] = [
   {
@@ -70,21 +66,6 @@ export const careRequests: CareRequest[] = [
     status: "queued",
     createdAt: "2026-07-27T07:30:00Z",
     relativeTime: "منذ ساعة",
-  },
-];
-
-export const linkedCaregivers: Caregiver[] = [
-  {
-    id: "mohammed",
-    name: "محمد خالد",
-    relation: "أخي",
-    connection: "online",
-  },
-  {
-    id: "fatimah-caregiver",
-    name: "فاطمة أحمد",
-    relation: "ابنتي",
-    connection: "offline",
   },
 ];
 

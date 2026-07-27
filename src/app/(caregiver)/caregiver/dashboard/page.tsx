@@ -6,11 +6,13 @@ import {
 } from "@/components/caregiver/caregiver-shell";
 import {
   CollectionState,
+  DevelopmentPreviewNotice,
   type CollectionPreview,
 } from "@/components/caregiver/collection-state";
 import { DashboardMetric } from "@/components/caregiver/dashboard-metric";
 import { MaterialIcon } from "@/components/ui/material-icon";
-import { caregiverProfile, careRequests, patients } from "@/data/mock-data";
+import { careRequests, patients } from "@/data/mock-data";
+import { ProfileDisplayName } from "@/features/auth/profile-display-name";
 
 export const metadata: Metadata = {
   title: "الرئيسية",
@@ -21,21 +23,24 @@ const stateValues = new Set(["loading", "empty", "error", "offline"]);
 export default async function CaregiverDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ state?: string }>;
+  searchParams: Promise<{ preview?: string; state?: string }>;
 }) {
-  const { state: requestedState } = await searchParams;
+  const { preview, state: requestedState } = await searchParams;
+  const developmentPreview =
+    process.env.NODE_ENV === "development" && preview === "development";
   const state = stateValues.has(requestedState ?? "")
     ? (requestedState as CollectionPreview)
-    : undefined;
-  const blockingState =
-    state === "loading" || state === "empty" || state === "error";
+    : developmentPreview
+      ? undefined
+      : "empty";
+  const showPreview = developmentPreview && !state;
 
   return (
     <CaregiverShell active="dashboard" title="الرئيسية">
       <header className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-3xl font-bold md:text-4xl">
-            أهلاً بك، {caregiverProfile.name.split(" ")[0]}
+            أهلاً بك، <ProfileDisplayName fallback="فرد من العائلة" />
           </h2>
           <p className="mt-2 text-muted">تابع طلبات أفراد عائلتك بسهولة</p>
         </div>
@@ -47,9 +52,14 @@ export default async function CaregiverDashboardPage({
           ربط مستخدم جديد
         </Link>
       </header>
-      <CollectionState state={state} emptyTitle="لا توجد تحديثات اليوم" />
-      {!blockingState ? (
+      <CollectionState
+        state={state}
+        emptyTitle="لا توجد طلبات جديدة"
+        emptyDescription="ستظهر الطلبات هنا بعد ربط المستخدم."
+      />
+      {showPreview ? (
         <>
+          <DevelopmentPreviewNotice />
           <section className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
             <DashboardMetric
               icon="notifications_active"
@@ -78,7 +88,10 @@ export default async function CaregiverDashboardPage({
             <section className="soft-card p-5 md:p-6">
               <div className="mb-5 flex items-center justify-between gap-3">
                 <h2 className="text-2xl font-bold">الطلبات الحديثة</h2>
-                <Link href="/caregiver/requests" className="font-bold text-primary">
+                <Link
+                  href="/caregiver/requests?preview=development"
+                  className="font-bold text-primary"
+                >
                   عرض الكل
                 </Link>
               </div>
@@ -88,6 +101,7 @@ export default async function CaregiverDashboardPage({
                     key={request.id}
                     request={request}
                     compact
+                    developmentPreview
                   />
                 ))}
               </div>
@@ -95,7 +109,10 @@ export default async function CaregiverDashboardPage({
             <section className="soft-card p-5 md:p-6">
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-2xl font-bold">الأشخاص المتصلون</h2>
-                <Link href="/caregiver/patients" className="font-bold text-primary">
+                <Link
+                  href="/caregiver/patients?preview=development"
+                  className="font-bold text-primary"
+                >
                   عرض الكل
                 </Link>
               </div>
@@ -103,7 +120,7 @@ export default async function CaregiverDashboardPage({
                 {patients.slice(0, 2).map((patient) => (
                   <Link
                     key={patient.id}
-                    href={`/caregiver/patients/${patient.id}`}
+                    href={`/caregiver/patients/${patient.id}?preview=development`}
                     className="flex min-h-16 items-center gap-3 rounded-xl bg-surface-low p-3 hover:bg-surface-container"
                   >
                     <span className="grid size-10 place-items-center rounded-full bg-primary-fixed font-bold text-primary">

@@ -14,7 +14,7 @@ export default function PatientPairingPage() {
         <PairingCodeCard />
         <p className="flex items-center gap-2 rounded-xl bg-surface-container px-5 py-3 text-muted">
           <MaterialIcon name="group" />
-          عدد أفراد العائلة المرتبطين: ٢
+          لم يتم ربط أي شخص بعد
         </p>
         <div className="grid w-full grid-cols-1 gap-3">
           <Link

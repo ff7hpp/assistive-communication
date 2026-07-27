@@ -10,16 +10,18 @@ export type CollectionPreview = "loading" | "empty" | "error" | "offline";
 export function CollectionState({
   state,
   emptyTitle = "لا توجد عناصر حالياً",
+  emptyDescription = "ستظهر العناصر الجديدة هنا عند توفرها.",
 }: {
   state?: CollectionPreview;
   emptyTitle?: string;
+  emptyDescription?: string;
 }) {
   if (state === "loading") return <LoadingSkeleton />;
   if (state === "empty") {
     return (
       <EmptyState
         title={emptyTitle}
-        description="ستظهر العناصر الجديدة هنا عند توفرها."
+        description={emptyDescription}
       />
     );
   }
@@ -36,4 +38,15 @@ export function CollectionState({
   if (state === "offline") return <OfflineBanner />;
 
   return null;
+}
+
+export function DevelopmentPreviewNotice() {
+  return (
+    <aside
+      className="rounded-2xl border border-warning/30 bg-warning-container p-4 font-bold text-warning"
+      role="status"
+    >
+      معاينة تطويرية ببيانات تجريبية على هذا الجهاز فقط.
+    </aside>
+  );
 }

@@ -12,7 +12,13 @@ const filters: Array<{ label: string; status?: RequestStatus }> = [
   { label: "تمت المساعدة", status: "completed" },
 ];
 
-export function RequestList({ requests }: { requests: CareRequest[] }) {
+export function RequestList({
+  requests,
+  developmentPreview = false,
+}: {
+  requests: CareRequest[];
+  developmentPreview?: boolean;
+}) {
   const [activeStatus, setActiveStatus] = useState<RequestStatus | undefined>();
   const visibleRequests = activeStatus
     ? requests.filter((request) => request.status === activeStatus)
@@ -48,7 +54,11 @@ export function RequestList({ requests }: { requests: CareRequest[] }) {
       <section className="mt-5 grid gap-4 lg:grid-cols-2">
         {visibleRequests.length ? (
           visibleRequests.map((request) => (
-            <CaregiverRequestCard key={request.id} request={request} />
+            <CaregiverRequestCard
+              key={request.id}
+              request={request}
+              developmentPreview={developmentPreview}
+            />
           ))
         ) : (
           <p className="soft-card p-8 text-center text-muted lg:col-span-2">

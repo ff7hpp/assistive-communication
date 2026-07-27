@@ -6,19 +6,29 @@ const outputDirectory = path.resolve("output/playwright");
 
 const publicScreens = [
   {
-    name: "patient-setup",
+    name: "caregiver-login-phone-small",
+    route: "/caregiver/login",
+    viewport: { width: 360, height: 800 },
+  },
+  {
+    name: "caregiver-register-phone",
+    route: "/caregiver/register",
+    viewport: { width: 412, height: 915 },
+  },
+  {
+    name: "patient-setup-tablet",
     route: "/patient/setup",
     viewport: { width: 800, height: 1280 },
   },
   {
-    name: "caregiver-login",
-    route: "/caregiver/login",
-    viewport: { width: 412, height: 915 },
+    name: "welcome-landscape",
+    route: "/",
+    viewport: { width: 1280, height: 800 },
   },
   {
-    name: "caregiver-register",
-    route: "/caregiver/register",
-    viewport: { width: 412, height: 915 },
+    name: "welcome-desktop",
+    route: "/",
+    viewport: { width: 1440, height: 900 },
   },
 ] as const;
 
@@ -31,6 +41,15 @@ for (const screen of publicScreens) {
     await page.setViewportSize(screen.viewport);
     await page.goto(screen.route);
     await expect(page.locator("body")).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+          document.documentElement.clientWidth,
+      ),
+    ).toBe(true);
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({
       path: path.join(outputDirectory, `${screen.name}.png`),

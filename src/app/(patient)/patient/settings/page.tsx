@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { AppHeader } from "@/components/shared/app-header";
 import { MaterialIcon } from "@/components/ui/material-icon";
-import { patients } from "@/data/mock-data";
+import { ProfileDisplayName } from "@/features/auth/profile-display-name";
 
 export const metadata: Metadata = {
   title: "إعدادات المستخدم",
@@ -42,7 +42,9 @@ export default function PatientSettingsPage() {
               </span>
               <div>
                 <p className="text-sm text-muted">اسم المستخدم</p>
-                <h2 className="text-2xl font-bold">{patients[0].name}</h2>
+                <h2 className="text-2xl font-bold">
+                  <ProfileDisplayName fallback="المستخدم" />
+                </h2>
               </div>
             </div>
           </section>
@@ -73,7 +75,7 @@ export default function PatientSettingsPage() {
             >
               <span className="flex items-center gap-3">
                 <MaterialIcon name="group" className="text-3xl text-primary" />
-                مقدمو الرعاية المرتبطون
+                أفراد العائلة المرتبطون
               </span>
               <MaterialIcon name="chevron_left" />
             </Link>

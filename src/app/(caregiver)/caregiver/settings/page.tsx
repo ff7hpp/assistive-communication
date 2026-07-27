@@ -5,7 +5,7 @@ import {
 } from "@/components/caregiver/caregiver-shell";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { LogoutButton } from "@/features/auth/logout-button";
-import { caregiverProfile } from "@/data/mock-data";
+import { ProfileDisplayName } from "@/features/auth/profile-display-name";
 
 export const metadata: Metadata = {
   title: "الإعدادات",
@@ -18,7 +18,7 @@ const settings = [
     label: "تنبيهات التطبيق",
   },
   {
-    href: "/caregiver/patients",
+    href: "/caregiver/pair",
     icon: "devices",
     label: "الأجهزة المرتبطة",
   },
@@ -38,8 +38,10 @@ export default function CaregiverSettingsPage() {
             <MaterialIcon name="person" className="text-5xl" />
           </span>
           <div>
-            <h2 className="text-2xl font-bold">{caregiverProfile.name}</h2>
-            <p className="text-muted">{caregiverProfile.role}</p>
+            <h2 className="text-2xl font-bold">
+              <ProfileDisplayName fallback="فرد من العائلة" />
+            </h2>
+            <p className="text-muted">حساب فرد من العائلة</p>
           </div>
         </section>
         <nav className="soft-card mt-6 overflow-hidden">

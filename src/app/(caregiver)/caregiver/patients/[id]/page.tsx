@@ -3,7 +3,9 @@ import { CaregiverRequestCard } from "@/components/caregiver/caregiver-request-c
 import {
   CaregiverShell,
 } from "@/components/caregiver/caregiver-shell";
+import { DevelopmentPreviewNotice } from "@/components/caregiver/collection-state";
 import { ConnectionBadge } from "@/components/shared/badges";
+import { EmptyState } from "@/components/ui/feedback-states";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { careRequests, getPatient } from "@/data/mock-data";
 
@@ -13,9 +15,28 @@ export const metadata: Metadata = {
 
 export default async function PatientDetailsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<{ preview?: string }>;
 }) {
+  const developmentPreview =
+    process.env.NODE_ENV === "development" &&
+    (await searchParams)?.preview === "development";
+
+  if (!developmentPreview) {
+    return (
+      <CaregiverShell active="patients" title="تفاصيل المستخدم">
+        <EmptyState
+          title="تفاصيل المستخدم غير متاحة"
+          description="لم يتم ربط أي مستخدم حقيقي بعد."
+          actionHref="/caregiver/patients"
+          actionLabel="العودة إلى الأشخاص"
+        />
+      </CaregiverShell>
+    );
+  }
+
   const { id } = await params;
   const patient = getPatient(id);
   const recentRequests = careRequests
@@ -24,6 +45,9 @@ export default async function PatientDetailsPage({
 
   return (
     <CaregiverShell active="patients" title="تفاصيل المستخدم">
+      <div className="mb-5">
+        <DevelopmentPreviewNotice />
+      </div>
       <section className="soft-card p-6 md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="flex items-center gap-4">
@@ -47,7 +71,12 @@ export default async function PatientDetailsPage({
         {recentRequests.length ? (
           <div className="grid gap-4 md:grid-cols-2">
             {recentRequests.map((request) => (
-              <CaregiverRequestCard key={request.id} request={request} compact />
+              <CaregiverRequestCard
+                key={request.id}
+                request={request}
+                compact
+                developmentPreview
+              />
             ))}
           </div>
         ) : (

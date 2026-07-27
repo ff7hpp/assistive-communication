@@ -8,9 +8,11 @@ import type { CareRequest } from "@/types";
 export function CaregiverRequestCard({
   request,
   compact = false,
+  developmentPreview = false,
 }: {
   request: CareRequest;
   compact?: boolean;
+  developmentPreview?: boolean;
 }) {
   const patient = getPatient(request.patientId);
   const definition = PATIENT_REQUEST_BY_ID[request.requestId];
@@ -47,7 +49,9 @@ export function CaregiverRequestCard({
           {request.relativeTime}
         </time>
         <Link
-          href={`/caregiver/requests/${request.id}`}
+          href={`/caregiver/requests/${request.id}${
+            developmentPreview ? "?preview=development" : ""
+          }`}
           className={`inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-4 font-bold text-on-primary ${compact ? "text-sm" : ""}`}
         >
           عرض التفاصيل

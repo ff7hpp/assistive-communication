@@ -15,7 +15,6 @@ import { configureAuthPersistence } from "@/features/auth/auth-persistence";
 import { patientSetupSchema } from "@/features/auth/auth-schemas";
 import { ensurePatientProfile } from "@/features/auth/firestore-profiles";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
-import { patients } from "@/data/mock-data";
 import { useHydrated } from "@/features/auth/use-hydrated";
 
 export function PatientSetupForm() {
@@ -93,7 +92,7 @@ export function PatientSetupForm() {
           id="patient-name"
           name="name"
           autoComplete="name"
-          defaultValue={patients[0].name}
+          placeholder="اكتب اسم المستخدم"
           disabled={!hydrated || loading || pending}
           required
           aria-invalid={Boolean(nameError)}

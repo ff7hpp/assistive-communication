@@ -3,9 +3,11 @@ import { ActivityTimeline } from "@/components/caregiver/activity-timeline";
 import {
   CaregiverShell,
 } from "@/components/caregiver/caregiver-shell";
+import { DevelopmentPreviewNotice } from "@/components/caregiver/collection-state";
 import { RequestActions } from "@/components/caregiver/request-actions";
 import { StatusBadge } from "@/components/shared/badges";
 import { MaterialIcon } from "@/components/ui/material-icon";
+import { EmptyState } from "@/components/ui/feedback-states";
 import { PATIENT_REQUEST_BY_ID } from "@/constants/patient-requests";
 import {
   getCareRequest,
@@ -19,9 +21,28 @@ export const metadata: Metadata = {
 
 export default async function RequestDetailsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<{ preview?: string }>;
 }) {
+  const developmentPreview =
+    process.env.NODE_ENV === "development" &&
+    (await searchParams)?.preview === "development";
+
+  if (!developmentPreview) {
+    return (
+      <CaregiverShell active="requests" title="تفاصيل الطلب">
+        <EmptyState
+          title="تفاصيل الطلب غير متاحة"
+          description="لا يوجد طلب حقيقي لعرضه حالياً."
+          actionHref="/caregiver/requests"
+          actionLabel="العودة إلى الطلبات"
+        />
+      </CaregiverShell>
+    );
+  }
+
   const { id } = await params;
   const request = getCareRequest(id);
   const patient = getPatient(request.patientId);
@@ -30,6 +51,7 @@ export default async function RequestDetailsPage({
   return (
     <CaregiverShell active="requests" title="تفاصيل الطلب">
       <div className="mx-auto grid w-full max-w-2xl gap-6">
+        <DevelopmentPreviewNotice />
         <section className="soft-card p-6 text-center md:p-8">
           <div className="flex items-start justify-between gap-3 text-right">
             <div>

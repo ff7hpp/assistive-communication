@@ -9,7 +9,7 @@ const labels: Record<RequestStatus, string> = {
   responding: "قيد المساعدة",
   completed: "تمت المساعدة",
   failed: "فشل الإرسال",
-  queued: "محفوظ دون اتصال",
+  queued: "غير مرسل",
 };
 
 describe("StatusBadge", () => {

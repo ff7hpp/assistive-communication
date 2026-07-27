@@ -20,7 +20,7 @@
 - `NotificationBanner` — notification permission warning.
 - `CodeInput` — six accessible numeric cells.
 - `PairingCodeCard` — patient pairing code presentation.
-- `StatePreview` — loading, empty, error, and offline mock states.
+- `StatePreview` — loading, empty, error, and offline interface states.
 
 ## Patient
 
@@ -28,7 +28,6 @@
 - `PatientRequestGrid` — exact six-card responsive layout.
 - `PatientHome` — owns simulated request state.
 - `RequestStatusOverlay` — sending, success, failure, offline.
-- `CaregiverProfileCard` — linked caregiver identity and availability.
 
 ## Caregiver
 
@@ -43,9 +42,10 @@
 
 - `src/constants/patient-requests.ts` owns request labels, messages, colors, and
   icons.
-- `src/types/index.ts` owns request, patient, caregiver, status, and activity
+- `src/types/index.ts` owns request, patient, status, and activity
   types.
-- `src/data/mock-data.ts` owns all phase-1 mock entities.
+- `src/data/mock-data.ts` owns development-only preview fixtures. Default routes
+  show honest empty or unavailable states instead.
 - Route pages compose components; they do not duplicate domain constants.
 
 ## Authentication

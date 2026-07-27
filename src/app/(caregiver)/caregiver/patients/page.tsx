@@ -5,6 +5,7 @@ import {
 } from "@/components/caregiver/caregiver-shell";
 import {
   CollectionState,
+  DevelopmentPreviewNotice,
   type CollectionPreview,
 } from "@/components/caregiver/collection-state";
 import { PatientProfileCard } from "@/components/caregiver/patient-profile-card";
@@ -20,13 +21,17 @@ const states = new Set(["loading", "empty", "error", "offline"]);
 export default async function CaregiverPatientsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ state?: string }>;
+  searchParams: Promise<{ preview?: string; state?: string }>;
 }) {
-  const { state: requestedState } = await searchParams;
+  const { preview, state: requestedState } = await searchParams;
+  const developmentPreview =
+    process.env.NODE_ENV === "development" && preview === "development";
   const state = states.has(requestedState ?? "")
     ? (requestedState as CollectionPreview)
-    : undefined;
-  const hideList = state === "loading" || state === "empty" || state === "error";
+    : developmentPreview
+      ? undefined
+      : "empty";
+  const showPreview = developmentPreview && !state;
 
   return (
     <CaregiverShell active="patients" title="الأشخاص المرتبطون">
@@ -43,13 +48,24 @@ export default async function CaregiverPatientsPage({
           ربط مستخدم جديد
         </Link>
       </header>
-      <CollectionState state={state} emptyTitle="لا يوجد أشخاص مرتبطون حالياً" />
-      {!hideList ? (
-        <section className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {patients.map((patient) => (
-            <PatientProfileCard key={patient.id} patient={patient} />
-          ))}
-        </section>
+      <CollectionState
+        state={state}
+        emptyTitle="لم يتم ربط أي شخص بعد"
+        emptyDescription="سيظهر الأشخاص هنا بعد اكتمال الربط."
+      />
+      {showPreview ? (
+        <>
+          <DevelopmentPreviewNotice />
+          <section className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {patients.map((patient) => (
+              <PatientProfileCard
+                key={patient.id}
+                patient={patient}
+                developmentPreview
+              />
+            ))}
+          </section>
+        </>
       ) : null}
     </CaregiverShell>
   );

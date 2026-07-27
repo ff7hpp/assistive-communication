@@ -110,6 +110,9 @@ describe("Firebase authentication forms", () => {
     });
 
     render(<PatientSetupForm />);
+    fireEvent.change(screen.getByLabelText("اسم المستخدم"), {
+      target: { value: "أحمد عبد الله" },
+    });
     const form = screen.getByRole("button", { name: "بدء الاستخدام" })
       .closest("form") as HTMLFormElement;
 
@@ -138,6 +141,9 @@ describe("Firebase authentication forms", () => {
     });
 
     render(<PatientSetupForm />);
+    fireEvent.change(screen.getByLabelText("اسم المستخدم"), {
+      target: { value: "أحمد عبد الله" },
+    });
     const form = screen.getByRole("button", { name: "بدء الاستخدام" })
       .closest("form") as HTMLFormElement;
     dispatchSubmit(form);

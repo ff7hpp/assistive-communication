@@ -18,7 +18,7 @@ const steps = [
     number: "٢",
     icon: "add_to_home_screen",
     title: "اختر تثبيت التطبيق",
-    description: 'أو "Add to Home screen" من القائمة المنسدلة.',
+    description: 'أو اختر "إضافة إلى الشاشة الرئيسية" من القائمة.',
   },
 ];
 

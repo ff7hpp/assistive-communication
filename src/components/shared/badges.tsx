@@ -31,7 +31,7 @@ const statusDetails: Record<
     className: "bg-error-container text-error",
   },
   queued: {
-    label: "محفوظ دون اتصال",
+    label: "غير مرسل",
     icon: "cloud_off",
     className: "bg-surface-highest text-muted",
   },

@@ -23,13 +23,6 @@ export interface PatientRequestDefinition {
   icon: string;
 }
 
-export interface Caregiver {
-  id: string;
-  name: string;
-  relation: string;
-  connection: ConnectionStatus;
-}
-
 export interface Patient {
   id: string;
   name: string;

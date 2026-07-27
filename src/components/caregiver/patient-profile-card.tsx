@@ -4,7 +4,13 @@ import { MaterialIcon } from "@/components/ui/material-icon";
 import { PATIENT_REQUEST_BY_ID } from "@/constants/patient-requests";
 import type { Patient } from "@/types";
 
-export function PatientProfileCard({ patient }: { patient: Patient }) {
+export function PatientProfileCard({
+  patient,
+  developmentPreview = false,
+}: {
+  patient: Patient;
+  developmentPreview?: boolean;
+}) {
   const latestRequest = PATIENT_REQUEST_BY_ID[patient.latestRequestId];
 
   return (
@@ -32,7 +38,9 @@ export function PatientProfileCard({ patient }: { patient: Patient }) {
         <span className="text-sm text-muted">{patient.lastSeen}</span>
       </div>
       <Link
-        href={`/caregiver/patients/${patient.id}`}
+        href={`/caregiver/patients/${patient.id}${
+          developmentPreview ? "?preview=development" : ""
+        }`}
         className="flex min-h-12 items-center justify-between rounded-xl px-3 font-bold text-primary hover:bg-surface-container"
       >
         عرض التفاصيل

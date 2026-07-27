@@ -10,7 +10,6 @@ import {
 } from "@/components/patient/request-status-overlay";
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { PATIENT_REQUESTS } from "@/constants/patient-requests";
-import { patients } from "@/data/mock-data";
 import { useAuth } from "@/features/auth/auth-provider";
 import type { PatientRequestDefinition } from "@/types";
 
@@ -20,6 +19,7 @@ interface PatientHomeProps {
 
 export function PatientHome({ preview }: PatientHomeProps) {
   const { profile } = useAuth();
+  const [online, setOnline] = useState(true);
   const [state, setState] = useState<PatientRequestState>(preview ?? "idle");
   const [selectedRequest, setSelectedRequest] =
     useState<PatientRequestDefinition>(PATIENT_REQUESTS[0]);
@@ -31,6 +31,18 @@ export function PatientHome({ preview }: PatientHomeProps) {
     },
     [],
   );
+
+  useEffect(() => {
+    const updateOnlineStatus = () => setOnline(window.navigator.onLine);
+    updateOnlineStatus();
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+
+    return () => {
+      window.removeEventListener("online", updateOnlineStatus);
+      window.removeEventListener("offline", updateOnlineStatus);
+    };
+  }, []);
 
   function send(request: PatientRequestDefinition) {
     timers.current.forEach(window.clearTimeout);
@@ -63,11 +75,11 @@ export function PatientHome({ preview }: PatientHomeProps) {
             <MaterialIcon name="account_circle" className="text-3xl md:text-4xl" />
           </span>
           <p className="truncate text-lg font-bold md:text-2xl">
-            مرحباً، {profile?.displayName ?? patients[0].name}
+            مرحباً، {profile?.displayName ?? "المستخدم"}
           </p>
         </div>
         <div className="flex items-center gap-2 md:gap-4">
-          <ConnectionBadge status="online" />
+          <ConnectionBadge status={online ? "online" : "offline"} />
           <Link
             href="/patient/settings"
             aria-label="الإعدادات"

@@ -1,11 +1,12 @@
-# Assistive Communication PWA
+# وصال — تطبيق تواصل عائلي منزلي
 
 ## Current implementation boundary
 
 Phase 3 implements Firebase client authentication and owner-only Firestore
-profiles. Request sending, caregiver links, pairing, push notifications, and
-offline delivery remain future work and continue to use the approved static
-interface.
+profiles. The visible product language describes family members and home use.
+Request sending, family links, pairing, push notifications, and offline
+delivery remain future work. Their screens state this boundary honestly and do
+not present development fixtures as real Firebase data.
 
 ## Patient requests
 
@@ -16,17 +17,16 @@ interface.
 5. مساعدة — أحتاج إلى مساعدة
 6. تعال إليّ — أريدك أن تأتي إليّ
 
-## Main workflow
+## Current request preview
 
-1. Patient presses one request button.
-2. Tablet provides immediate sound and visual feedback.
-3. Request is sent to the secure server.
-4. Request is stored in Firestore.
-5. All linked caregivers receive OneSignal Web Push.
-6. Caregivers can acknowledge and complete the request.
+1. The user presses one request button.
+2. The interface provides immediate visual feedback.
+3. The current preview remains on the device only.
+4. No request is sent or stored yet.
+5. No notification is delivered yet.
 
-## Relationship
+## Planned relationship
 
-- One patient can have multiple caregivers.
-- One caregiver can have multiple patients.
-- Pairing uses an expiring six-digit code.
+- One user may be linked to multiple family members.
+- One family member may be linked to multiple users.
+- Pairing and relationship storage are not implemented yet.
