@@ -9,8 +9,9 @@ Current repository has three external boundaries:
 3. Firebase Authentication and Firestore responses entering the browser.
 
 There are no application API routes, Firebase Admin consumers, file uploads,
-payment handlers, request backend, notification backend, or server-side URL
-fetches in this checkout. Pairing is enforced directly by Firestore rules.
+payment handlers, notification backend, or server-side URL fetches in this
+checkout. Pairing and request delivery are enforced directly by Firestore
+rules.
 
 ## Assets
 
@@ -19,25 +20,28 @@ fetches in this checkout. Pairing is enforced directly by Firestore rules.
 - Patient and caregiver profile documents.
 - Role integrity between `users/{uid}` and the role-specific document.
 - Short-lived pairing codes and patient-caregiver relationships.
+- Request documents and their shared live status.
 
 ## Threat model
 
 - **Spoofing:** Firebase Authentication establishes identity.
 - **Tampering:** Firestore rules validate ownership, field allowlists, roles,
   immutable identity fields, and server timestamps.
-- **Repudiation:** No sensitive server-side actions exist yet. Audit logging
-  must be designed with the future request backend.
+- **Repudiation:** Firestore request documents retain status actors and
+  timestamps, but full audit logging must be designed with any future backend.
 - **Information disclosure:** Owners read their own profiles. A linked
   caregiver may read the linked patient profile; patient-visible link data
   contains the caregiver name but not email. Caregivers can fetch an exact
-  unexpired code but cannot enumerate the collection.
+  unexpired code but cannot enumerate the collection. Linked caregivers may
+  read only requests whose immutable `caregiverUids` contains their UID.
 - **Denial of service:** Firebase manages authentication throttling. Six-digit
   codes remain guessable; ten-minute expiry, single use, patient refresh
   invalidation, and denied collection listing reduce exposure but do not
   replace server-side rate limiting or Firebase App Check.
 - **Elevation of privilege:** Clients cannot change profile roles. Role-specific
   profile batches and atomic pairing claims are cross-checked with `getAfter()`
-  in Firestore rules.
+  in Firestore rules. Request rules prevent changing `patientUid`,
+  `caregiverUids`, request definition fields, and creation timestamps.
 
 ## Browser controls
 

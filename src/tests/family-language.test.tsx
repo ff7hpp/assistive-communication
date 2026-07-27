@@ -169,10 +169,10 @@ describe("family-home product language", () => {
     expect(screen.getByText(/إضافة إلى الشاشة الرئيسية/)).toBeInTheDocument();
   });
 
-  it("routes linked devices to the existing pairing screen", () => {
+  it("routes new linked users to the existing pairing screen", () => {
     render(<CaregiverSettingsPage />);
 
-    expect(screen.getByRole("link", { name: /الأجهزة المرتبطة/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /ربط مستخدم جديد/ })).toHaveAttribute(
       "href",
       "/caregiver/pair",
     );

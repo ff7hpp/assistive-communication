@@ -100,6 +100,25 @@ caregiver transaction reads the exact code and their own profile, creates the
 deterministic relationship, and marks the code used. The transaction commits
 only when every write is permitted.
 
+### `requests/{requestId}`
+
+- `patientUid`
+- `patientDisplayName`
+- `caregiverUids`: active caregiver UID snapshot at creation time
+- `buttonId`
+- `label`
+- `text`
+- `status`: `new`, `acknowledged`, or `completed`
+- `idempotencyKey`
+- `createdAt`
+- `updatedAt`
+- `acknowledgedAt`, `acknowledgedBy`, `acknowledgedByName`
+- `completedAt`, `completedBy`, `completedByName`
+
+The patient creates exactly one request document per submitted request. A newly
+linked caregiver receives future requests but does not automatically gain
+access to older request documents because `caregiverUids` is immutable.
+
 ## Security rules
 
 The rules:
@@ -118,7 +137,15 @@ The rules:
 - allow caregivers to read only an exact active code, never list codes;
 - require relationship creation and code consumption in the same atomic write;
 - allow each participant to read active relationship documents;
-- allow a linked caregiver to read only the linked patient profile.
+- allow a linked caregiver to read only the linked patient profile;
+- allow patients to create request documents only for themselves and only with
+  linked active caregivers;
+- allow linked caregivers to read requests where their UID is in
+  `caregiverUids`;
+- keep `patientUid`, `caregiverUids`, request definition fields, and creation
+  timestamp immutable;
+- allow caregiver status transitions from `new` to `acknowledged` to
+  `completed` only.
 
 Patient profile recovery uses a Firestore transaction; caregiver registration
 uses a batch. Rules use `getAfter()` to validate matching profile state before

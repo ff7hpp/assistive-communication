@@ -3,9 +3,9 @@
 ## Current implementation boundary
 
 The current release implements Firebase client authentication, Firestore
-profiles, and family pairing. The visible product language describes family
-members and home use. Request sending, push notifications, and offline delivery
-remain future work. Their screens state this boundary honestly.
+profiles, family pairing, account switching, and real-time Firestore request
+delivery. Push notifications, OneSignal, Firebase Admin, server APIs, and
+offline delivery remain future work.
 
 ## Patient requests
 
@@ -16,13 +16,18 @@ remain future work. Their screens state this boundary honestly.
 5. مساعدة — أحتاج إلى مساعدة
 6. تعال إليّ — أريدك أن تأتي إليّ
 
-## Current request preview
+## Current request delivery
 
 1. The user presses one request button.
-2. The interface provides immediate visual feedback.
-3. The current preview remains on the device only.
-4. No request is sent or stored yet.
-5. No notification is delivered yet.
+2. The app creates one `requests/{requestId}` document in Firestore.
+3. `caregiverUids` is a snapshot of active linked caregivers at request
+   creation time.
+4. The feedback overlay stays for five seconds after creation, then returns to
+   the six-button grid.
+5. Linked caregivers receive the same request through live Firestore listeners.
+6. Acknowledgement and completion update the shared request document.
+7. A caregiver linked after request creation receives future requests, not old
+   requests, unless a later product phase adds history sharing.
 
 ## Family relationship
 
@@ -32,3 +37,4 @@ remain future work. Their screens state this boundary honestly.
 - A caregiver consumes the code atomically to create a deterministic
   `patientCaregiverLinks/{patientUid}_{caregiverUid}` document.
 - Both participants can list their active relationships.
+- Create a new code for each family member. Consumed codes remain single-use.

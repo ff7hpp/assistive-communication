@@ -75,7 +75,27 @@ export default function PatientSettingsPage() {
             >
               <span className="flex items-center gap-3">
                 <MaterialIcon name="group" className="text-3xl text-primary" />
-                أفراد العائلة المرتبطون
+                مقدمو الرعاية المرتبطون
+              </span>
+              <MaterialIcon name="chevron_left" />
+            </Link>
+            <Link
+              href="/patient/pairing"
+              className="flex min-h-20 items-center justify-between border-b border-outline-variant/50 px-6 font-bold hover:bg-surface-low"
+            >
+              <span className="flex items-center gap-3">
+                <MaterialIcon name="person_add" className="text-3xl text-primary" />
+                ربط فرد جديد
+              </span>
+              <MaterialIcon name="chevron_left" />
+            </Link>
+            <Link
+              href="/switch-account"
+              className="flex min-h-20 items-center justify-between border-b border-outline-variant/50 px-6 font-bold hover:bg-surface-low"
+            >
+              <span className="flex items-center gap-3">
+                <MaterialIcon name="manage_accounts" className="text-3xl text-primary" />
+                تبديل الحساب أو نوع الاستخدام
               </span>
               <MaterialIcon name="chevron_left" />
             </Link>

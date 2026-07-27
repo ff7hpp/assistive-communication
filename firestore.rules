@@ -103,6 +103,30 @@ service cloud.firestore {
         && caregiverUids.size() <= 20;
     }
 
+    function allRequestCaregiversLinked(patientUid, caregiverUids) {
+      return validRequestCaregiverList(caregiverUids)
+        && hasActiveLink(patientUid, caregiverUids[0])
+        && (caregiverUids.size() < 2 || hasActiveLink(patientUid, caregiverUids[1]))
+        && (caregiverUids.size() < 3 || hasActiveLink(patientUid, caregiverUids[2]))
+        && (caregiverUids.size() < 4 || hasActiveLink(patientUid, caregiverUids[3]))
+        && (caregiverUids.size() < 5 || hasActiveLink(patientUid, caregiverUids[4]))
+        && (caregiverUids.size() < 6 || hasActiveLink(patientUid, caregiverUids[5]))
+        && (caregiverUids.size() < 7 || hasActiveLink(patientUid, caregiverUids[6]))
+        && (caregiverUids.size() < 8 || hasActiveLink(patientUid, caregiverUids[7]))
+        && (caregiverUids.size() < 9 || hasActiveLink(patientUid, caregiverUids[8]))
+        && (caregiverUids.size() < 10 || hasActiveLink(patientUid, caregiverUids[9]))
+        && (caregiverUids.size() < 11 || hasActiveLink(patientUid, caregiverUids[10]))
+        && (caregiverUids.size() < 12 || hasActiveLink(patientUid, caregiverUids[11]))
+        && (caregiverUids.size() < 13 || hasActiveLink(patientUid, caregiverUids[12]))
+        && (caregiverUids.size() < 14 || hasActiveLink(patientUid, caregiverUids[13]))
+        && (caregiverUids.size() < 15 || hasActiveLink(patientUid, caregiverUids[14]))
+        && (caregiverUids.size() < 16 || hasActiveLink(patientUid, caregiverUids[15]))
+        && (caregiverUids.size() < 17 || hasActiveLink(patientUid, caregiverUids[16]))
+        && (caregiverUids.size() < 18 || hasActiveLink(patientUid, caregiverUids[17]))
+        && (caregiverUids.size() < 19 || hasActiveLink(patientUid, caregiverUids[18]))
+        && (caregiverUids.size() < 20 || hasActiveLink(patientUid, caregiverUids[19]));
+    }
+
     function caregiverOwnsRequest(data) {
       return request.auth != null
         && hasRole(request.auth.uid, 'caregiver')
@@ -153,11 +177,9 @@ service cloud.firestore {
         && hasRole(request.auth.uid, 'patient')
         && data.patientUid == request.auth.uid
         && data.patientDisplayName is string
-        && data.caregiverUids is list
-        && data.caregiverUids.size() > 0
-        && hasActiveLink(data.patientUid, data.caregiverUids[0])
         && validRequestButton(data.buttonId)
         && validRequestDefinition(data.buttonId, data.label, data.text)
+        && allRequestCaregiversLinked(data.patientUid, data.caregiverUids)
         && validRequestStatus(data.status)
         && data.status == 'new'
         && data.idempotencyKey is string
@@ -253,12 +275,9 @@ service cloud.firestore {
     }
 
     function hasActiveLink(patientUid, caregiverUid) {
-      return exists(
+      return get(
         /databases/$(database)/documents/patientCaregiverLinks/$(patientUid + '_' + caregiverUid)
-      )
-        && get(
-          /databases/$(database)/documents/patientCaregiverLinks/$(patientUid + '_' + caregiverUid)
-        ).data.active == true;
+      ).data.active == true;
     }
 
     function validUserShape(data) {

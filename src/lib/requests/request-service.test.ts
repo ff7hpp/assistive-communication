@@ -3,6 +3,7 @@ import {
   acknowledgeRequest,
   completeRequest,
   createPatientRequest,
+  subscribeToCaregiverRequests,
 } from "@/lib/requests/request-service";
 
 const mocks = vi.hoisted(() => ({
@@ -125,6 +126,62 @@ describe("request-service", () => {
         status: "new",
         idempotencyKey: "press-1",
       }),
+    );
+  });
+
+  it("creates one shared request document for four linked caregivers", async () => {
+    mocks.getDocs.mockResolvedValue({
+      docs: [
+        { data: () => ({ caregiverUid: "caregiver-1" }) },
+        { data: () => ({ caregiverUid: "caregiver-2" }) },
+        { data: () => ({ caregiverUid: "caregiver-3" }) },
+        { data: () => ({ caregiverUid: "caregiver-4" }) },
+        { data: () => ({ caregiverUid: "caregiver-4" }) },
+      ],
+    });
+
+    await createPatientRequest({
+      patientUid: "patient-1",
+      patientDisplayName: "أحمد",
+      buttonId: "bathroom",
+      idempotencyKey: "press-4",
+    });
+
+    expect(mocks.setDoc).toHaveBeenCalledTimes(1);
+    expect(mocks.setDoc).toHaveBeenCalledWith(
+      { id: "generated-1", path: "requests/generated-1" },
+      expect.objectContaining({
+        caregiverUids: [
+          "caregiver-1",
+          "caregiver-2",
+          "caregiver-3",
+          "caregiver-4",
+        ],
+      }),
+    );
+  });
+
+  it("subscribes caregivers with array-contains so multiple patients can appear", () => {
+    mocks.onSnapshot.mockReturnValue(() => undefined);
+
+    subscribeToCaregiverRequests(
+      "caregiver-1",
+      vi.fn(),
+      vi.fn(),
+    );
+
+    expect(mocks.onSnapshot).toHaveBeenCalledWith(
+      expect.objectContaining({
+        constraints: expect.arrayContaining([
+          expect.objectContaining({
+            field: "caregiverUids",
+            operation: "array-contains",
+            value: "caregiver-1",
+          }),
+        ]),
+      }),
+      expect.any(Function),
+      expect.any(Function),
     );
   });
 

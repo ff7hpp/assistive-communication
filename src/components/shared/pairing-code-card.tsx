@@ -80,6 +80,9 @@ export function PairingCodeCard() {
         <p className="mt-2 text-lg text-muted">
           أعطِ هذا الرمز لفرد العائلة لربط جهازه
         </p>
+        <p className="mt-2 text-muted">
+          أنشئ رمزاً جديداً لكل فرد من العائلة تريد ربطه.
+        </p>
       </div>
       <div
         className="flex gap-2"

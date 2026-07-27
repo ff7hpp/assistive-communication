@@ -1,5 +1,5 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PatientHome } from "@/components/patient/patient-home";
 import { RequestError } from "@/lib/requests/request-service";
 import type { CareRequest } from "@/types";
@@ -29,6 +29,7 @@ vi.mock("@/lib/requests/request-service", async (importOriginal) => {
 
 describe("PatientHome", () => {
   beforeEach(() => {
+    vi.useRealTimers();
     vi.clearAllMocks();
     mocks.useAuth.mockReturnValue({
       user: { uid: "patient-1" },
@@ -48,6 +49,10 @@ describe("PatientHome", () => {
         constructor(public readonly text: string) {}
       },
     );
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("shows no-caregiver error when patient has no linked family member", async () => {
@@ -78,7 +83,9 @@ describe("PatientHome", () => {
     fireEvent.click(button);
 
     expect(mocks.createPatientRequest).toHaveBeenCalledTimes(1);
-    resolveRequest?.({ requestId: "request-1" });
+    await act(async () => {
+      resolveRequest?.({ requestId: "request-1" });
+    });
   });
 
   it("updates patient overlay from new to acknowledged to completed", async () => {
@@ -104,16 +111,112 @@ describe("PatientHome", () => {
       ),
     );
 
-    onValue?.(buildRequest("new"));
+    act(() => {
+      onValue?.(buildRequest("new"));
+    });
     expect((await screen.findAllByText("تم إرسال طلبك"))[0]).toBeVisible();
 
-    onValue?.(buildRequest("acknowledged"));
+    act(() => {
+      onValue?.(buildRequest("acknowledged"));
+    });
     expect(
       (await screen.findAllByText("يقوم أحد أفراد العائلة بمساعدتك"))[0],
     ).toBeVisible();
 
-    onValue?.(buildRequest("completed"));
+    act(() => {
+      onValue?.(buildRequest("completed"));
+    });
     expect((await screen.findAllByText("تمت المساعدة"))[0]).toBeVisible();
+  });
+
+  it("closes successful request overlay after five seconds from creation", async () => {
+    vi.useFakeTimers();
+    mocks.createPatientRequest.mockResolvedValue({ requestId: "request-1" });
+    mocks.subscribeToPatientRequest.mockReturnValue(() => undefined);
+
+    render(<PatientHome />);
+    fireEvent.click(screen.getByRole("button", { name: "ماء: أريد ماء من فضلك" }));
+
+    await flushPromises();
+    expect(screen.getAllByText("تم إرسال طلبك")[0]).toBeVisible();
+
+    act(() => {
+      vi.advanceTimersByTime(4999);
+    });
+    expect(screen.getAllByText("تم إرسال طلبك")[0]).toBeVisible();
+
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(screen.getByRole("button", { name: "ماء: أريد ماء من فضلك" })).toBeVisible();
+  });
+
+  it("does not start the five-second timer when request creation fails", async () => {
+    vi.useFakeTimers();
+    mocks.createPatientRequest.mockRejectedValue(new RequestError("no-caregiver"));
+
+    render(<PatientHome />);
+    fireEvent.click(screen.getByRole("button", { name: "ماء: أريد ماء من فضلك" }));
+
+    await flushPromises();
+    expect(screen.getByText("يجب ربط أحد أفراد العائلة قبل إرسال الطلب")).toBeVisible();
+
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(
+      screen.getByText("يجب ربط أحد أفراد العائلة قبل إرسال الطلب"),
+    ).toBeVisible();
+  });
+
+  it("manual return closes overlay without creating another request", async () => {
+    mocks.createPatientRequest.mockResolvedValue({ requestId: "request-1" });
+    mocks.subscribeToPatientRequest.mockReturnValue(() => undefined);
+
+    render(<PatientHome />);
+    fireEvent.click(screen.getByRole("button", { name: "ماء: أريد ماء من فضلك" }));
+
+    await waitFor(() => expect(screen.getAllByText("تم إرسال طلبك")[0]).toBeVisible());
+    fireEvent.click(screen.getByRole("button", { name: "العودة الآن" }));
+
+    expect(screen.getByRole("button", { name: "ماء: أريد ماء من فضلك" })).toBeVisible();
+    expect(mocks.createPatientRequest).toHaveBeenCalledTimes(1);
+  });
+
+  it("can show acknowledged and completed status before automatic return", async () => {
+    vi.useFakeTimers();
+    let onValue: ((request: CareRequest | null) => void) | undefined;
+
+    mocks.createPatientRequest.mockResolvedValue({ requestId: "request-1" });
+    mocks.subscribeToPatientRequest.mockImplementation(
+      (_requestId: string, next: (request: CareRequest | null) => void) => {
+        onValue = next;
+        return () => undefined;
+      },
+    );
+
+    render(<PatientHome />);
+    fireEvent.click(screen.getByRole("button", { name: "ماء: أريد ماء من فضلك" }));
+
+    await flushPromises();
+    expect(screen.getAllByText("تم إرسال طلبك")[0]).toBeVisible();
+
+    act(() => {
+      onValue?.(buildRequest("acknowledged"));
+    });
+    expect(
+      screen.getAllByText("يقوم أحد أفراد العائلة بمساعدتك")[0],
+    ).toBeVisible();
+
+    act(() => {
+      onValue?.(buildRequest("completed"));
+    });
+    expect(screen.getAllByText("تمت المساعدة")[0]).toBeVisible();
+
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(screen.getByRole("button", { name: "ماء: أريد ماء من فضلك" })).toBeVisible();
   });
 });
 
@@ -147,4 +250,10 @@ function buildRequest(status: CareRequest["status"]): CareRequest {
     completedBy: status === "completed" ? "caregiver-1" : null,
     completedByName: status === "completed" ? "سارة" : null,
   };
+}
+
+async function flushPromises() {
+  await act(async () => {
+    await Promise.resolve();
+  });
 }

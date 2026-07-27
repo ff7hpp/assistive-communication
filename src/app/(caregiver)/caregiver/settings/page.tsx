@@ -13,14 +13,24 @@ export const metadata: Metadata = {
 
 const settings = [
   {
-    href: "/caregiver/notifications",
-    icon: "notifications_active",
-    label: "تنبيهات التطبيق",
+    href: "/caregiver/patients",
+    icon: "group",
+    label: "الأشخاص المرتبطون",
   },
   {
     href: "/caregiver/pair",
-    icon: "devices",
-    label: "الأجهزة المرتبطة",
+    icon: "person_add",
+    label: "ربط مستخدم جديد",
+  },
+  {
+    href: "/switch-account",
+    icon: "manage_accounts",
+    label: "تبديل الحساب أو نوع الاستخدام",
+  },
+  {
+    href: "/caregiver/notifications",
+    icon: "notifications_active",
+    label: "تنبيهات التطبيق",
   },
   {
     href: "/caregiver/install",

@@ -32,15 +32,17 @@ export function PatientHome({ preview }: PatientHomeProps) {
   const [selectedRequest, setSelectedRequest] =
     useState<PatientRequestDefinition>(PATIENT_REQUESTS[0]);
   const [statusMessage, setStatusMessage] = useState("");
-  const completionTimer = useRef<number | null>(null);
+  const autoReturnTimer = useRef<number | null>(null);
   const activeRequestId = useRef<string | null>(null);
   const requestUnsubscribe = useRef<(() => void) | null>(null);
   const sending = useRef(false);
+  const mounted = useRef(true);
 
   useEffect(() => {
     return () => {
-      if (completionTimer.current) {
-        window.clearTimeout(completionTimer.current);
+      mounted.current = false;
+      if (autoReturnTimer.current) {
+        window.clearTimeout(autoReturnTimer.current);
       }
       requestUnsubscribe.current?.();
     };
@@ -70,11 +72,34 @@ export function PatientHome({ preview }: PatientHomeProps) {
   }
 
   function resetToHome() {
+    if (autoReturnTimer.current) {
+      window.clearTimeout(autoReturnTimer.current);
+      autoReturnTimer.current = null;
+    }
     requestUnsubscribe.current?.();
     requestUnsubscribe.current = null;
     activeRequestId.current = null;
     setStatusMessage("");
     setState("idle");
+  }
+
+  function stopAutoReturnTimer() {
+    if (autoReturnTimer.current) {
+      window.clearTimeout(autoReturnTimer.current);
+      autoReturnTimer.current = null;
+    }
+  }
+
+  function startAutoReturnTimer() {
+    if (autoReturnTimer.current) {
+      window.clearTimeout(autoReturnTimer.current);
+    }
+
+    autoReturnTimer.current = window.setTimeout(() => {
+      if (mounted.current) {
+        resetToHome();
+      }
+    }, 5000);
   }
 
   async function send(request: PatientRequestDefinition) {
@@ -87,9 +112,9 @@ export function PatientHome({ preview }: PatientHomeProps) {
       return;
     }
 
-    if (completionTimer.current) {
-      window.clearTimeout(completionTimer.current);
-      completionTimer.current = null;
+    if (autoReturnTimer.current) {
+      window.clearTimeout(autoReturnTimer.current);
+      autoReturnTimer.current = null;
     }
 
     sending.current = true;
@@ -105,12 +130,24 @@ export function PatientHome({ preview }: PatientHomeProps) {
         buttonId: request.id,
         idempotencyKey: createRequestIdempotencyKey(),
       });
+      if (!mounted.current) {
+        return;
+      }
+
       activeRequestId.current = requestId;
+      setStatusMessage("تم إرسال طلبك");
+      setState("sent");
+      startAutoReturnTimer();
       requestUnsubscribe.current?.();
       requestUnsubscribe.current = subscribeToPatientRequest(
         requestId,
         (liveRequest) => {
+          if (!mounted.current) {
+            return;
+          }
+
           if (!liveRequest) {
+            stopAutoReturnTimer();
             setState("failure");
             setStatusMessage("تعذر العثور على الطلب بعد إرساله.");
             return;
@@ -127,16 +164,20 @@ export function PatientHome({ preview }: PatientHomeProps) {
           }
 
           setState("completed");
-          completionTimer.current = window.setTimeout(() => {
-            resetToHome();
-          }, 5000);
         },
         (error) => {
+          if (!mounted.current) {
+            return;
+          }
+          stopAutoReturnTimer();
           setState("failure");
           setStatusMessage(getFirebaseAuthErrorMessage(error));
         },
       );
     } catch (sendError) {
+      if (!mounted.current) {
+        return;
+      }
       setState("failure");
       setStatusMessage(
         sendError instanceof RequestError && sendError.code === "no-caregiver"
@@ -144,7 +185,9 @@ export function PatientHome({ preview }: PatientHomeProps) {
           : getFirebaseAuthErrorMessage(sendError),
       );
     } finally {
-      sending.current = false;
+      if (mounted.current) {
+        sending.current = false;
+      }
     }
   }
 

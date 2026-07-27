@@ -23,6 +23,11 @@ import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 const projectId = "demo-wesal";
 const patientUid = "request-patient";
 const caregiverUid = "request-caregiver";
+const extraCaregiverUids = [
+  "request-caregiver-2",
+  "request-caregiver-3",
+  "request-caregiver-4",
+];
 const unrelatedCaregiverUid = "other-caregiver";
 
 let environment: RulesTestEnvironment;
@@ -45,7 +50,7 @@ async function seedProfilesAndLinks() {
       updatedAt: Timestamp.fromMillis(1),
     });
 
-    for (const uid of [caregiverUid, unrelatedCaregiverUid]) {
+    for (const uid of [caregiverUid, ...extraCaregiverUids, unrelatedCaregiverUid]) {
       await setDoc(doc(database, "users", uid), {
         role: "caregiver",
         displayName: "سارة",
@@ -74,6 +79,21 @@ async function seedProfilesAndLinks() {
         updatedAt: Timestamp.fromMillis(1),
       },
     );
+
+    for (const uid of extraCaregiverUids) {
+      await setDoc(
+        doc(database, "patientCaregiverLinks", `${patientUid}_${uid}`),
+        {
+          patientUid,
+          caregiverUid: uid,
+          caregiverDisplayName: "سارة",
+          pairingCode: "111111",
+          active: true,
+          createdAt: Timestamp.fromMillis(1),
+          updatedAt: Timestamp.fromMillis(1),
+        },
+      );
+    }
   });
 }
 
@@ -94,11 +114,11 @@ function caregiverDatabase(uid = caregiverUid) {
     .firestore();
 }
 
-function validRequestDocument() {
+function validRequestDocument(caregiverUids = [caregiverUid]) {
   return {
     patientUid,
     patientDisplayName: "أحمد",
-    caregiverUids: [caregiverUid],
+    caregiverUids,
     buttonId: "water",
     label: "ماء",
     text: "أريد ماء من فضلك",
@@ -145,6 +165,38 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
       );
     });
 
+    it("allows one shared request for four linked caregivers", async () => {
+      await assertSucceeds(
+        setDoc(
+          doc(patientDatabase(), "requests", "request-1"),
+          validRequestDocument([caregiverUid, ...extraCaregiverUids]),
+        ),
+      );
+
+      for (const uid of [caregiverUid, ...extraCaregiverUids]) {
+        await assertSucceeds(
+          getDoc(doc(caregiverDatabase(uid), "requests", "request-1")),
+        );
+        await assertSucceeds(
+          getDocs(
+            query(
+              collection(caregiverDatabase(uid), "requests"),
+              where("caregiverUids", "array-contains", uid),
+            ),
+          ),
+        );
+      }
+    });
+
+    it("rejects request when any caregiver UID is not linked", async () => {
+      await assertFails(
+        setDoc(
+          doc(patientDatabase(), "requests", "request-1"),
+          validRequestDocument([caregiverUid, unrelatedCaregiverUid]),
+        ),
+      );
+    });
+
     it("rejects unknown button ids", async () => {
       await assertFails(
         setDoc(doc(patientDatabase(), "requests", "request-1"), {
@@ -180,6 +232,18 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
         getDoc(
           doc(caregiverDatabase(unrelatedCaregiverUid), "requests", "request-1"),
         ),
+      );
+    });
+
+    it("prevents caregiver from adding themselves to a request", async () => {
+      await assertSucceeds(
+        setDoc(doc(patientDatabase(), "requests", "request-1"), validRequestDocument()),
+      );
+
+      await assertFails(
+        updateDoc(doc(caregiverDatabase(), "requests", "request-1"), {
+          caregiverUids: [caregiverUid, unrelatedCaregiverUid],
+        }),
       );
     });
 
@@ -222,6 +286,46 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
           completedByName: "سارة",
         }),
       );
+    });
+
+    it("shares acknowledged and completed status with all linked caregivers", async () => {
+      await assertSucceeds(
+        setDoc(
+          doc(patientDatabase(), "requests", "request-1"),
+          validRequestDocument([caregiverUid, ...extraCaregiverUids]),
+        ),
+      );
+      await assertSucceeds(
+        updateDoc(doc(caregiverDatabase(), "requests", "request-1"), {
+          status: "acknowledged",
+          updatedAt: serverTimestamp(),
+          acknowledgedAt: serverTimestamp(),
+          acknowledgedBy: caregiverUid,
+          acknowledgedByName: "سارة",
+        }),
+      );
+
+      for (const uid of extraCaregiverUids) {
+        await assertSucceeds(
+          getDoc(doc(caregiverDatabase(uid), "requests", "request-1")),
+        );
+      }
+
+      await assertSucceeds(
+        updateDoc(doc(caregiverDatabase(), "requests", "request-1"), {
+          status: "completed",
+          updatedAt: serverTimestamp(),
+          completedAt: serverTimestamp(),
+          completedBy: caregiverUid,
+          completedByName: "سارة",
+        }),
+      );
+
+      for (const uid of extraCaregiverUids) {
+        await assertSucceeds(
+          getDoc(doc(caregiverDatabase(uid), "requests", "request-1")),
+        );
+      }
     });
 
     it("rejects invalid status transition", async () => {
