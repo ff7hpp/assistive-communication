@@ -18,9 +18,9 @@
 | `/patient?preview=success` | Selected request overlay | Explicitly local-only preview |
 | `/patient?preview=failure` | Failure overlay | Development preview |
 | `/patient?preview=offline` | Offline overlay | No saved or delivered request |
-| `/patient/pairing` | Six-digit pairing preview | Clearly unavailable backend, back |
+| `/patient/pairing` | Six-digit pairing code | Generate and refresh a ten-minute code |
 | `/patient/settings` | User preferences | Sound, speech, and visual toggles |
-| `/patient/caregivers` | Linked family members | Honest empty state until linking exists |
+| `/patient/caregivers` | Linked family members | Real active relationships or empty state |
 | `/patient/install` | Installation guide | Android steps |
 
 ## Caregiver
@@ -29,8 +29,8 @@
 | --- | --- | --- |
 | `/caregiver/notifications` | Future notifications notice | No permission or delivery claim |
 | `/caregiver/dashboard` | Responsive dashboard | Honest empty state; mobile cards and desktop side rail |
-| `/caregiver/pair` | Pair-code entry | Six inputs and clear unavailable message |
-| `/caregiver/patients` | Linked people | Honest empty state until linking exists |
+| `/caregiver/pair` | Pair-code entry | Atomically claim a valid patient code |
+| `/caregiver/patients` | Linked people | Real active relationships or empty state |
 | `/caregiver/patients/[id]` | User details | Honest unavailable state without linked data |
 | `/caregiver/requests` | Requests inbox | Honest empty state until request delivery exists |
 | `/caregiver/requests/[id]` | Request details | Honest unavailable state without stored requests |
@@ -40,7 +40,7 @@
 State previews use `?state=loading|empty|error|offline` where applicable.
 Development fixtures are available only in local development with
 `?preview=development`; they are clearly labeled and never appear by default.
-Pairing, request delivery, and notifications remain intentionally unavailable.
+Request delivery and notifications remain intentionally unavailable.
 
 Every patient route except setup requires a `patient` profile. Every caregiver
 route except login and registration requires a `caregiver` profile.

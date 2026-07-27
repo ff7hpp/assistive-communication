@@ -77,6 +77,29 @@ Firebase Auth.
 All timestamps use Firestore server timestamps. Passwords are stored only by
 Firebase Authentication and are never written to Firestore.
 
+### `pairingCodes/{code}`
+
+- `uid`: patient UID
+- `createdAt`
+- `expiresAt`: no more than ten minutes after creation
+- `used`: initially `false`
+- `usedBy` and `usedAt`: added only by a successful atomic claim
+
+### `patientCaregiverLinks/{patientUid}_{caregiverUid}`
+
+- `patientUid`
+- `caregiverUid`
+- `caregiverDisplayName`
+- `pairingCode`
+- `active`
+- `createdAt`
+- `updatedAt`
+
+Generating a code atomically deletes that patient's older unused codes. A
+caregiver transaction reads the exact code and their own profile, creates the
+deterministic relationship, and marks the code used. The transaction commits
+only when every write is permitted.
+
 ## Security rules
 
 The rules:
@@ -91,10 +114,24 @@ The rules:
 - permit an owner to read either patient profile document so an interrupted
   first-time setup can recover the missing half;
 - deny deletes and all unspecified collections.
+- allow patients to own and replace only their unused pairing codes;
+- allow caregivers to read only an exact active code, never list codes;
+- require relationship creation and code consumption in the same atomic write;
+- allow each participant to read active relationship documents;
+- allow a linked caregiver to read only the linked patient profile.
 
 Patient profile recovery uses a Firestore transaction; caregiver registration
 uses a batch. Rules use `getAfter()` to validate matching profile state before
 either atomic write commits.
+
+Firestore evaluates each `serverTimestamp()` transform as `request.time`.
+Keeping that equality check ensures clients cannot choose arbitrary creation
+timestamps; it does not block anonymous owners. Verify the real rules contract
+against the Firestore emulator with:
+
+```powershell
+npm run test:rules
+```
 
 ## Manual Firebase steps
 
@@ -109,6 +146,10 @@ either atomic write commits.
    ```powershell
    firebase deploy --only firestore
    ```
+
+8. For production abuse resistance, configure Firebase App Check or add a
+   trusted rate-limited claim endpoint in a later backend phase. The current
+   client-only six-digit contract cannot enforce per-device attempt limits.
 
 No `.firebaserc` is committed, so the project selection remains local. Vercel
 deployment instructions are in `docs/vercel-deployment.md`; deployment does not

@@ -9,8 +9,8 @@ Current repository has three external boundaries:
 3. Firebase Authentication and Firestore responses entering the browser.
 
 There are no application API routes, Firebase Admin consumers, file uploads,
-payment handlers, pairing backend, request backend, notification backend, or
-server-side URL fetches in this checkout.
+payment handlers, request backend, notification backend, or server-side URL
+fetches in this checkout. Pairing is enforced directly by Firestore rules.
 
 ## Assets
 
@@ -18,6 +18,7 @@ server-side URL fetches in this checkout.
 - Caregiver email addresses.
 - Patient and caregiver profile documents.
 - Role integrity between `users/{uid}` and the role-specific document.
+- Short-lived pairing codes and patient-caregiver relationships.
 
 ## Threat model
 
@@ -26,13 +27,17 @@ server-side URL fetches in this checkout.
   immutable identity fields, and server timestamps.
 - **Repudiation:** No sensitive server-side actions exist yet. Audit logging
   must be designed with the future request backend.
-- **Information disclosure:** Rules allow only owner reads. Production UI hides
-  diagnostics and raw Firebase codes. Browser headers restrict framing and
-  referrers.
-- **Denial of service:** Firebase manages authentication throttling. No
-  application server endpoint accepts public traffic.
+- **Information disclosure:** Owners read their own profiles. A linked
+  caregiver may read the linked patient profile; patient-visible link data
+  contains the caregiver name but not email. Caregivers can fetch an exact
+  unexpired code but cannot enumerate the collection.
+- **Denial of service:** Firebase manages authentication throttling. Six-digit
+  codes remain guessable; ten-minute expiry, single use, patient refresh
+  invalidation, and denied collection listing reduce exposure but do not
+  replace server-side rate limiting or Firebase App Check.
 - **Elevation of privilege:** Clients cannot change profile roles. Role-specific
-  profile batches are cross-checked with `getAfter()` in Firestore rules.
+  profile batches and atomic pairing claims are cross-checked with `getAfter()`
+  in Firestore rules.
 
 ## Browser controls
 
@@ -68,7 +73,8 @@ the audit when ESLint and its plugins publish compatible patched dependencies.
 - Run full `npm audit` and review any development-only exceptions.
 - Run lint, typecheck, unit tests, Playwright tests, and production build.
 - Verify `.env.local` and private key material are not tracked.
-- Deploy Firestore rules before using real profiles.
+- Deploy Firestore rules and indexes before using real profiles or pairing.
 - Treat API authentication, role checks, request rate limiting, and CORS as not
-  applicable until protected Route Handlers exist. They remain blockers for any
-  future pairing or request backend.
+  applicable until protected Route Handlers exist. Rate limiting or App Check
+  remains a production hardening step for code guessing and any future request
+  backend.

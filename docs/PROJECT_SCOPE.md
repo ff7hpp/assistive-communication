@@ -2,11 +2,10 @@
 
 ## Current implementation boundary
 
-Phase 3 implements Firebase client authentication and owner-only Firestore
-profiles. The visible product language describes family members and home use.
-Request sending, family links, pairing, push notifications, and offline
-delivery remain future work. Their screens state this boundary honestly and do
-not present development fixtures as real Firebase data.
+The current release implements Firebase client authentication, Firestore
+profiles, and family pairing. The visible product language describes family
+members and home use. Request sending, push notifications, and offline delivery
+remain future work. Their screens state this boundary honestly.
 
 ## Patient requests
 
@@ -25,8 +24,11 @@ not present development fixtures as real Firebase data.
 4. No request is sent or stored yet.
 5. No notification is delivered yet.
 
-## Planned relationship
+## Family relationship
 
 - One user may be linked to multiple family members.
 - One family member may be linked to multiple users.
-- Pairing and relationship storage are not implemented yet.
+- A patient creates a single-use six-digit code valid for ten minutes.
+- A caregiver consumes the code atomically to create a deterministic
+  `patientCaregiverLinks/{patientUid}_{caregiverUid}` document.
+- Both participants can list their active relationships.

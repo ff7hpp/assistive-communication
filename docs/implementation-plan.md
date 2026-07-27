@@ -73,3 +73,23 @@ the approved Stitch interface.
 6. Add owner-only rules and an empty indexes configuration.
 7. Test validation/error logic, run all required checks, and document manual
    Firebase setup.
+
+---
+
+# Family Pairing Implementation
+
+## Outcome
+
+Connect the approved pairing screens to short-lived Firestore codes and
+patient-caregiver relationships without implementing request delivery.
+
+## Incremental slices
+
+1. Generate and refresh one six-digit patient code valid for ten minutes.
+2. Let a caregiver atomically consume a valid unused code and create one
+   deterministic relationship.
+3. Load real active linked-family lists for both roles.
+
+Each slice is covered by unit/component tests. Firestore emulator tests enforce
+ownership, expiry, single use, atomic creation, participant reads, and denied
+public access.

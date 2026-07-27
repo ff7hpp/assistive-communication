@@ -20,6 +20,8 @@
 - `NotificationBanner` — notification permission warning.
 - `CodeInput` — six accessible numeric cells.
 - `PairingCodeCard` — patient pairing code presentation.
+- `LinkedCaregiversList` — real active family links for a patient.
+- `LinkedPatientsList` — real active patient links for a caregiver.
 - `StatePreview` — loading, empty, error, and offline interface states.
 
 ## Patient
@@ -60,3 +62,10 @@
 - `LogoutButton` — ends the Firebase session from the existing settings action.
 - `src/lib/firebase/client.ts` — lazy singleton Firebase Auth/Firestore clients
   from public environment variables.
+
+## Pairing
+
+- `src/lib/pairing/utils.ts` — six-digit code generation.
+- `src/lib/pairing/pairing-service.ts` — atomic code replacement, redemption,
+  and linked-family queries.
+- `PairingForm` — caregiver code validation, redemption, and Arabic feedback.
