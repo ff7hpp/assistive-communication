@@ -2,8 +2,14 @@
 
 ## Current phase
 
-Phase 1 is static UI only. Use typed mock data. Do not add Firebase, OneSignal,
-authentication, APIs, databases, service workers, IndexedDB, or backend code.
+Phase 3 adds Firebase JavaScript Authentication and the basic Firestore profile
+documents only. Patient setup uses anonymous authentication. Caregivers use
+email/password authentication. Keep all request, pairing, relationship, and
+notification behavior on typed mock data.
+
+Do not add Firebase Admin, API routes, pairing codes, patient-caregiver links,
+request persistence, OneSignal, push notifications, offline queues, service
+workers, IndexedDB, deployment, or billing changes.
 
 ## Design authority
 
@@ -46,7 +52,12 @@ Never modify original files under `/design`.
 - Use semantic HTML, visible focus, Arabic accessible names, keyboard support,
   large touch targets, and reduced-motion support.
 - Keep route pages thin. Put reusable UI under `src/components`.
-- Keep mock entities typed under `src/types` and `src/data`.
+- Keep non-profile mock entities typed under `src/types` and `src/data`.
+- Keep Firebase browser initialization under `src/lib/firebase`; never
+  hard-code configuration or print `.env.local`.
+- Treat Firestore rules, not client route guards, as the authorization boundary.
+- Keep `/patient/setup`, `/caregiver/login`, and `/caregiver/register` public;
+  require the matching profile role for every other role route.
 - Do not add secrets, paid services, or placeholder lorem ipsum.
 - Keep every navigation link valid.
 
@@ -57,9 +68,9 @@ Before completion:
 - Run `npm run lint`.
 - Run `npm run typecheck`.
 - Run component tests.
-- Run Playwright smoke tests.
+- Run Playwright public-auth and signed-out route-guard smoke tests.
 - Run `npm run build`.
-- Open and visually inspect required screens at specified viewports.
+- Open and visually inspect public auth screens at their specified viewports.
 - Save implementation screenshots under `output/playwright/`.
 - Report missing source assets and unverified differences honestly.
 - Commit only when explicitly authorized.

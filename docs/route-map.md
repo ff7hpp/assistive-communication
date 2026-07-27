@@ -5,13 +5,15 @@
 | Route | Screen | Primary actions |
 | --- | --- | --- |
 | `/` | Welcome and role selection | Patient setup, caregiver login |
+| `/patient/setup` | First-time setup | Anonymous sign-in and patient profile creation |
+| `/caregiver/login` | Login | Email/password caregiver sign-in |
+| `/caregiver/register` | Registration | Account and caregiver profile creation |
 
 ## Patient
 
 | Route | Screen | Static behavior |
 | --- | --- | --- |
-| `/patient/setup` | First-time setup | Enter display name, continue |
-| `/patient` | Six-request home | One-tap simulated send flow |
+| `/patient` | Six-request home | Authenticated patient; one-tap simulated send flow |
 | `/patient?preview=sending` | Sending overlay | Development preview |
 | `/patient?preview=success` | Success overlay | Development preview |
 | `/patient?preview=failure` | Failure overlay | Development preview |
@@ -24,9 +26,7 @@
 
 | Route | Screen | Static behavior |
 | --- | --- | --- |
-| `/caregiver/login` | Login | Form navigation to dashboard |
-| `/caregiver/register` | Registration | Form navigation to onboarding |
-| `/caregiver/notifications` | Permission onboarding | Default and denied states |
+| `/caregiver/notifications` | Permission onboarding | Authenticated caregiver; default and denied states |
 | `/caregiver/dashboard` | Responsive dashboard | Mobile cards, desktop side rail |
 | `/caregiver/pair` | Pair-code entry | Six inputs and success preview |
 | `/caregiver/patients` | Linked patients | Cards plus empty state preview |
@@ -39,3 +39,6 @@
 State previews use `?state=loading|empty|error|offline` where applicable.
 Pairing success uses `/caregiver/pair?state=success`; denied notifications use
 `/caregiver/notifications?state=denied`.
+
+Every patient route except setup requires a `patient` profile. Every caregiver
+route except login and registration requires a `caregiver` profile.

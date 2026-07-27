@@ -4,6 +4,7 @@ import {
   CaregiverShell,
 } from "@/components/caregiver/caregiver-shell";
 import { MaterialIcon } from "@/components/ui/material-icon";
+import { LogoutButton } from "@/features/auth/logout-button";
 
 export const metadata: Metadata = {
   title: "إعدادات مقدم الرعاية",
@@ -68,15 +69,7 @@ export default function CaregiverSettingsPage() {
               </span>
             </Link>
           ))}
-          <Link
-            href="/caregiver/login"
-            className="flex min-h-18 items-center gap-4 px-5 py-4 font-bold text-error hover:bg-error-container/40"
-          >
-            <span className="grid size-11 place-items-center rounded-full bg-error-container">
-              <MaterialIcon name="logout" />
-            </span>
-            تسجيل الخروج
-          </Link>
+          <LogoutButton />
         </nav>
       </div>
     </CaregiverShell>

@@ -1,7 +1,8 @@
 # وصال
 
 واجهة عربية أولاً لتطبيق تواصل مساعد يربط المستخدم غير الناطق بمقدمي
-الرعاية. هذه المرحلة تنفذ واجهة Stitch المعتمدة باستخدام بيانات تجريبية فقط.
+الرعاية. تحافظ الواجهة على تصميم Stitch المعتمد، وتضيف مصادقة Firebase
+وملفات المستخدم الأساسية في Firestore.
 
 ## التشغيل
 
@@ -11,6 +12,31 @@ npm run dev
 ```
 
 افتح [http://localhost:3000](http://localhost:3000).
+
+## إعداد Firebase
+
+يقرأ التطبيق إعداد Firebase العام من `.env.local` عبر الأسماء التالية:
+
+```text
+NEXT_PUBLIC_FIREBASE_API_KEY
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+NEXT_PUBLIC_FIREBASE_PROJECT_ID
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+NEXT_PUBLIC_FIREBASE_APP_ID
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+```
+
+`NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` اختياري في هذه المرحلة. لا تضع كلمات
+مرور أو مفاتيح خادم في متغيرات `NEXT_PUBLIC_*`.
+
+قبل التجربة اليدوية:
+
+1. فعّل Anonymous وEmail/Password من Firebase Authentication.
+2. أنشئ قاعدة Cloud Firestore.
+3. انشر `firestore.rules` و`firestore.indexes.json` بعد اختيار مشروع Firebase
+   محلياً. لا يحتوي المستودع على معرف مشروع ثابت.
+
+راجع [توثيق المصادقة وملفات Firestore](docs/firebase-auth.md).
 
 ## الأوامر
 
@@ -28,10 +54,14 @@ npm run build
 - `src/components`: مكونات المستخدم ومقدم الرعاية والعناصر المشتركة.
 - `src/constants`: الطلبات الستة الثابتة.
 - `src/data`: البيانات التجريبية المكتوبة TypeScript.
+- `src/features/auth`: المزود، النماذج، التحقق، وحماية المسارات.
+- `src/lib/firebase`: تهيئة Firebase للمتصفح.
+- `firestore.rules`: قواعد ملكية ملفات المستخدم.
 - `design`: المصدر المرئي الأصلي، لا تعدله.
 - `docs`: جرد التصميم والمسارات وخطة التنفيذ.
 
 ## حدود المرحلة
 
-لا Firebase، لا OneSignal، لا مصادقة، لا API، لا قاعدة بيانات، ولا Service
-Worker في هذه المرحلة.
+تقتصر Firebase على المصادقة وملفات `users` و`patients` و`caregivers`. لا
+ربط، لا طلبات فعلية، لا OneSignal، لا إشعارات دفع، لا Firebase Admin، ولا نشر
+في هذه المرحلة.

@@ -42,3 +42,34 @@ Next.js App Router application using typed mock data only.
 - Large client bundle: keep route pages and noninteractive UI as Server
   Components; isolate interaction.
 - External asset failure: bundle fonts/icons locally; no runtime design CDN.
+
+---
+
+# Phase 3 Implementation Plan
+
+## Outcome
+
+Add Firebase browser authentication and atomic owner profiles without changing
+the approved Stitch interface.
+
+## Boundaries
+
+- Public entry routes: `/patient/setup`, `/caregiver/login`, and
+  `/caregiver/register`.
+- All other patient and caregiver routes require the matching `users/{uid}`
+  role.
+- Firestore rules are the data authorization boundary; client guards only
+  prevent incorrect navigation.
+- No Admin SDK, pairing, links, request backend, OneSignal, offline queue, or
+  deployment.
+
+## Implementation order
+
+1. Add Firebase and Zod.
+2. Add validated client initialization and auth-session provider.
+3. Add atomic patient and caregiver profile writers.
+4. Connect patient setup, caregiver registration, login, and logout.
+5. Add role guards and Arabic loading/error states.
+6. Add owner-only rules and an empty indexes configuration.
+7. Test validation/error logic, run all required checks, and document manual
+   Firebase setup.

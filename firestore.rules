@@ -1,0 +1,173 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function hasRole(uid, role) {
+      return exists(/databases/$(database)/documents/users/$(uid))
+        && get(/databases/$(database)/documents/users/$(uid)).data.role == role;
+    }
+
+    function hasRoleAfter(uid, role) {
+      return existsAfter(/databases/$(database)/documents/users/$(uid))
+        && getAfter(/databases/$(database)/documents/users/$(uid)).data.role == role;
+    }
+
+    function validName(data) {
+      return data.displayName is string
+        && data.displayName.size() >= 2
+        && data.displayName.size() <= 80;
+    }
+
+    function validCreateTimestamps(data) {
+      return data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function validUserShape(data) {
+      return validName(data)
+        && (
+          (
+            data.role == 'patient'
+            && data.keys().hasAll([
+              'role',
+              'displayName',
+              'createdAt',
+              'updatedAt'
+            ])
+            && data.keys().hasOnly([
+              'role',
+              'displayName',
+              'createdAt',
+              'updatedAt'
+            ])
+          )
+          ||
+          (
+            data.role == 'caregiver'
+            && data.email is string
+            && request.auth.token.email == data.email
+            && data.keys().hasAll([
+              'role',
+              'displayName',
+              'email',
+              'createdAt',
+              'updatedAt'
+            ])
+            && data.keys().hasOnly([
+              'role',
+              'displayName',
+              'email',
+              'createdAt',
+              'updatedAt'
+            ])
+          )
+        );
+    }
+
+    match /users/{uid} {
+      allow create: if isOwner(uid)
+        && validUserShape(request.resource.data)
+        && validCreateTimestamps(request.resource.data);
+      allow read: if isOwner(uid);
+      allow update: if isOwner(uid)
+        && validUserShape(request.resource.data)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /patients/{uid} {
+      allow create: if isOwner(uid)
+        && hasRoleAfter(uid, 'patient')
+        && request.resource.data.authUid == uid
+        && request.resource.data.active is bool
+        && validName(request.resource.data)
+        && validCreateTimestamps(request.resource.data)
+        && request.resource.data.keys().hasAll([
+          'authUid',
+          'displayName',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'authUid',
+          'displayName',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ]);
+      allow read: if isOwner(uid) && hasRole(uid, 'patient');
+      allow update: if isOwner(uid)
+        && hasRole(uid, 'patient')
+        && request.resource.data.authUid == resource.data.authUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'active', 'updatedAt'])
+        && request.resource.data.active is bool
+        && validName(request.resource.data)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'authUid',
+          'displayName',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /caregivers/{uid} {
+      allow create: if isOwner(uid)
+        && hasRoleAfter(uid, 'caregiver')
+        && request.resource.data.authUid == uid
+        && request.resource.data.email is string
+        && request.auth.token.email == request.resource.data.email
+        && validName(request.resource.data)
+        && validCreateTimestamps(request.resource.data)
+        && request.resource.data.keys().hasAll([
+          'authUid',
+          'displayName',
+          'email',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'authUid',
+          'displayName',
+          'email',
+          'createdAt',
+          'updatedAt'
+        ]);
+      allow read: if isOwner(uid) && hasRole(uid, 'caregiver');
+      allow update: if isOwner(uid)
+        && hasRole(uid, 'caregiver')
+        && request.resource.data.authUid == resource.data.authUid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'updatedAt'])
+        && validName(request.resource.data)
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.keys().hasOnly([
+          'authUid',
+          'displayName',
+          'email',
+          'createdAt',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

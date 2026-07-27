@@ -47,3 +47,16 @@
   types.
 - `src/data/mock-data.ts` owns all phase-1 mock entities.
 - Route pages compose components; they do not duplicate domain constants.
+
+## Authentication
+
+- `AuthProvider` — restores Firebase Auth state and loads `users/{uid}`.
+- `RoleGuard` — redirects authenticated users away from the wrong role area.
+- `PatientSetupForm` — validates the name, signs in anonymously, and creates
+  `users/{uid}` plus `patients/{uid}` atomically.
+- `CaregiverRegisterForm` — validates fields, creates the Firebase account, and
+  creates `users/{uid}` plus `caregivers/{uid}` atomically.
+- `CaregiverLoginForm` — signs in only accounts with a caregiver profile.
+- `LogoutButton` — ends the Firebase session from the existing settings action.
+- `src/lib/firebase/client.ts` — lazy singleton Firebase Auth/Firestore clients
+  from public environment variables.

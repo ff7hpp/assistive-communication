@@ -1,6 +1,7 @@
 import "@fontsource-variable/noto-sans-arabic";
 import "material-symbols/outlined.css";
 import type { Metadata, Viewport } from "next";
+import { AuthProvider } from "@/features/auth/auth-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,7 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <body>{children}</body>
+      <body>
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

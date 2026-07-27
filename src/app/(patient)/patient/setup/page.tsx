@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AppHeader } from "@/components/shared/app-header";
 import { MaterialIcon } from "@/components/ui/material-icon";
+import { PatientSetupForm } from "@/features/auth/patient-setup-form";
 
 export const metadata: Metadata = {
   title: "إعداد المستخدم",
@@ -21,21 +22,7 @@ export default function PatientSetupPage() {
               اكتب الاسم الذي سيظهر لمقدمي الرعاية.
             </p>
           </div>
-          <form action="/patient" className="mt-8 grid gap-5">
-            <label className="grid gap-2 font-bold" htmlFor="patient-name">
-              اسم المستخدم
-              <input
-                id="patient-name"
-                name="name"
-                defaultValue="أحمد"
-                required
-                className="min-h-14 rounded-xl border border-outline-variant bg-surface-low px-4 text-lg focus:border-primary"
-              />
-            </label>
-            <button className="min-h-16 rounded-xl bg-primary px-6 text-xl font-bold text-on-primary shadow-lg">
-              بدء الاستخدام
-            </button>
-          </form>
+          <PatientSetupForm />
         </section>
       </main>
     </>

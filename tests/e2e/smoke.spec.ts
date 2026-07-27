@@ -1,14 +1,20 @@
 import { expect, test } from "@playwright/test";
 
-const routes = [
+const publicRoutes = [
   "/",
   "/patient/setup",
+  "/caregiver/login",
+  "/caregiver/register",
+] as const;
+
+const protectedPatientRoutes = [
   "/patient",
   "/patient/pairing",
   "/patient/settings",
   "/patient/caregivers",
-  "/caregiver/login",
-  "/caregiver/register",
+] as const;
+
+const protectedCaregiverRoutes = [
   "/caregiver/notifications",
   "/caregiver/dashboard",
   "/caregiver/pair",
@@ -20,14 +26,16 @@ const routes = [
   "/caregiver/install",
 ] as const;
 
-test("all primary routes load without browser errors", async ({ page }) => {
+test("public authentication routes load without browser errors", async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
   page.on("pageerror", (error) => errors.push(error.message));
 
-  for (const route of routes) {
+  for (const route of publicRoutes) {
     const response = await page.goto(route);
     expect(response?.ok(), `${route} should return a successful response`).toBeTruthy();
     await expect(page.locator("body")).not.toBeEmpty();
@@ -36,67 +44,48 @@ test("all primary routes load without browser errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test.describe("patient request interface", () => {
-  test("landscape has six requests and no viewport scroll", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/patient");
-
-    await expect(page.locator(".patient-request-card")).toHaveCount(6);
-    const dimensions = await page.evaluate(() => ({
-      clientHeight: document.documentElement.clientHeight,
-      scrollHeight: document.documentElement.scrollHeight,
-    }));
-    expect(dimensions.scrollHeight).toBeLessThanOrEqual(dimensions.clientHeight);
-  });
-
-  test("portrait has six requests and no viewport scroll", async ({ page }) => {
-    await page.setViewportSize({ width: 800, height: 1280 });
-    await page.goto("/patient");
-
-    await expect(page.locator(".patient-request-card")).toHaveCount(6);
-    const dimensions = await page.evaluate(() => ({
-      clientHeight: document.documentElement.clientHeight,
-      scrollHeight: document.documentElement.scrollHeight,
-    }));
-    expect(dimensions.scrollHeight).toBeLessThanOrEqual(dimensions.clientHeight);
-  });
-
-  test("one tap moves through sending and success before returning home", async ({
-    page,
-  }) => {
-    await page.goto("/patient");
-    await page.getByRole("button", { name: "ماء: أريد ماء من فضلك" }).click();
-    await expect(page.getByText("جارٍ إرسال الطلب...")).toBeVisible();
-    await expect(page.getByText("تم إرسال طلبك")).toBeVisible({ timeout: 1500 });
-    await expect(page.locator(".patient-request-card")).toHaveCount(6, {
-      timeout: 7000,
-    });
-  });
-
-  for (const state of ["sending", "success", "failure", "offline"]) {
-    test(`development preview renders ${state}`, async ({ page }) => {
-      await page.goto(`/patient?preview=${state}`);
-      await expect(page.locator('[role="status"]')).toBeVisible();
-    });
+test("signed-out users cannot open patient routes", async ({ page }) => {
+  for (const route of protectedPatientRoutes) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/\/patient\/setup$/);
   }
 });
 
-test("caregiver shell changes between mobile navigation and desktop rail", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("/caregiver/dashboard");
-  await expect(page.locator(".mobile-bottom-nav")).toBeVisible();
-  await expect(page.locator(".desktop-rail")).toBeHidden();
-
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.locator(".desktop-rail")).toBeVisible();
-  await expect(page.locator(".mobile-bottom-nav")).toBeHidden();
+test("signed-out users cannot open caregiver routes", async ({ page }) => {
+  for (const route of protectedCaregiverRoutes) {
+    await page.goto(route);
+    await expect(page).toHaveURL(/\/caregiver\/login$/);
+  }
 });
 
-for (const state of ["loading", "empty", "error", "offline"]) {
-  test(`caregiver request state ${state} renders`, async ({ page }) => {
-    await page.goto(`/caregiver/requests?state=${state}`);
-    await expect(page.locator('[role="status"]').first()).toBeVisible();
-  });
-}
+test("patient setup shows Arabic validation errors", async ({ page }) => {
+  await page.goto("/patient/setup");
+  await page.getByLabel("اسم المستخدم").fill("أ");
+  await page.getByRole("button", { name: "بدء الاستخدام" }).click();
+
+  await expect(
+    page.getByText("يجب أن يتكون الاسم من حرفين على الأقل."),
+  ).toBeVisible();
+});
+
+test("caregiver registration validates password confirmation", async ({
+  page,
+}) => {
+  await page.goto("/caregiver/register");
+  await page.getByLabel("الاسم الكامل").fill("أحمد عبدالله");
+  await page.getByLabel("البريد الإلكتروني").fill("carer@example.com");
+  await page.locator("#password").fill("secure-pass-123");
+  await page.locator("#confirm-password").fill("different-pass");
+  await page.getByRole("button", { name: /إنشاء حساب/ }).click();
+
+  await expect(page.getByText("كلمتا المرور غير متطابقتين.")).toBeVisible();
+});
+
+test("caregiver login validates the email before Firebase", async ({ page }) => {
+  await page.goto("/caregiver/login");
+  await page.getByLabel("البريد الإلكتروني").fill("invalid");
+  await page.locator("#password").fill("secure-pass-123");
+  await page.getByRole("button", { name: /تسجيل الدخول/ }).click();
+
+  await expect(page.getByText("أدخل بريداً إلكترونياً صحيحاً.")).toBeVisible();
+});

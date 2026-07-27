@@ -1,5 +1,12 @@
 # Assistive Communication PWA
 
+## Current implementation boundary
+
+Phase 3 implements Firebase client authentication and owner-only Firestore
+profiles. Request sending, caregiver links, pairing, push notifications, and
+offline delivery remain future work and continue to use the approved static
+interface.
+
 ## Patient requests
 
 1. ماء — أريد ماء من فضلك
