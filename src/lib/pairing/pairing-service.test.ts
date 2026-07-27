@@ -138,9 +138,17 @@ describe("redeemPairingCode", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.documents.clear();
+    mocks.getDocs.mockResolvedValue({ docs: [] });
+    mocks.getDoc.mockImplementation(async (reference: { path: string }) => {
+      const data = mocks.documents.get(reference.path);
+      return {
+        data: () => data,
+        exists: () => Boolean(data),
+      };
+    });
   });
 
-  it("atomically consumes a valid code and creates the relationship", async () => {
+  it("reads the missing link by owner-constrained query and creates the relationship", async () => {
     mocks.documents.set("pairingCodes/482915", {
       uid: "patient-1",
       used: false,
@@ -160,6 +168,15 @@ describe("redeemPairingCode", () => {
     );
 
     expect(result).toEqual({ patientUid: "patient-1" });
+    expect(mocks.getDocs).toHaveBeenCalledWith({
+      constraints: [
+        { path: "patientCaregiverLinks" },
+        { field: "caregiverUid", operation: "==", value: "caregiver-1" },
+        { field: "patientUid", operation: "==", value: "patient-1" },
+        { field: "active", operation: "==", value: true },
+        { type: "limit", value: 1 },
+      ],
+    });
     expect(mocks.transactionSet).toHaveBeenCalledWith(
       { path: "patientCaregiverLinks/patient-1_caregiver-1" },
       {
@@ -172,6 +189,7 @@ describe("redeemPairingCode", () => {
         updatedAt: mocks.serverTimestamp,
       },
     );
+    expect(mocks.transactionSet).toHaveBeenCalledTimes(1);
     expect(mocks.transactionUpdate).toHaveBeenCalledWith(
       { path: "pairingCodes/482915" },
       {
@@ -237,6 +255,17 @@ describe("redeemPairingCode", () => {
   });
 
   it("does not recreate an existing active relationship", async () => {
+    mocks.getDocs.mockResolvedValue({
+      docs: [
+        {
+          data: () => ({
+            patientUid: "patient-1",
+            caregiverUid: "caregiver-1",
+            active: true,
+          }),
+        },
+      ],
+    });
     mocks.documents.set("pairingCodes/482915", {
       uid: "patient-1",
       used: false,
@@ -248,14 +277,6 @@ describe("redeemPairingCode", () => {
       role: "caregiver",
       displayName: "سارة",
     });
-    mocks.documents.set(
-      "patientCaregiverLinks/patient-1_caregiver-1",
-      {
-        patientUid: "patient-1",
-        caregiverUid: "caregiver-1",
-        active: true,
-      },
-    );
 
     await redeemPairingCode(
       "caregiver-1",
@@ -268,6 +289,28 @@ describe("redeemPairingCode", () => {
       { path: "pairingCodes/482915" },
       expect.objectContaining({ used: true, usedBy: "caregiver-1" }),
     );
+  });
+
+  it("does not transaction-read a missing deterministic link", async () => {
+    mocks.documents.set("pairingCodes/482915", {
+      uid: "patient-1",
+      used: false,
+      expiresAt: {
+        toDate: () => new Date("2026-07-27T08:10:00.000Z"),
+      },
+    });
+    mocks.documents.set("users/caregiver-1", {
+      role: "caregiver",
+      displayName: "سارة",
+    });
+
+    await redeemPairingCode(
+      "caregiver-1",
+      "482915",
+      new Date("2026-07-27T08:05:00.000Z"),
+    );
+
+    expect(mocks.transactionSet).toHaveBeenCalledTimes(1);
   });
 });
 

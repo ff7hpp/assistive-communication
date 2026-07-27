@@ -4,7 +4,10 @@ import { useState, type FormEvent } from "react";
 import { CodeInput } from "@/components/shared/code-input";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-provider";
-import { getFirebaseAuthErrorMessage } from "@/features/auth/firebase-errors";
+import {
+  getFirebaseAuthErrorMessage,
+  getSafeFirebaseErrorCode,
+} from "@/features/auth/firebase-errors";
 import {
   PairingError,
   redeemPairingCode,
@@ -15,6 +18,17 @@ const pairingErrorMessages: Record<string, string> = {
   "expired-code": "انتهت صلاحية رمز الربط. اطلب رمزاً جديداً.",
   "used-code": "تم استخدام رمز الربط من قبل.",
 };
+
+function logSafePairingError(error: unknown): void {
+  if (process.env.NODE_ENV === "production") {
+    return;
+  }
+
+  console.error("[wesal-pairing]", {
+    stage: "pairing",
+    code: getSafeFirebaseErrorCode(error) ?? "unknown",
+  });
+}
 
 export function PairingForm() {
   const { user, profile } = useAuth();
@@ -42,6 +56,7 @@ export function PairingForm() {
       if (pairingError instanceof PairingError) {
         setError(pairingErrorMessages[pairingError.code]);
       } else {
+        logSafePairingError(pairingError);
         setError(getFirebaseAuthErrorMessage(pairingError));
       }
     } finally {

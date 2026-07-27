@@ -25,6 +25,7 @@ const projectId = "demo-wesal";
 const patientUid = "pairing-patient";
 const anotherPatientUid = "another-patient";
 const caregiverUid = "pairing-caregiver";
+const unrelatedCaregiverUid = "unrelated-caregiver";
 
 let environment: RulesTestEnvironment;
 
@@ -48,27 +49,31 @@ async function seedProfiles() {
       });
     }
 
-    await setDoc(doc(database, "users", caregiverUid), {
-      role: "caregiver",
-      displayName: "مقدم الرعاية",
-      email: "caregiver@example.com",
-      createdAt: Timestamp.fromMillis(1),
-      updatedAt: Timestamp.fromMillis(1),
-    });
-    await setDoc(doc(database, "caregivers", caregiverUid), {
-      authUid: caregiverUid,
-      displayName: "مقدم الرعاية",
-      email: "caregiver@example.com",
-      createdAt: Timestamp.fromMillis(1),
-      updatedAt: Timestamp.fromMillis(1),
-    });
+    for (const uid of [caregiverUid, unrelatedCaregiverUid]) {
+      const email = `${uid}@example.com`;
+
+      await setDoc(doc(database, "users", uid), {
+        role: "caregiver",
+        displayName: "مقدم الرعاية",
+        email,
+        createdAt: Timestamp.fromMillis(1),
+        updatedAt: Timestamp.fromMillis(1),
+      });
+      await setDoc(doc(database, "caregivers", uid), {
+        authUid: uid,
+        displayName: "مقدم الرعاية",
+        email,
+        createdAt: Timestamp.fromMillis(1),
+        updatedAt: Timestamp.fromMillis(1),
+      });
+    }
   });
 }
 
-function caregiverDatabase() {
+function caregiverDatabase(uid = caregiverUid) {
   return environment
-    .authenticatedContext(caregiverUid, {
-      email: "caregiver@example.com",
+    .authenticatedContext(uid, {
+      email: `${uid}@example.com`,
       firebase: { sign_in_provider: "password" },
     })
     .firestore();
@@ -228,6 +233,119 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
             ),
             where("patientUid", "==", patientUid),
             where("active", "==", true),
+          ),
+        ),
+      );
+    });
+
+    it("allows first-time pairing lookup without reading the missing link document", async () => {
+      await assertSucceeds(
+        setDoc(
+          doc(patientDatabase(), "pairingCodes", "333333"),
+          validCodeDocument(),
+        ),
+      );
+      const database = caregiverDatabase();
+
+      await assertFails(
+        getDoc(
+          doc(
+            database,
+            "patientCaregiverLinks",
+            `${patientUid}_${caregiverUid}`,
+          ),
+        ),
+      );
+      await assertSucceeds(
+        getDocs(
+          query(
+            collection(database, "patientCaregiverLinks"),
+            where("caregiverUid", "==", caregiverUid),
+            where("patientUid", "==", patientUid),
+            where("active", "==", true),
+          ),
+        ),
+      );
+    });
+
+    it("allows an existing active link to consume a new code without editing the link", async () => {
+      await environment.withSecurityRulesDisabled(async (context) => {
+        const database = context.firestore();
+
+        await setDoc(
+          doc(
+            database,
+            "patientCaregiverLinks",
+            `${patientUid}_${caregiverUid}`,
+          ),
+          {
+            patientUid,
+            caregiverUid,
+            caregiverDisplayName: "مقدم الرعاية",
+            pairingCode: "111111",
+            active: true,
+            createdAt: Timestamp.fromMillis(1),
+            updatedAt: Timestamp.fromMillis(1),
+          },
+        );
+      });
+      await assertSucceeds(
+        setDoc(
+          doc(patientDatabase(), "pairingCodes", "444444"),
+          validCodeDocument(),
+        ),
+      );
+      const database = caregiverDatabase();
+
+      await assertSucceeds(
+        getDocs(
+          query(
+            collection(database, "patientCaregiverLinks"),
+            where("caregiverUid", "==", caregiverUid),
+            where("patientUid", "==", patientUid),
+            where("active", "==", true),
+          ),
+        ),
+      );
+      await assertSucceeds(
+        setDoc(
+          doc(database, "pairingCodes", "444444"),
+          {
+            used: true,
+            usedAt: serverTimestamp(),
+            usedBy: caregiverUid,
+          },
+          { merge: true },
+        ),
+      );
+    });
+
+    it("denies an unrelated caregiver from reading an existing relationship", async () => {
+      await environment.withSecurityRulesDisabled(async (context) => {
+        await setDoc(
+          doc(
+            context.firestore(),
+            "patientCaregiverLinks",
+            `${patientUid}_${caregiverUid}`,
+          ),
+          {
+            patientUid,
+            caregiverUid,
+            caregiverDisplayName: "مقدم الرعاية",
+            pairingCode: "111111",
+            active: true,
+            createdAt: Timestamp.fromMillis(1),
+            updatedAt: Timestamp.fromMillis(1),
+          },
+        );
+      });
+
+      await assertFails(
+        getDoc(
+          doc(
+            caregiverDatabase(unrelatedCaregiverUid),
+            "patientCaregiverLinks",
+            `${patientUid}_${caregiverUid}`,
           ),
         ),
       );

@@ -69,6 +69,27 @@ describe("PairingForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(message);
     expect(screen.getByRole("button", { name: "ربط المستخدم" })).toBeEnabled();
   });
+
+  it("maps permission-denied to a simple Arabic message and logs safe diagnostics", async () => {
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+
+    mocks.redeemPairingCode.mockRejectedValue({ code: "permission-denied" });
+    const user = await enterCodeAfterRender("482915");
+
+    await user.click(screen.getByRole("button", { name: "ربط المستخدم" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "ليس لديك صلاحية لإتمام هذه العملية.",
+    );
+    expect(screen.getByRole("button", { name: "ربط المستخدم" })).toBeEnabled();
+    expect(consoleError).toHaveBeenCalledWith("[wesal-pairing]", {
+      stage: "pairing",
+      code: "permission-denied",
+    });
+    consoleError.mockRestore();
+  });
 });
 
 async function enterCodeAfterRender(code: string) {

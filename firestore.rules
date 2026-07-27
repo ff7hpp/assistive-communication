@@ -301,7 +301,10 @@ service cloud.firestore {
           'usedAt',
           'usedBy'
         ])
-        && validLinkAfter(resource.data.uid, request.auth.uid, code);
+        && (
+          validLinkAfter(resource.data.uid, request.auth.uid, code)
+          || hasActiveLink(resource.data.uid, request.auth.uid)
+        );
     }
 
     match /patientCaregiverLinks/{linkId} {

@@ -5,6 +5,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  limit,
   query,
   runTransaction,
   serverTimestamp,
@@ -40,6 +41,12 @@ type PairingCodeDocument = {
   expiresAt: {
     toDate(): Date;
   };
+};
+
+type ExistingActiveLink = {
+  patientUid: string;
+  caregiverUid: string;
+  active: true;
 };
 
 export type LinkedCaregiver = {
@@ -111,12 +118,47 @@ export async function redeemPairingCode(
 
   const database = getFirebaseClientFirestore();
   const codeReference = doc(database, "pairingCodes", code);
+  const codeSnapshot = await getDoc(codeReference);
+  const initialCodeData = codeSnapshot.data();
+
+  if (!codeSnapshot.exists() || !isPairingCodeDocument(initialCodeData)) {
+    throw new PairingError("invalid-code");
+  }
+
+  if (initialCodeData.used) {
+    throw new PairingError("used-code");
+  }
+
+  if (initialCodeData.expiresAt.toDate().getTime() <= now.getTime()) {
+    throw new PairingError("expired-code");
+  }
+
+  const patientUid = initialCodeData.uid;
+  const existingLinks = await getDocs(
+    query(
+      collection(database, "patientCaregiverLinks"),
+      where("caregiverUid", "==", caregiverUid),
+      where("patientUid", "==", patientUid),
+      where("active", "==", true),
+      limit(1),
+    ),
+  );
+  const existingActiveLink = existingLinks.docs
+    .map((snapshot) => snapshot.data())
+    .find((link): link is ExistingActiveLink =>
+      link.patientUid === patientUid &&
+      link.caregiverUid === caregiverUid &&
+      link.active === true,
+    );
 
   return runTransaction(database, async (transaction) => {
-    const codeSnapshot = await transaction.get(codeReference);
-    const codeData = codeSnapshot.data();
+    const transactionCodeSnapshot = await transaction.get(codeReference);
+    const codeData = transactionCodeSnapshot.data();
 
-    if (!codeSnapshot.exists() || !isPairingCodeDocument(codeData)) {
+    if (
+      !transactionCodeSnapshot.exists() ||
+      !isPairingCodeDocument(codeData)
+    ) {
       throw new PairingError("invalid-code");
     }
 
@@ -128,7 +170,10 @@ export async function redeemPairingCode(
       throw new PairingError("expired-code");
     }
 
-    const patientUid = codeData.uid;
+    if (codeData.uid !== patientUid) {
+      throw new PairingError("invalid-code");
+    }
+
     const caregiverProfileReference = doc(database, "users", caregiverUid);
     const caregiverProfileSnapshot = await transaction.get(
       caregiverProfileReference,
@@ -148,18 +193,8 @@ export async function redeemPairingCode(
       "patientCaregiverLinks",
       `${patientUid}_${caregiverUid}`,
     );
-    const linkSnapshot = await transaction.get(linkReference);
-    const existingLink = linkSnapshot.data();
 
-    if (linkSnapshot.exists()) {
-      if (
-        existingLink?.patientUid !== patientUid ||
-        existingLink.caregiverUid !== caregiverUid ||
-        existingLink.active !== true
-      ) {
-        throw new PairingError("invalid-code");
-      }
-    } else {
+    if (!existingActiveLink) {
       transaction.set(linkReference, {
         patientUid,
         caregiverUid,
