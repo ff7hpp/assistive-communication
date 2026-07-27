@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:rules": "npx --yes firebase-tools@15.24.0 emulators:exec --only firestore --project demo-wesal \"vitest run --maxWorkers=1 src/tests/firestore-rules.integration.test.ts src/tests/pairing-rules.integration.test.ts\"",
+    "test:rules": "npx --yes firebase-tools@15.24.0 emulators:exec --only firestore --project demo-wesal \"vitest run --maxWorkers=1 src/tests/firestore-rules.integration.test.ts src/tests/pairing-rules.integration.test.ts src/tests/request-rules.integration.test.ts\"",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
   },

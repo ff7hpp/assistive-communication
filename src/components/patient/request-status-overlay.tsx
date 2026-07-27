@@ -4,13 +4,15 @@ import type { PatientRequestDefinition } from "@/types";
 export type PatientRequestState =
   | "idle"
   | "sending"
-  | "success"
-  | "failure"
-  | "offline";
+  | "sent"
+  | "acknowledged"
+  | "completed"
+  | "failure";
 
 interface RequestStatusOverlayProps {
   state: Exclude<PatientRequestState, "idle">;
   request: PatientRequestDefinition;
+  message?: string;
   onRetry: () => void;
   onBack: () => void;
 }
@@ -18,36 +20,45 @@ interface RequestStatusOverlayProps {
 const stateCopy = {
   sending: {
     icon: "send",
-    title: "جارٍ تجهيز الطلب...",
-    description: "هذه معاينة محلية للطلب.",
+    title: "جارٍ إرسال الطلب...",
+    description: "",
   },
-  success: {
+  sent: {
     icon: "check_circle",
-    title: "تم اختيار طلبك",
-    description: "هذه معاينة على هذا الجهاز فقط. لم يُرسل الطلب إلى فرد العائلة.",
+    title: "تم إرسال طلبك",
+    description: "",
+  },
+  acknowledged: {
+    icon: "pending_actions",
+    title: "يقوم أحد أفراد العائلة بمساعدتك",
+    description: "",
+  },
+  completed: {
+    icon: "check_circle",
+    title: "تمت المساعدة",
+    description: "",
   },
   failure: {
     icon: "wifi_off",
-    title: "تعذر تجهيز الطلب",
-    description: "لم يُحفظ الطلب ولم يُرسل. حاول مرة أخرى.",
-  },
-  offline: {
-    icon: "cloud_off",
-    title: "لا يوجد اتصال بالإنترنت",
-    description: "هذه معاينة فقط. لم يُحفظ الطلب ولم يُرسل بعد.",
+    title: "تعذر إرسال الطلب",
+    description: "",
   },
 } as const;
 
 export function RequestStatusOverlay({
   state,
   request,
+  message,
   onRetry,
   onBack,
 }: RequestStatusOverlayProps) {
   const copy = stateCopy[state];
   const sending = state === "sending";
-  const success = state === "success";
+  const sent = state === "sent";
+  const acknowledged = state === "acknowledged";
+  const completed = state === "completed";
   const failure = state === "failure";
+  const successState = sent || acknowledged || completed;
 
   return (
     <main
@@ -66,7 +77,7 @@ export function RequestStatusOverlay({
           className={`grid size-32 place-items-center rounded-full md:size-40 ${
             sending
               ? "bg-primary/15 text-primary"
-              : success
+              : successState
                 ? "bg-success-container text-success"
                 : failure
                   ? "bg-error-container text-error"
@@ -84,27 +95,21 @@ export function RequestStatusOverlay({
               failure ? "text-error" : "text-foreground"
             }`}
           >
-            {sending ? request.message : copy.title}
+            {sending ? request.text : copy.title}
           </h1>
-          {!sending ? (
+          {!sending && message ? (
             <p className="mx-auto mt-3 max-w-2xl text-lg leading-8 text-muted md:text-2xl">
-              {copy.description}
+              {message}
             </p>
           ) : null}
         </div>
-        {state === "offline" ? (
-          <span className="inline-flex items-center gap-2 rounded-full bg-surface-highest px-5 py-2 font-bold text-muted">
-            <MaterialIcon name="cloud_off" />
-            حالة تجريبية: غير مرسل
-          </span>
-        ) : null}
-        {success ? (
+        {sent || acknowledged || completed ? (
           <div className="flex items-center gap-3 rounded-3xl border border-primary/30 bg-primary-fixed/50 px-6 py-4">
             <MaterialIcon
               name={request.icon}
               className="text-4xl text-primary"
             />
-            <strong className="text-xl md:text-2xl">{request.message}</strong>
+            <strong className="text-xl md:text-2xl">{request.text}</strong>
           </div>
         ) : null}
         {sending ? (
@@ -114,7 +119,7 @@ export function RequestStatusOverlay({
           </span>
         ) : (
           <div className="flex w-full max-w-xl flex-col gap-3 sm:flex-row">
-            {success ? (
+            {completed ? (
               <div className="grid flex-1 gap-4">
                 <button
                   className="min-h-16 rounded-3xl bg-primary px-8 text-xl font-bold text-on-primary shadow-lg"
@@ -129,18 +134,20 @@ export function RequestStatusOverlay({
               </div>
             ) : (
               <>
-                <button
-                  className="min-h-16 flex-1 rounded-3xl bg-primary px-8 text-xl font-bold text-on-primary shadow-lg"
-                  onClick={onRetry}
-                >
-                  <MaterialIcon name="refresh" className="ml-2 align-middle" />
-                  إعادة المحاولة
-                </button>
+                {failure ? (
+                  <button
+                    className="min-h-16 flex-1 rounded-3xl bg-primary px-8 text-xl font-bold text-on-primary shadow-lg"
+                    onClick={onRetry}
+                  >
+                    <MaterialIcon name="refresh" className="ml-2 align-middle" />
+                    إعادة المحاولة
+                  </button>
+                ) : null}
                 <button
                   className="min-h-16 flex-1 rounded-3xl bg-surface-container px-8 text-xl font-bold text-foreground"
                   onClick={onBack}
                 >
-                  العودة
+                  {failure ? "العودة" : "العودة الآن"}
                 </button>
               </>
             )}

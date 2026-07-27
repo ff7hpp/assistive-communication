@@ -7,37 +7,37 @@ export const PATIENT_REQUESTS = [
   {
     id: "water",
     label: "ماء",
-    message: "أريد ماء من فضلك",
+    text: "أريد ماء من فضلك",
     icon: "water_drop",
   },
   {
     id: "food",
     label: "طعام",
-    message: "أريد أن آكل",
+    text: "أريد أن آكل",
     icon: "restaurant",
   },
   {
     id: "bathroom",
     label: "الحمام",
-    message: "أريد الذهاب إلى الحمام",
+    text: "أريد الذهاب إلى الحمام",
     icon: "wc",
   },
   {
     id: "pain",
     label: "ألم",
-    message: "أشعر بألم",
+    text: "أشعر بألم",
     icon: "monitoring",
   },
   {
     id: "help",
     label: "مساعدة",
-    message: "أحتاج إلى مساعدة",
+    text: "أحتاج إلى مساعدة",
     icon: "front_hand",
   },
   {
     id: "come",
     label: "تعال إليّ",
-    message: "أريدك أن تأتي إليّ",
+    text: "أريدك أن تأتي إليّ",
     icon: "notifications_active",
   },
 ] as const satisfies readonly PatientRequestDefinition[];

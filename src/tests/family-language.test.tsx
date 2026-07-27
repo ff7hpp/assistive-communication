@@ -27,6 +27,37 @@ vi.mock("@/components/shared/linked-family-lists", () => ({
   LinkedPatientsList: () => <p>لم يتم ربط أي شخص بعد</p>,
 }));
 
+vi.mock("@/features/auth/auth-provider", () => ({
+  useAuth: () => ({
+    user: { uid: "caregiver-1" },
+    profile: { role: "caregiver", displayName: "فرد من العائلة" },
+    loading: false,
+  }),
+}));
+
+vi.mock("@/lib/requests/request-service", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("@/lib/requests/request-service")>();
+
+  return {
+    ...original,
+    subscribeToCaregiverRequests: (
+      _uid: string,
+      onValue: (requests: typeof careRequests) => void,
+    ) => {
+      onValue([]);
+      return () => undefined;
+    },
+    subscribeToCaregiverRequest: (
+      _requestId: string,
+      onValue: (request: (typeof careRequests)[number] | null) => void,
+    ) => {
+      onValue(null);
+      return () => undefined;
+    },
+  };
+});
+
 const hospitalTerms =
   /مريض|المرضى|غرفة|جناح|مستشفى|عيادة|طاقم طبي|نظام إدارة الرعاية|حالة الرعاية|القسم الطبي/;
 
@@ -66,11 +97,7 @@ describe("family-home product language", () => {
   });
 
   it("uses family dashboard wording", async () => {
-    render(
-      await CaregiverDashboardPage({
-        searchParams: Promise.resolve({}),
-      }),
-    );
+    render(await CaregiverDashboardPage());
 
     expect(
       screen.getByText("تابع طلبات أفراد عائلتك بسهولة"),
@@ -90,9 +117,7 @@ describe("family-home product language", () => {
     unmount();
 
     render(
-      await RequestsPage({
-        searchParams: Promise.resolve({}),
-      }),
+      await RequestsPage(),
     );
     expect(screen.getByText("لا توجد طلبات جديدة")).toBeInTheDocument();
     expect(screen.queryByText("أريد ماء من فضلك")).not.toBeInTheDocument();

@@ -40,7 +40,7 @@ export default async function PatientDetailsPage({
   const { id } = await params;
   const patient = getPatient(id);
   const recentRequests = careRequests
-    .filter((request) => request.patientId === patient.id)
+    .filter((request) => request.patientUid === patient.id)
     .slice(0, 2);
 
   return (

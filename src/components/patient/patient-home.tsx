@@ -11,6 +11,14 @@ import {
 import { MaterialIcon } from "@/components/ui/material-icon";
 import { PATIENT_REQUESTS } from "@/constants/patient-requests";
 import { useAuth } from "@/features/auth/auth-provider";
+import { getFirebaseAuthErrorMessage } from "@/features/auth/firebase-errors";
+import {
+  createPatientRequest,
+  createRequestIdempotencyKey,
+  getPatientStatusMessage,
+  RequestError,
+  subscribeToPatientRequest,
+} from "@/lib/requests/request-service";
 import type { PatientRequestDefinition } from "@/types";
 
 interface PatientHomeProps {
@@ -18,19 +26,25 @@ interface PatientHomeProps {
 }
 
 export function PatientHome({ preview }: PatientHomeProps) {
-  const { profile } = useAuth();
+  const { user, profile } = useAuth();
   const [online, setOnline] = useState(true);
   const [state, setState] = useState<PatientRequestState>(preview ?? "idle");
   const [selectedRequest, setSelectedRequest] =
     useState<PatientRequestDefinition>(PATIENT_REQUESTS[0]);
-  const timers = useRef<number[]>([]);
+  const [statusMessage, setStatusMessage] = useState("");
+  const completionTimer = useRef<number | null>(null);
+  const activeRequestId = useRef<string | null>(null);
+  const requestUnsubscribe = useRef<(() => void) | null>(null);
+  const sending = useRef(false);
 
-  useEffect(
-    () => () => {
-      timers.current.forEach(window.clearTimeout);
-    },
-    [],
-  );
+  useEffect(() => {
+    return () => {
+      if (completionTimer.current) {
+        window.clearTimeout(completionTimer.current);
+      }
+      requestUnsubscribe.current?.();
+    };
+  }, []);
 
   useEffect(() => {
     const updateOnlineStatus = () => setOnline(window.navigator.onLine);
@@ -44,15 +58,94 @@ export function PatientHome({ preview }: PatientHomeProps) {
     };
   }, []);
 
-  function send(request: PatientRequestDefinition) {
-    timers.current.forEach(window.clearTimeout);
-    setSelectedRequest(request);
-    setState("sending");
+  function announceRequest(request: PatientRequestDefinition) {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
 
-    timers.current = [
-      window.setTimeout(() => setState("success"), 700),
-      window.setTimeout(() => setState("idle"), 5700),
-    ];
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(request.text);
+    utterance.lang = "ar";
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function resetToHome() {
+    requestUnsubscribe.current?.();
+    requestUnsubscribe.current = null;
+    activeRequestId.current = null;
+    setStatusMessage("");
+    setState("idle");
+  }
+
+  async function send(request: PatientRequestDefinition) {
+    if (
+      sending.current ||
+      !user ||
+      profile?.role !== "patient" ||
+      !profile.displayName
+    ) {
+      return;
+    }
+
+    if (completionTimer.current) {
+      window.clearTimeout(completionTimer.current);
+      completionTimer.current = null;
+    }
+
+    sending.current = true;
+    setSelectedRequest(request);
+    setStatusMessage("");
+    setState("sending");
+    announceRequest(request);
+
+    try {
+      const { requestId } = await createPatientRequest({
+        patientUid: user.uid,
+        patientDisplayName: profile.displayName,
+        buttonId: request.id,
+        idempotencyKey: createRequestIdempotencyKey(),
+      });
+      activeRequestId.current = requestId;
+      requestUnsubscribe.current?.();
+      requestUnsubscribe.current = subscribeToPatientRequest(
+        requestId,
+        (liveRequest) => {
+          if (!liveRequest) {
+            setState("failure");
+            setStatusMessage("تعذر العثور على الطلب بعد إرساله.");
+            return;
+          }
+
+          setStatusMessage(getPatientStatusMessage(liveRequest));
+          if (liveRequest.status === "new") {
+            setState("sent");
+            return;
+          }
+          if (liveRequest.status === "acknowledged") {
+            setState("acknowledged");
+            return;
+          }
+
+          setState("completed");
+          completionTimer.current = window.setTimeout(() => {
+            resetToHome();
+          }, 5000);
+        },
+        (error) => {
+          setState("failure");
+          setStatusMessage(getFirebaseAuthErrorMessage(error));
+        },
+      );
+    } catch (sendError) {
+      setState("failure");
+      setStatusMessage(
+        sendError instanceof RequestError && sendError.code === "no-caregiver"
+          ? "يجب ربط أحد أفراد العائلة قبل إرسال الطلب"
+          : getFirebaseAuthErrorMessage(sendError),
+      );
+    } finally {
+      sending.current = false;
+    }
   }
 
   if (state !== "idle") {
@@ -60,8 +153,9 @@ export function PatientHome({ preview }: PatientHomeProps) {
       <RequestStatusOverlay
         state={state}
         request={selectedRequest}
+        message={statusMessage}
         onRetry={() => send(selectedRequest)}
-        onBack={() => setState("idle")}
+        onBack={resetToHome}
       />
     );
   }

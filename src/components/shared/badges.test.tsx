@@ -5,11 +5,8 @@ import type { RequestStatus } from "@/types";
 
 const labels: Record<RequestStatus, string> = {
   new: "جديد",
-  seen: "تمت المشاهدة",
-  responding: "قيد المساعدة",
+  acknowledged: "قيد المساعدة",
   completed: "تمت المساعدة",
-  failed: "فشل الإرسال",
-  queued: "غير مرسل",
 };
 
 describe("StatusBadge", () => {

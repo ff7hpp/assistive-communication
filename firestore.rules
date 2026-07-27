@@ -54,6 +54,186 @@ service cloud.firestore {
         && request.auth.token.email == data.email;
     }
 
+    function validRequestButton(buttonId) {
+      return buttonId in [
+        'water',
+        'food',
+        'bathroom',
+        'pain',
+        'help',
+        'come'
+      ];
+    }
+
+    function validRequestStatus(status) {
+      return status in ['new', 'acknowledged', 'completed'];
+    }
+
+    function validRequestDefinition(buttonId, label, text) {
+      return (
+        buttonId == 'water'
+        && label == 'ماء'
+        && text == 'أريد ماء من فضلك'
+      ) || (
+        buttonId == 'food'
+        && label == 'طعام'
+        && text == 'أريد أن آكل'
+      ) || (
+        buttonId == 'bathroom'
+        && label == 'الحمام'
+        && text == 'أريد الذهاب إلى الحمام'
+      ) || (
+        buttonId == 'pain'
+        && label == 'ألم'
+        && text == 'أشعر بألم'
+      ) || (
+        buttonId == 'help'
+        && label == 'مساعدة'
+        && text == 'أحتاج إلى مساعدة'
+      ) || (
+        buttonId == 'come'
+        && label == 'تعال إليّ'
+        && text == 'أريدك أن تأتي إليّ'
+      );
+    }
+
+    function validRequestCaregiverList(caregiverUids) {
+      return caregiverUids is list
+        && caregiverUids.size() > 0
+        && caregiverUids.size() <= 20;
+    }
+
+    function caregiverOwnsRequest(data) {
+      return request.auth != null
+        && hasRole(request.auth.uid, 'caregiver')
+        && request.auth.uid in data.caregiverUids;
+    }
+
+    function requestShapeKeys(data) {
+      return data.keys().hasAll([
+        'patientUid',
+        'patientDisplayName',
+        'caregiverUids',
+        'buttonId',
+        'label',
+        'text',
+        'status',
+        'idempotencyKey',
+        'createdAt',
+        'updatedAt',
+        'acknowledgedAt',
+        'acknowledgedBy',
+        'acknowledgedByName',
+        'completedAt',
+        'completedBy',
+        'completedByName'
+      ])
+        && data.keys().hasOnly([
+          'patientUid',
+          'patientDisplayName',
+          'caregiverUids',
+          'buttonId',
+          'label',
+          'text',
+          'status',
+          'idempotencyKey',
+          'createdAt',
+          'updatedAt',
+          'acknowledgedAt',
+          'acknowledgedBy',
+          'acknowledgedByName',
+          'completedAt',
+          'completedBy',
+          'completedByName'
+        ]);
+    }
+
+    function validRequestCreate(data) {
+      return request.auth != null
+        && hasRole(request.auth.uid, 'patient')
+        && data.patientUid == request.auth.uid
+        && data.patientDisplayName is string
+        && data.caregiverUids is list
+        && data.caregiverUids.size() > 0
+        && hasActiveLink(data.patientUid, data.caregiverUids[0])
+        && validRequestButton(data.buttonId)
+        && validRequestDefinition(data.buttonId, data.label, data.text)
+        && validRequestStatus(data.status)
+        && data.status == 'new'
+        && data.idempotencyKey is string
+        && data.idempotencyKey.size() >= 8
+        && data.idempotencyKey.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && requestShapeKeys(data);
+    }
+
+    function requestImmutableFieldsUnchanged() {
+      return request.resource.data.patientUid == resource.data.patientUid
+        && request.resource.data.patientDisplayName
+          == resource.data.patientDisplayName
+        && request.resource.data.caregiverUids == resource.data.caregiverUids
+        && request.resource.data.buttonId == resource.data.buttonId
+        && request.resource.data.label == resource.data.label
+        && request.resource.data.text == resource.data.text
+        && request.resource.data.idempotencyKey == resource.data.idempotencyKey
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    function validRequestAcknowledge() {
+      return caregiverOwnsRequest(resource.data)
+        && resource.data.status == 'new'
+        && request.resource.data.status == 'acknowledged'
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.acknowledgedAt == request.time
+        && request.resource.data.acknowledgedBy == request.auth.uid
+        && request.resource.data.acknowledgedByName
+          == get(
+            /databases/$(database)/documents/users/$(request.auth.uid)
+          ).data.displayName
+        && request.resource.data.completedAt == resource.data.completedAt
+        && request.resource.data.completedBy == resource.data.completedBy
+        && request.resource.data.completedByName
+          == resource.data.completedByName
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly([
+            'status',
+            'updatedAt',
+            'acknowledgedAt',
+            'acknowledgedBy',
+            'acknowledgedByName'
+          ])
+        && requestImmutableFieldsUnchanged()
+        && requestShapeKeys(request.resource.data);
+    }
+
+    function validRequestComplete() {
+      return caregiverOwnsRequest(resource.data)
+        && resource.data.status == 'acknowledged'
+        && request.resource.data.status == 'completed'
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.acknowledgedAt == resource.data.acknowledgedAt
+        && request.resource.data.acknowledgedBy == resource.data.acknowledgedBy
+        && request.resource.data.acknowledgedByName
+          == resource.data.acknowledgedByName
+        && request.resource.data.completedAt == request.time
+        && request.resource.data.completedBy == request.auth.uid
+        && request.resource.data.completedByName
+          == get(
+            /databases/$(database)/documents/users/$(request.auth.uid)
+          ).data.displayName
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly([
+            'status',
+            'updatedAt',
+            'completedAt',
+            'completedBy',
+            'completedByName'
+          ])
+        && requestImmutableFieldsUnchanged()
+        && requestShapeKeys(request.resource.data);
+    }
+
     function validLinkAfter(patientUid, caregiverUid, code) {
       return existsAfter(
         /databases/$(database)/documents/patientCaregiverLinks/$(patientUid + '_' + caregiverUid)
@@ -366,6 +546,20 @@ service cloud.firestore {
           || resource.data.caregiverUid == request.auth.uid
         );
       allow update, delete: if false;
+    }
+
+    match /requests/{requestId} {
+      allow create: if validRequestCreate(request.resource.data);
+      allow get: if request.auth != null
+        && (
+          resource.data.patientUid == request.auth.uid
+          || (hasRole(request.auth.uid, 'caregiver') && caregiverOwnsRequest(resource.data))
+        );
+      allow list: if caregiverOwnsRequest(resource.data);
+      allow update: if request.auth != null
+        && hasRole(request.auth.uid, 'caregiver')
+        && (validRequestAcknowledge() || validRequestComplete());
+      allow delete: if false;
     }
 
     match /{document=**} {

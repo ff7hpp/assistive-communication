@@ -15,13 +15,13 @@ export function PatientRequestCard({
       className="patient-request-card"
       data-kind={request.id}
       onClick={() => onSelect?.(request)}
-      aria-label={`${request.label}: ${request.message}`}
+      aria-label={`${request.label}: ${request.text}`}
     >
       <span className="patient-request-icon">
         <MaterialIcon name={request.icon} />
       </span>
       <span className="patient-request-label">{request.label}</span>
-      <span className="patient-request-message">{request.message}</span>
+      <span className="patient-request-message">{request.text}</span>
     </button>
   );
 }

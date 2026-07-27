@@ -10,7 +10,7 @@ describe("PatientRequestGrid", () => {
     const buttons = screen.getAllByRole("button");
     expect(buttons).toHaveLength(6);
     expect(buttons.map((button) => button.getAttribute("aria-label"))).toEqual(
-      PATIENT_REQUESTS.map((request) => `${request.label}: ${request.message}`),
+      PATIENT_REQUESTS.map((request) => `${request.label}: ${request.text}`),
     );
   });
 
@@ -18,7 +18,7 @@ describe("PatientRequestGrid", () => {
     render(<PatientRequestGrid />);
 
     PATIENT_REQUESTS.forEach((request) => {
-      expect(screen.getByText(request.message)).toBeVisible();
+      expect(screen.getByText(request.text)).toBeVisible();
     });
   });
 });

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "طلبات المستخدم",
 };
 
-const previews = new Set(["sending", "success", "failure", "offline"]);
+const previews = new Set(["sending", "sent", "acknowledged", "completed", "failure"]);
 
 export default async function PatientPage({
   searchParams,

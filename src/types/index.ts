@@ -6,20 +6,14 @@ export type PatientRequestId =
   | "help"
   | "come";
 
-export type RequestStatus =
-  | "new"
-  | "seen"
-  | "responding"
-  | "completed"
-  | "failed"
-  | "queued";
+export type RequestStatus = "new" | "acknowledged" | "completed";
 
 export type ConnectionStatus = "online" | "offline";
 
 export interface PatientRequestDefinition {
   id: PatientRequestId;
   label: string;
-  message: string;
+  text: string;
   icon: string;
 }
 
@@ -34,11 +28,22 @@ export interface Patient {
 
 export interface CareRequest {
   id: string;
-  patientId: string;
-  requestId: PatientRequestId;
+  patientUid: string;
+  patientDisplayName: string;
+  caregiverUids: string[];
+  buttonId: PatientRequestId;
+  label: string;
+  text: string;
   status: RequestStatus;
-  createdAt: string;
-  relativeTime: string;
+  idempotencyKey: string;
+  createdAt: Date | null;
+  updatedAt: Date | null;
+  acknowledgedAt: Date | null;
+  acknowledgedBy: string | null;
+  acknowledgedByName: string | null;
+  completedAt: Date | null;
+  completedBy: string | null;
+  completedByName: string | null;
 }
 
 export interface ActivityItem {

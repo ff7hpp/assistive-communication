@@ -10,12 +10,7 @@ const statusDetails: Record<
     icon: "fiber_new",
     className: "bg-error-container text-error",
   },
-  seen: {
-    label: "تمت المشاهدة",
-    icon: "visibility",
-    className: "bg-primary-fixed text-primary",
-  },
-  responding: {
+  acknowledged: {
     label: "قيد المساعدة",
     icon: "pending_actions",
     className: "bg-warning-container text-warning",
@@ -24,16 +19,6 @@ const statusDetails: Record<
     label: "تمت المساعدة",
     icon: "check_circle",
     className: "bg-success-container text-success",
-  },
-  failed: {
-    label: "فشل الإرسال",
-    icon: "error",
-    className: "bg-error-container text-error",
-  },
-  queued: {
-    label: "غير مرسل",
-    icon: "cloud_off",
-    className: "bg-surface-highest text-muted",
   },
 };
 

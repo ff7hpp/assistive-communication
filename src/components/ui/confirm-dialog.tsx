@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 interface ConfirmDialogProps {
@@ -8,7 +8,8 @@ interface ConfirmDialogProps {
   title: string;
   description: string;
   confirmLabel: string;
-  onConfirm: () => void;
+  disabled?: boolean;
+  onConfirm: () => void | Promise<void>;
 }
 
 export function ConfirmDialog({
@@ -16,17 +17,30 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
+  disabled = false,
   onConfirm,
 }: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   function close() {
     dialogRef.current?.close();
   }
 
+  async function confirm() {
+    setSubmitting(true);
+
+    try {
+      await onConfirm();
+      close();
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
     <>
-      <Button onClick={() => dialogRef.current?.showModal()}>
+      <Button disabled={disabled} onClick={() => dialogRef.current?.showModal()}>
         {triggerLabel}
       </Button>
       <dialog
@@ -40,15 +54,10 @@ export function ConfirmDialog({
           </h2>
           <p className="mt-3 leading-7 text-muted">{description}</p>
           <div className="mt-6 flex gap-3">
-            <Button
-              onClick={() => {
-                onConfirm();
-                close();
-              }}
-            >
+            <Button disabled={submitting} onClick={confirm}>
               {confirmLabel}
             </Button>
-            <Button variant="secondary" onClick={close}>
+            <Button variant="secondary" disabled={submitting} onClick={close}>
               إلغاء
             </Button>
           </div>

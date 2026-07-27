@@ -7,17 +7,14 @@ import type { CareRequest, RequestStatus } from "@/types";
 const filters: Array<{ label: string; status?: RequestStatus }> = [
   { label: "الكل" },
   { label: "جديدة", status: "new" },
-  { label: "تمت المشاهدة", status: "seen" },
-  { label: "قيد المساعدة", status: "responding" },
+  { label: "قيد المساعدة", status: "acknowledged" },
   { label: "تمت المساعدة", status: "completed" },
 ];
 
 export function RequestList({
   requests,
-  developmentPreview = false,
 }: {
   requests: CareRequest[];
-  developmentPreview?: boolean;
 }) {
   const [activeStatus, setActiveStatus] = useState<RequestStatus | undefined>();
   const visibleRequests = activeStatus
@@ -57,7 +54,6 @@ export function RequestList({
             <CaregiverRequestCard
               key={request.id}
               request={request}
-              developmentPreview={developmentPreview}
             />
           ))
         ) : (
