@@ -2,7 +2,8 @@
 
 واجهة عربية لتواصل منزلي بسيط بين المستخدم غير الناطق وأفراد عائلته
 الموثوقين. تحافظ الواجهة على تصميم Stitch المعتمد، وتستخدم مصادقة Firebase
-وملفات المستخدم الأساسية وربط أفراد العائلة وطلبات Firestore المباشرة.
+وملفات المستخدم الأساسية وربط أفراد العائلة وطلبات Firestore المباشرة
+وتنبيهات OneSignal لمقدمي الرعاية.
 
 ## التشغيل
 
@@ -24,10 +25,16 @@ NEXT_PUBLIC_FIREBASE_PROJECT_ID
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
 NEXT_PUBLIC_FIREBASE_APP_ID
 NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+NEXT_PUBLIC_ONESIGNAL_APP_ID
 ```
 
 `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` اختياري في هذه المرحلة. لا تضع كلمات
 مرور أو مفاتيح خادم في متغيرات `NEXT_PUBLIC_*`.
+
+تحتاج مسارات التنبيه الخادمية إلى `FIREBASE_PROJECT_ID` و
+`FIREBASE_CLIENT_EMAIL` و`FIREBASE_PRIVATE_KEY` و`ONESIGNAL_APP_API_KEY`
+و`APP_BASE_URL`. راجع
+[دليل OneSignal واختبار Android](docs/onesignal-android-testing.md).
 
 قبل التجربة اليدوية:
 
@@ -59,6 +66,7 @@ npm run build
 - `src/features/auth`: المزود، النماذج، التحقق، وحماية المسارات.
 - `src/lib/firebase`: تهيئة Firebase للمتصفح.
 - `src/lib/pairing`: إنشاء رموز الربط واستهلاكها وقوائم العلاقات.
+- `src/lib/notifications`: التحقق الخادمي وإرسال OneSignal ومنع التكرار.
 - `firestore.rules`: قواعد ملفات المستخدم والربط والطلبات.
 - `design`: المصدر المرئي الأصلي، لا تعدله.
 - `docs`: جرد التصميم والمسارات وخطة التنفيذ.
@@ -68,5 +76,5 @@ npm run build
 يدعم الإصدار المصادقة والملفات ورموز ربط صالحة لعشر دقائق وعلاقات
 `patientCaregiverLinks` وطلبات Firestore مباشرة في `requests`. يكتب المستخدم
 طلباً واحداً يحتوي لقطة `caregiverUids` لكل مقدمي الرعاية المرتبطين وقت
-الإرسال. يرى كل مقدم رعاية مصرح له الطلب نفسه وحالته المباشرة. لا يوجد
-OneSignal أو إشعارات دفع أو Firebase Admin أو API خادمي أو queue دون اتصال.
+الإرسال. يرى كل مقدم رعاية مصرح له الطلب نفسه وحالته المباشرة. تنبيهات
+OneSignal قناة إضافية؛ فشلها لا يلغي طلب Firestore. لا يوجد queue دون اتصال.

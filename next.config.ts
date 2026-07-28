@@ -21,7 +21,7 @@ export function validateProductionEnvironment(
 
   if (missing.length > 0) {
     throw new Error(
-      `Missing required public Firebase environment variables: ${missing.join(", ")}`,
+      `Missing required public environment variables: ${missing.join(", ")}`,
     );
   }
 }

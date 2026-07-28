@@ -22,6 +22,10 @@ import {
 } from "@/features/auth/auth-diagnostics";
 import { getUserProfile } from "@/features/auth/firestore-profiles";
 import type { UserProfile } from "@/features/auth/profile-types";
+import {
+  clearOneSignalIdentity,
+  logSafeOneSignalClientError,
+} from "@/features/notifications/onesignal-client";
 import { getFirebaseClientAuth } from "@/lib/firebase/client";
 
 type AuthContextValue = {
@@ -142,6 +146,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
+    try {
+      await clearOneSignalIdentity();
+    } catch (oneSignalError) {
+      logSafeOneSignalClientError("logging out identity", oneSignalError);
+    }
     await signOut(getFirebaseClientAuth());
     setProfile(null);
   }, []);

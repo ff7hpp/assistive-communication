@@ -2,16 +2,17 @@
 
 ## Scope
 
-Current repository has three external boundaries:
+Current repository has five external boundaries:
 
 1. Patient and caregiver form input entering Firebase Authentication.
 2. Authenticated browser writes entering Cloud Firestore.
 3. Firebase Authentication and Firestore responses entering the browser.
+4. Firebase ID tokens entering protected notification Route Handlers.
+5. Trusted server requests leaving for OneSignal's REST API.
 
-There are no application API routes, Firebase Admin consumers, file uploads,
-payment handlers, notification backend, or server-side URL fetches in this
-checkout. Pairing and request delivery are enforced directly by Firestore
-rules.
+Pairing and request delivery remain enforced directly by Firestore rules.
+Firebase Admin is lazy, server-only, and limited to notification verification,
+idempotency, and rate limiting. There are no file uploads or payment handlers.
 
 ## Assets
 
@@ -21,6 +22,8 @@ rules.
 - Role integrity between `users/{uid}` and the role-specific document.
 - Short-lived pairing codes and patient-caregiver relationships.
 - Request documents and their shared live status.
+- OneSignal caregiver External IDs and device Subscription IDs.
+- Firebase Admin and OneSignal server credentials.
 
 ## Threat model
 
@@ -28,7 +31,8 @@ rules.
 - **Tampering:** Firestore rules validate ownership, field allowlists, roles,
   immutable identity fields, and server timestamps.
 - **Repudiation:** Firestore request documents retain status actors and
-  timestamps, but full audit logging must be designed with any future backend.
+  timestamps. Server-only notification claim documents retain safe delivery
+  status without credentials.
 - **Information disclosure:** Owners read their own profiles. A linked
   caregiver may read the linked patient profile; patient-visible link data
   contains the caregiver name but not email. Caregivers can fetch an exact
@@ -37,11 +41,30 @@ rules.
 - **Denial of service:** Firebase manages authentication throttling. Six-digit
   codes remain guessable; ten-minute expiry, single use, patient refresh
   invalidation, and denied collection listing reduce exposure but do not
-  replace server-side rate limiting or Firebase App Check.
+  replace Firebase App Check. Notification routes use persistent per-user rate
+  limits.
 - **Elevation of privilege:** Clients cannot change profile roles. Role-specific
   profile batches and atomic pairing claims are cross-checked with `getAfter()`
   in Firestore rules. Request rules prevent changing `patientUid`,
   `caregiverUids`, request definition fields, and creation timestamps.
+  Notification routes ignore browser recipient/content input, re-read trusted
+  Firestore data, verify ownership, and revalidate active relationships.
+
+## Notification protections
+
+- `/api/notifications/request-created` accepts only `requestId`.
+- Firebase Admin verifies the ID token and requires
+  `request.patientUid == authenticated uid`.
+- One persistent `notificationDeliveries/{requestId}` claim prevents duplicate
+  sends, including concurrent calls.
+- One OneSignal API request targets all verified caregiver External IDs.
+- `notificationDeliveries`, `notificationRateLimits`, and
+  `notificationTestRateLimits` are blocked from browsers by Firestore's final
+  default-deny rule.
+- Test notifications accept a Subscription ID only after OneSignal's identity
+  lookup proves it belongs to the authenticated caregiver.
+- Push failure is recorded separately and never updates or deletes the request.
+- Safe failure logs contain request ID, HTTP status, and response category only.
 
 ## Browser controls
 
@@ -52,11 +75,19 @@ rules.
 - strict referrer and browser feature policies;
 - HSTS in production only.
 
-Content Security Policy is intentionally deferred. Current Firebase flows can
-be tested, but OneSignal is explicitly outside this release and its required
-script, worker, frame, and network sources are not yet known or testable. Add a
-report-only policy first when OneSignal work begins, verify both integrations,
-then enforce it.
+Content Security Policy remains deferred. OneSignal loads its official v16 SDK
+and worker from `cdn.onesignal.com` and calls OneSignal APIs. Add and observe a
+production report-only policy before enforcement so Firebase and OneSignal
+origins are not accidentally blocked.
+
+## OneSignal identity limitation
+
+OneSignal Token Identity Verification is currently beta. Official documentation
+lists supported mobile SDKs and says wrapper support is forthcoming; it does
+not list Web SDK v16. This release therefore uses unverified Web External IDs.
+Server notification recipients remain trusted and verified, but a hostile
+browser could attempt to impersonate another External ID at the OneSignal SDK
+layer. Enable Web identity verification when OneSignal officially supports it.
 
 ## Dependency audit
 
@@ -78,7 +109,6 @@ the audit when ESLint and its plugins publish compatible patched dependencies.
 - Run lint, typecheck, unit tests, Playwright tests, and production build.
 - Verify `.env.local` and private key material are not tracked.
 - Deploy Firestore rules and indexes before using real profiles or pairing.
-- Treat API authentication, role checks, request rate limiting, and CORS as not
-  applicable until protected Route Handlers exist. Rate limiting or App Check
-  remains a production hardening step for code guessing and any future request
-  backend.
+- Verify protected Route Handler authentication, ownership, idempotency, and
+  rate limits before release.
+- Firebase App Check remains a production hardening step for browser abuse.

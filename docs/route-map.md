@@ -28,7 +28,7 @@
 
 | Route | Screen | Static behavior |
 | --- | --- | --- |
-| `/caregiver/notifications` | Future notifications notice | No permission or delivery claim |
+| `/caregiver/notifications` | Notification settings | Real permission, subscription, and test-push controls |
 | `/caregiver/dashboard` | Responsive dashboard | Honest empty state; mobile cards and desktop side rail |
 | `/caregiver/pair` | Pair-code entry | Atomically claim a valid patient code |
 | `/caregiver/patients` | Linked people | Real active relationships or empty state |
@@ -41,7 +41,12 @@
 State previews use `?state=loading|empty|error|offline` where applicable.
 Development fixtures are available only in local development with
 `?preview=development`; they are clearly labeled and never appear by default.
-Push notifications remain intentionally unavailable.
+Notification APIs:
+
+- `POST /api/notifications/request-created`: Firebase patient token, trusted
+  request lookup, persistent idempotency, one shared caregiver push.
+- `POST /api/notifications/test`: Firebase caregiver token, current-device
+  subscription ownership check, persistent rate limit.
 
 Every patient route except setup requires a `patient` profile. Every caregiver
 route except login and registration requires a `caregiver` profile.

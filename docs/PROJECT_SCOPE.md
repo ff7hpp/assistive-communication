@@ -4,8 +4,8 @@
 
 The current release implements Firebase client authentication, Firestore
 profiles, family pairing, account switching, and real-time Firestore request
-delivery. Push notifications, OneSignal, Firebase Admin, server APIs, and
-offline delivery remain future work.
+delivery. OneSignal Web Push alerts subscribed caregivers through authenticated
+Firebase Admin routes. Offline delivery queues remain future work.
 
 ## Patient requests
 
@@ -28,6 +28,8 @@ offline delivery remain future work.
 6. Acknowledgement and completion update the shared request document.
 7. A caregiver linked after request creation receives future requests, not old
    requests, unless a later product phase adds history sharing.
+8. After Firestore creation, an authenticated route sends one additional push
+   to all verified caregiver UIDs. Push failure never changes the request.
 
 ## Family relationship
 

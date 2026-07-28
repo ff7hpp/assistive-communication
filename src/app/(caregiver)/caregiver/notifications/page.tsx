@@ -17,17 +17,17 @@ export default function NotificationsPage() {
             <MaterialIcon name="notifications_active" className="text-7xl" />
           </span>
           <div>
-            <h1 className="text-3xl font-bold">ابقَ قريباً من عائلتك</h1>
+            <h1 className="text-3xl font-bold">فعّل تنبيهات وصال</h1>
             <p className="mt-3 text-lg leading-8 text-muted">
-              تنبيهات الطلبات غير متاحة حالياً. ستُضاف في مرحلة لاحقة.
+              اسمح بالتنبيهات حتى يصلك طلب المستخدم حتى عندما لا يكون التطبيق
+              مفتوحًا.
             </p>
           </div>
           <aside className="soft-card w-full p-5 text-right">
             <div className="flex items-start gap-3">
               <MaterialIcon name="info" className="text-3xl text-primary" />
               <p className="leading-7 text-muted">
-                لن يطلب وصال إذن المتصفح، ولن يدّعي وصول تنبيه قبل تشغيل
-                الخدمة الفعلية.
+                سيطلب وصال إذن المتصفح فقط بعد ضغطك على زر تفعيل التنبيهات.
               </p>
             </div>
           </aside>

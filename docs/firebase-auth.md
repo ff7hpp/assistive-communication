@@ -46,7 +46,10 @@ when possible so an orphaned login is not left behind.
 
 Login requires Email/Password credentials and a `users/{uid}` document whose
 role is `caregiver`. The existing settings logout action signs out through
-Firebase Auth.
+Firebase Auth. After session restoration and caregiver profile loading,
+OneSignal receives the Firebase UID as External ID. Logout and account
+switching call `OneSignal.logout()` before Firebase sign-out. Anonymous patients
+never call `OneSignal.login`.
 
 ## Firestore documents
 
@@ -118,6 +121,11 @@ only when every write is permitted.
 The patient creates exactly one request document per submitted request. A newly
 linked caregiver receives future requests but does not automatically gain
 access to older request documents because `caregiverUids` is immutable.
+
+After request creation, the patient calls an authenticated server route with
+only `requestId`. Firebase Admin verifies the ID token, loads the trusted
+request, confirms ownership, revalidates active relationships, and sends one
+OneSignal message to all verified caregiver UIDs.
 
 ## Security rules
 

@@ -191,5 +191,33 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)(
         }),
       );
     });
+
+    it("denies browser access to server-only notification control documents", async () => {
+      const database = patientContext().firestore();
+      const publicDatabase = environment.unauthenticatedContext().firestore();
+      const deliveryReference = doc(
+        database,
+        "notificationDeliveries",
+        "request-1",
+      );
+
+      await assertFails(getDoc(deliveryReference));
+      await assertFails(
+        setDoc(deliveryReference, {
+          requestId: "request-1",
+          patientUid: uid,
+          status: "sent",
+        }),
+      );
+      await assertFails(
+        getDoc(
+          doc(
+            publicDatabase,
+            "notificationRateLimits",
+            `request-${uid}`,
+          ),
+        ),
+      );
+    });
   },
 );

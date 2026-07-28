@@ -8,6 +8,8 @@ const serverEnvironmentNames = [
   "FIREBASE_PROJECT_ID",
   "FIREBASE_CLIENT_EMAIL",
   "FIREBASE_PRIVATE_KEY",
+  "ONESIGNAL_APP_API_KEY",
+  "APP_BASE_URL",
 ];
 const requiredExampleNames = [
   "NEXT_PUBLIC_FIREBASE_API_KEY",
@@ -15,7 +17,12 @@ const requiredExampleNames = [
   "NEXT_PUBLIC_FIREBASE_PROJECT_ID",
   "NEXT_PUBLIC_FIREBASE_APP_ID",
   "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID",
-  ...serverEnvironmentNames,
+  "NEXT_PUBLIC_ONESIGNAL_APP_ID",
+  "FIREBASE_PROJECT_ID",
+  "FIREBASE_CLIENT_EMAIL",
+  "FIREBASE_PRIVATE_KEY",
+  "ONESIGNAL_APP_API_KEY",
+  "APP_BASE_URL",
 ];
 
 function sourceFiles(directory: string): string[] {
@@ -48,12 +55,56 @@ describe("production safety", () => {
     }
   });
 
-  it("does not expose unprotected application Route Handlers", () => {
+  it("exposes only expected authenticated notification Route Handlers", () => {
     const routeHandlers = sourceFiles(sourceRoot).filter((file) =>
       file.endsWith(`${path.sep}route.ts`),
     );
 
-    expect(routeHandlers).toEqual([]);
+    expect(
+      routeHandlers.map((file) => path.relative(sourceRoot, file)).sort(),
+    ).toEqual([
+      path.join(
+        "app",
+        "api",
+        "notifications",
+        "request-created",
+        "route.ts",
+      ),
+      path.join("app", "api", "notifications", "test", "route.ts"),
+    ]);
+    for (const routeHandler of routeHandlers) {
+      expect(readFileSync(routeHandler, "utf8")).toMatch(
+        /handle(?:RequestCreated|Test)Notification/,
+      );
+    }
+  });
+
+  it("keeps OneSignal worker exact and outside root scope", () => {
+    const worker = readFileSync(
+      path.join(
+        repositoryRoot,
+        "public",
+        "push",
+        "onesignal",
+        "OneSignalSDKWorker.js",
+      ),
+      "utf8",
+    );
+
+    expect(worker).toBe(
+      'importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");\n',
+    );
+    expect(
+      readFileSync(
+        path.join(
+          sourceRoot,
+          "features",
+          "notifications",
+          "onesignal-client.ts",
+        ),
+        "utf8",
+      ),
+    ).toContain('"/push/onesignal/"');
   });
 
   it("documents only required production variables with placeholders", () => {

@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   serverTimestamp: { kind: "server-timestamp" },
   setDoc: vi.fn(),
   transactionUpdate: vi.fn(),
+  triggerRequestCreatedNotification: vi.fn(),
 }));
 
 vi.mock("firebase/firestore", () => ({
@@ -81,6 +82,11 @@ vi.mock("@/lib/firebase/client", () => ({
   getFirebaseClientFirestore: () => ({ name: "test-database" }),
 }));
 
+vi.mock("@/lib/notifications/client-delivery", () => ({
+  triggerRequestCreatedNotification:
+    mocks.triggerRequestCreatedNotification,
+}));
+
 describe("request-service", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -96,6 +102,7 @@ describe("request-service", () => {
     });
     mocks.getDocs.mockResolvedValue({ docs: [] });
     mocks.setDoc.mockResolvedValue(undefined);
+    mocks.triggerRequestCreatedNotification.mockResolvedValue(undefined);
   });
 
   it("creates a valid patient request with linked caregiver ids", async () => {
@@ -127,6 +134,29 @@ describe("request-service", () => {
         idempotencyKey: "press-1",
       }),
     );
+    expect(mocks.triggerRequestCreatedNotification).toHaveBeenCalledWith(
+      "generated-1",
+    );
+  });
+
+  it("keeps Firestore request successful when push trigger fails", async () => {
+    mocks.getDocs.mockResolvedValue({
+      docs: [{ data: () => ({ caregiverUid: "caregiver-1" }) }],
+    });
+    mocks.triggerRequestCreatedNotification.mockRejectedValue(
+      new Error("push unavailable"),
+    );
+
+    await expect(
+      createPatientRequest({
+        patientUid: "patient-1",
+        patientDisplayName: "أحمد",
+        buttonId: "help",
+        idempotencyKey: "press-push-failure",
+      }),
+    ).resolves.toEqual({ requestId: "generated-1" });
+
+    expect(mocks.setDoc).toHaveBeenCalledTimes(1);
   });
 
   it("creates one shared request document for four linked caregivers", async () => {

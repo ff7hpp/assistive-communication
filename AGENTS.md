@@ -2,16 +2,15 @@
 
 ## Current release
 
-Production candidate includes Firebase JavaScript Authentication, Firestore
-profiles, and patient-caregiver pairing. Patient setup uses anonymous
-authentication. Caregivers use email/password authentication. Keep request
-delivery and notification behavior unavailable or explicitly marked as
-development preview data.
+Production candidate includes Firebase Authentication, Firestore profiles,
+patient-caregiver pairing, real-time requests, and caregiver OneSignal Web
+Push. Patient setup uses anonymous authentication. Caregivers use
+email/password authentication. Firebase Admin is server-only and limited to
+authenticated notification routes.
 
-Do not add Firebase Admin, API routes, request persistence, OneSignal, push
-notifications, offline queues, service workers, IndexedDB, or billing changes
-without a new explicit phase. Vercel may deploy the verified current feature
-set; never claim missing backends work.
+Do not add offline queues, IndexedDB, billing changes, or unrelated backend
+features without a new explicit phase. Vercel may deploy only the verified
+feature set; never claim missing backends work.
 
 ## Design authority
 

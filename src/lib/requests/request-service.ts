@@ -22,6 +22,7 @@ import {
 import { z } from "zod";
 import { PATIENT_REQUEST_BY_ID, PATIENT_REQUESTS } from "@/constants/patient-requests";
 import { getFirebaseClientFirestore } from "@/lib/firebase/client";
+import { triggerRequestCreatedNotification } from "@/lib/notifications/client-delivery";
 import type {
   ActivityItem,
   CareRequest,
@@ -197,6 +198,10 @@ export async function createPatientRequest(options: {
     completedBy: null,
     completedByName: null,
   });
+
+  void triggerRequestCreatedNotification(requestReference.id).catch(
+    () => undefined,
+  );
 
   return { requestId: requestReference.id };
 }

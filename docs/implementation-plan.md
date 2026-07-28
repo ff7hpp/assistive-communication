@@ -93,3 +93,23 @@ patient-caregiver relationships without implementing request delivery.
 Each slice is covered by unit/component tests. Firestore emulator tests enforce
 ownership, expiry, single use, atomic creation, participant reads, and denied
 public access.
+
+---
+
+# Caregiver Web Push Implementation
+
+## Outcome
+
+Add OneSignal Web Push as an optional caregiver alert channel while preserving
+the shared Firestore request as the source of truth.
+
+## Boundaries
+
+- OneSignal initializes client-side once with a dedicated worker scope.
+- Only caregivers may opt in; patient screens never request permission.
+- Firebase UID is the caregiver OneSignal External ID.
+- Protected Node.js routes verify Firebase ID tokens and trusted Firestore data.
+- Persistent server-only claims prevent duplicate request notifications and
+  rate-limit request/test calls.
+- Push failure never rolls back, updates, or deletes a Firestore request.
+- No offline queue, background request creation, or unrelated PWA work.

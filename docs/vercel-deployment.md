@@ -2,9 +2,9 @@
 
 ## حدود النسخة الحالية
 
-هذا المستودع يحتوي مصادقة Firebase وملفات Firestore وربط العائلة. لا توجد
-Route Handlers، أو Firebase Admin، أو تخزين وإرسال طلبات. لذلك اختبارات API
-والطلبات الحية غير قابلة للتنفيذ في هذه النسخة.
+هذا المستودع يحتوي مصادقة Firebase وملفات Firestore وربط العائلة والطلبات
+الحية وتنبيهات OneSignal. مسارات التنبيه تعمل على Node.js وتستخدم Firebase
+Admin بصورة كسولة وقت الطلب.
 
 مشروع Vercel الموجود باسم `web` مرتبط بمستودع GitHub مختلف هو `ff7hpp/WEB`.
 لا تستخدمه لنشر وصال. أنشئ مشروعاً منفصلاً من
@@ -20,22 +20,24 @@ NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
 NEXT_PUBLIC_FIREBASE_PROJECT_ID
 NEXT_PUBLIC_FIREBASE_APP_ID
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+NEXT_PUBLIC_ONESIGNAL_APP_ID
 ```
 
 هذه القيم عامة بطبيعتها وتُضمّن في حزمة المتصفح. لا تستخدمها لبيانات سرية.
 
-الأسماء التالية محجوزة لخادم Firebase Admin:
+أضف الأسماء التالية إلى Production كمتغيرات Sensitive:
 
 ```text
 FIREBASE_PROJECT_ID
 FIREBASE_CLIENT_EMAIL
 FIREBASE_PRIVATE_KEY
+ONESIGNAL_APP_API_KEY
+APP_BASE_URL
 ```
 
-لا تحتاجها الوظائف الموجودة حالياً لأن هذا المستودع لا يحتوي مستهلكاً لـ
-Firebase Admin. لا تخزن مفتاح خدمة غير مستخدم. عند إضافة خادم موثوق لاحقاً،
-أضفها كمتغيرات Sensitive في Vercel، واستخدم
-`src/lib/env/firebase-admin-env.ts` للتحقق الآمن منها.
+`APP_BASE_URL` هو أصل الإنتاج الكامل مثل `https://wesal.example`، دون مسار.
+لا تضع `ONESIGNAL_APP_API_KEY` أو مفاتيح Firebase Admin في متغير
+`NEXT_PUBLIC_*`.
 
 يمكن لصق `FIREBASE_PRIVATE_KEY` متعدد الأسطر كما هو. إذا حفظته بسطر واحد،
 استبدل فواصل الأسطر بـ `\n` الحرفية؛ وحدة التحقق تعيدها إلى أسطر فعلية.
@@ -47,14 +49,17 @@ Firebase Admin. لا تخزن مفتاح خدمة غير مستخدم. عند إ
 2. استورد `ff7hpp/assistive-communication`، وليس `ff7hpp/WEB`.
 3. اترك Root Directory على `.` لأن `package.json` في جذر المستودع.
 4. تأكد أن Framework Preset هو Next.js.
-5. أضف متغيرات Firebase Web الخمسة إلى Production وPreview.
-6. اضغط Deploy.
-7. افتح Deployment ثم Domains وانسخ نطاق Production النهائي.
+5. أضف متغيرات Firebase Web وOneSignal العامة إلى Production وPreview.
+6. أضف أسرار Firebase Admin وOneSignal و`APP_BASE_URL` إلى Production.
+7. اضغط Deploy.
+8. افتح Deployment ثم Domains وانسخ نطاق Production النهائي.
 
 Vercel ينشئ HTTPS تلقائياً. بعد تغيير أي متغير، افتح Deployments واختر
 Redeploy؛ متغيرات `NEXT_PUBLIC_*` تُضمّن وقت البناء ولا تتغير في نسخة منشورة
-بدون بناء جديد. يفشل بناء الإنتاج عمداً إذا غاب أي متغير عام مطلوب، ويعرض
-أسماء المتغيرات الناقصة فقط دون قيمها.
+بدون بناء جديد. يفشل بناء الإنتاج عمداً إذا غاب إعداد Firebase العام المطلوب،
+ويعرض أسماء المتغيرات الناقصة فقط دون قيمها. غياب
+`NEXT_PUBLIC_ONESIGNAL_APP_ID` لا يكسر البناء، لكنه يعرض حالة تعذر التفعيل
+ويعطل التنبيهات بأمان.
 
 ## إعداد Firebase
 
@@ -84,24 +89,27 @@ Redeploy؛ متغيرات `NEXT_PUBLIC_*` تُضمّن وقت البناء ول�
 6. أنشئ رمزاً من جهاز المستخدم، واربطه من حساب فرد العائلة قبل انتهاء عشر
    دقائق، ثم تحقق من ظهوره في القائمتين.
 7. تأكد أن الرمز المستخدم أو المنتهي لا يعمل، وأن إنشاء رمز جديد يلغي القديم.
-8. افحص Network وConsole: لا رموز Firebase خام، لا مراحل داخلية، لا tokens.
-9. تحقق من الرؤوس:
+8. فعّل تنبيهات مقدم الرعاية، أرسل تنبيهاً تجريبياً، ثم اختبر طلباً حقيقياً
+   والمتصفح في الخلفية.
+9. افحص Network وConsole: لا رموز Firebase خام، لا مراحل داخلية، لا tokens.
+10. تحقق من الرؤوس:
    - `X-Content-Type-Options: nosniff`
    - `X-Frame-Options: DENY`
    - `Referrer-Policy: strict-origin-when-cross-origin`
    - `Permissions-Policy`
    - `Strict-Transport-Security`
-10. اختبر الواجهة على الهاتف والكمبيوتر.
+11. اختبر الواجهة على الهاتف والكمبيوتر.
 
-لا يمكن اختبار توصيل الطلبات الحية لأن خادمه غير موجود في هذا المستودع.
+راجع `docs/onesignal-android-testing.md` لإعداد لوحة OneSignal والاختبار
+الكامل على Android.
 
 ## التراجع والمراقبة
 
 - راقب Vercel Runtime Logs بعد النشر، مع عدم تسجيل tokens أو أسرار.
 - عند خطأ إنتاجي، استخدم Rollback على آخر Deployment مستقر.
 - أعد اختبار المصادقة وقراءة الملفات بعد التراجع.
-- Content Security Policy مؤجل حتى تتوفر تكاملات Firebase وOneSignal الكاملة
-  للاختبار بسياسة Report-Only أولاً.
+- Content Security Policy مؤجل إلى سياسة Report-Only تُختبر مع Firebase
+  وOneSignal قبل فرضها.
 
 ## مصادر رسمية
 

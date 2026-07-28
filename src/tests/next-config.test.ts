@@ -21,10 +21,10 @@ describe("production response headers", () => {
     expect(headers["Content-Security-Policy"]).toBeUndefined();
   });
 
-  it("fails production builds when public Firebase configuration is missing", () => {
+  it("fails production builds when required public configuration is missing", () => {
     expect(() =>
       validateProductionEnvironment("production", {}),
-    ).toThrow("Missing required public Firebase environment variables");
+    ).toThrow("Missing required public environment variables");
     expect(() =>
       validateProductionEnvironment("development", {}),
     ).not.toThrow();

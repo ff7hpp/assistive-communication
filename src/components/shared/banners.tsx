@@ -21,13 +21,13 @@ export function NotificationBanner() {
     <aside className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning/30 bg-warning-container p-4 text-warning">
       <span className="flex items-center gap-3 font-bold">
         <MaterialIcon name="notifications_off" className="text-3xl" />
-        تنبيهات التطبيق غير متاحة حالياً
+        التنبيهات غير مفعّلة
       </span>
       <Link
         href="/caregiver/notifications"
         className="min-h-12 rounded-xl bg-white px-4 py-3 font-bold text-warning"
       >
-        معرفة الحالة
+        تفعيل التنبيهات
       </Link>
     </aside>
   );
