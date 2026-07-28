@@ -47,6 +47,17 @@ describe("OneSignal browser client", () => {
   beforeEach(() => {
     vi.resetModules();
     vi.clearAllMocks();
+    delete (
+      window as Window & {
+        __wesalOneSignalIdentityOperation?: Promise<void>;
+        __wesalOneSignalInitialization?: Promise<unknown>;
+      }
+    ).__wesalOneSignalIdentityOperation;
+    delete (
+      window as Window & {
+        __wesalOneSignalInitialization?: Promise<unknown>;
+      }
+    ).__wesalOneSignalInitialization;
     process.env.NEXT_PUBLIC_ONESIGNAL_APP_ID =
       "00000000-0000-4000-8000-000000000000";
     vi.stubGlobal("Notification", { permission: "granted" });
@@ -58,6 +69,8 @@ describe("OneSignal browser client", () => {
     mocks.user.externalId = undefined;
     mocks.notifications.permissionNative = "granted";
     mocks.pushSubscription.optedIn = true;
+    mocks.pushSubscription.id =
+      "11111111-1111-4111-8111-111111111111";
   });
 
   afterEach(() => {
@@ -83,6 +96,7 @@ describe("OneSignal browser client", () => {
         serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
         serviceWorkerParam: { scope: "/push/onesignal/" },
         autoRegister: false,
+        autoResubscribe: true,
       }),
     );
     expect(mocks.notifications.requestPermission).not.toHaveBeenCalled();
@@ -113,6 +127,11 @@ describe("OneSignal browser client", () => {
   });
 
   it("requests permission only after explicit action", async () => {
+    mocks.notifications.permissionNative = "default";
+    mocks.notifications.requestPermission.mockImplementationOnce(async () => {
+      mocks.notifications.permissionNative = "granted";
+      return true;
+    });
     const {
       initializeOneSignalClient,
       requestOneSignalPermission,
@@ -123,6 +142,45 @@ describe("OneSignal browser client", () => {
 
     await requestOneSignalPermission();
     expect(mocks.notifications.requestPermission).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not request permission again after browser denial", async () => {
+    mocks.notifications.permissionNative = "denied";
+    const { requestOneSignalPermission } = await import(
+      "@/features/notifications/onesignal-client"
+    );
+
+    await requestOneSignalPermission();
+
+    expect(mocks.notifications.requestPermission).not.toHaveBeenCalled();
+    expect(mocks.pushSubscription.optIn).not.toHaveBeenCalled();
+  });
+
+  it("classifies safe initialization failure states", async () => {
+    const { classifyOneSignalInitializationFailure } = await import(
+      "@/features/notifications/onesignal-client"
+    );
+
+    expect(
+      classifyOneSignalInitializationFailure(
+        new Error("OneSignal script failed to load."),
+      ),
+    ).toBe("sdk-unavailable");
+    expect(
+      classifyOneSignalInitializationFailure(
+        new Error("App not configured for web push"),
+      ),
+    ).toBe("app-unconfigured");
+    expect(
+      classifyOneSignalInitializationFailure(
+        new Error("AppID doesn't match existing apps"),
+      ),
+    ).toBe("origin-mismatch");
+    expect(
+      classifyOneSignalInitializationFailure(
+        new Error("Registration of a Service Worker failed."),
+      ),
+    ).toBe("service-worker");
   });
 
   it("logs in restored caregiver, switches identity, then logs out", async () => {
@@ -138,6 +196,17 @@ describe("OneSignal browser client", () => {
     expect(mocks.sdk.login).toHaveBeenNthCalledWith(1, "caregiver-one");
     expect(mocks.sdk.login).toHaveBeenNthCalledWith(2, "caregiver-two");
     expect(mocks.sdk.logout).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not repeat login for the same caregiver identity", async () => {
+    const { syncOneSignalIdentity } = await import(
+      "@/features/notifications/onesignal-client"
+    );
+
+    await syncOneSignalIdentity("caregiver-one");
+    await syncOneSignalIdentity("caregiver-one");
+
+    expect(mocks.sdk.login).toHaveBeenCalledTimes(1);
   });
 
   it("does not login an anonymous patient", async () => {

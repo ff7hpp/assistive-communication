@@ -15,6 +15,7 @@ const requiredExampleNames = [
   "NEXT_PUBLIC_FIREBASE_API_KEY",
   "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
   "NEXT_PUBLIC_FIREBASE_PROJECT_ID",
+  "NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET",
   "NEXT_PUBLIC_FIREBASE_APP_ID",
   "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID",
   "NEXT_PUBLIC_ONESIGNAL_APP_ID",
@@ -120,5 +121,21 @@ describe("production safety", () => {
 
     expect(names).toEqual(requiredExampleNames);
     expect(entries.every((entry) => entry.includes("=<"))).toBe(true);
+  });
+
+  it("excludes environment files and local diagnostics from Vercel uploads", () => {
+    const ignored = readFileSync(
+      path.join(repositoryRoot, ".vercelignore"),
+      "utf8",
+    ).split(/\r?\n/);
+
+    expect(ignored).toEqual(
+      expect.arrayContaining([
+        ".env*",
+        "env.download",
+        ".verify-wesal-config.mjs",
+        "wesal-check-result.txt",
+      ]),
+    );
   });
 });

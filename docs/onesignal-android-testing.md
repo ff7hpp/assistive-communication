@@ -2,8 +2,9 @@
 
 ## 1. Required Vercel environment variables
 
-Set these for Production. Public values may also be set for Preview when using
-a separate OneSignal preview app:
+Set these for Production. Use a separate OneSignal app and App API key for
+localhost. Public values may also be set for Preview only when its exact origin
+has its own OneSignal app:
 
 ```text
 NEXT_PUBLIC_ONESIGNAL_APP_ID
@@ -17,7 +18,8 @@ APP_BASE_URL
 `APP_BASE_URL` must be the canonical HTTPS production origin, for example
 `https://wesal.example`, without a route. Keep Firebase Admin values and
 `ONESIGNAL_APP_API_KEY` Sensitive. Never prefix them with `NEXT_PUBLIC_`.
-Redeploy after changing any variable.
+Redeploy after changing any variable. Never reuse an App ID across different
+origins: OneSignal binds a Web app to its configured origin.
 
 ## 2. Find the OneSignal App API Key
 
@@ -56,8 +58,10 @@ In **Settings > Push & In-App > Web**:
 6. Set registration scope to `/push/onesignal/`.
 7. Save. Do not configure a competing root-scope worker.
 
-Use a separate OneSignal app for localhost. For HTTP localhost testing, enable
-OneSignal's localhost secure-origin option.
+Use a separate OneSignal app for localhost, configure its Site URL as
+`http://localhost:3000`, and enable OneSignal's localhost secure-origin option.
+Keep its values in an ignored development environment file. The production app
+must remain bound to the canonical HTTPS production origin.
 
 ## 5. Android Chrome permission test
 
@@ -128,6 +132,16 @@ authenticated caregiver before sending.
   or MIME type is wrong.
 - **Permission denied:** reset Chrome site permission and Android Chrome
   notification permission.
+- **SDK unavailable / `ERR_BLOCKED_BY_CLIENT`:** disable the browser extension
+  or privacy protection that blocks `cdn.onesignal.com` for this site, then use
+  **إعادة التحقق**. Opening the SDK URL directly does not prove that third-party
+  subresource loading is allowed.
+- **App not configured for web push:** finish Web Push setup for this OneSignal
+  app and its exact Site URL.
+- **App ID does not match existing apps:** the deployed public App ID belongs
+  to another origin or an old deployment; correct the environment and redeploy.
+- **Service worker error:** verify the exact worker URL, JavaScript content
+  type, and configured scope.
 - **State says not subscribed after permission:** verify OneSignal Site URL,
   App ID, HTTPS, worker path, and normal browsing mode.
 - **401 from notification API:** Firebase session/token is missing or invalid.
@@ -149,3 +163,17 @@ forthcoming; Web SDK v16 is not listed. Wesal therefore cannot safely enable it
 in this phase. Server-side recipients are still derived from trusted Firestore,
 but Web External IDs remain unverified at the OneSignal SDK layer. Revisit when
 OneSignal officially supports Web identity-verification tokens.
+
+## Automated verification
+
+Run:
+
+```powershell
+npm run verify:system
+```
+
+The command never prints credentials. It validates the local environment,
+Firebase Admin/Auth/Firestore, OneSignal API authentication and origin,
+service-worker consistency, authenticated API boundaries, lint, TypeScript,
+tests, and the production build. A real browser permission grant, Subscription
+ID, and delivered notification still require the Android procedure above.

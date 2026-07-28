@@ -1,0 +1,8 @@
+.env*
+env.download
+.verify-wesal-config.mjs
+wesal-check-result.txt
+.next
+node_modules
+output
+playwright-report

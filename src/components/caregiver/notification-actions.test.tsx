@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NotificationActions } from "@/components/caregiver/notification-actions";
+import type { OneSignalUiStatus } from "@/features/notifications/onesignal-provider";
 
 const mocks = vi.hoisted(() => ({
   requestPermission: vi.fn(),
@@ -53,12 +54,34 @@ describe("NotificationActions", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("shows denied state and retry action", () => {
+  it("shows denied instructions without requesting permission again", () => {
     mockOneSignal("denied");
     render(<NotificationActions />);
 
     expect(screen.getByText("تم رفض الإذن")).toBeVisible();
-    fireEvent.click(screen.getByRole("button", { name: "إعادة المحاولة" }));
+    expect(
+      screen.getByText(/افتح إعدادات الموقع في Chrome/),
+    ).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "إعادة التحقق" }));
+    expect(mocks.requestPermission).not.toHaveBeenCalled();
+    expect(mocks.retry).toHaveBeenCalledTimes(1);
+  });
+
+  it("explains when client-side blocking prevents SDK loading", () => {
+    mockOneSignal("sdk-unavailable");
+    render(<NotificationActions />);
+
+    expect(screen.getByText("تعذر تحميل خدمة التنبيهات")).toBeVisible();
+    expect(screen.getByText(/أوقف حجب OneSignal/)).toBeVisible();
+  });
+
+  it("offers opt-in completion after permission without a subscription", () => {
+    mockOneSignal("unsubscribed");
+    render(<NotificationActions />);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "إكمال تفعيل التنبيهات" }),
+    );
     expect(mocks.requestPermission).toHaveBeenCalledTimes(1);
   });
 
@@ -104,14 +127,7 @@ describe("NotificationActions", () => {
 });
 
 function mockOneSignal(
-  status:
-    | "denied"
-    | "disabled"
-    | "enabled"
-    | "error"
-    | "loading"
-    | "unconfigured"
-    | "unsupported",
+  status: OneSignalUiStatus,
   subscribed = false,
 ) {
   mocks.useOneSignal.mockReturnValue({

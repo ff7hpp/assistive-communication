@@ -28,8 +28,7 @@ NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
 NEXT_PUBLIC_ONESIGNAL_APP_ID
 ```
 
-`NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` اختياري في هذه المرحلة. لا تضع كلمات
-مرور أو مفاتيح خادم في متغيرات `NEXT_PUBLIC_*`.
+لا تضع كلمات مرور أو مفاتيح خادم في متغيرات `NEXT_PUBLIC_*`.
 
 تحتاج مسارات التنبيه الخادمية إلى `FIREBASE_PROJECT_ID` و
 `FIREBASE_CLIENT_EMAIL` و`FIREBASE_PRIVATE_KEY` و`ONESIGNAL_APP_API_KEY`
@@ -53,9 +52,17 @@ NEXT_PUBLIC_ONESIGNAL_APP_ID
 npm run lint
 npm run typecheck
 npm test
+npm run test:rules
 npm run test:e2e
 npm run build
+npm run verify:system
 ```
+
+`verify:system` فحص محلي شامل يتحقق من بنية المتغيرات دون طباعة قيمها،
+ويختبر Firebase Admin وAuth وFirestore ومصادقة OneSignal وإعداد أصل Web Push
+والعامل والمسارات، ثم يشغّل lint وTypeScript والاختبارات والبناء. يستخدم
+التطوير تطبيق OneSignal منفصلاً مضبوطاً على `http://localhost:3000`؛ لا
+تستخدم App ID الإنتاج على localhost.
 
 ## الهيكل
 

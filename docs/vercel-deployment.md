@@ -6,9 +6,8 @@
 الحية وتنبيهات OneSignal. مسارات التنبيه تعمل على Node.js وتستخدم Firebase
 Admin بصورة كسولة وقت الطلب.
 
-مشروع Vercel الموجود باسم `web` مرتبط بمستودع GitHub مختلف هو `ff7hpp/WEB`.
-لا تستخدمه لنشر وصال. أنشئ مشروعاً منفصلاً من
-`ff7hpp/assistive-communication`.
+مشروع Vercel الصحيح هو `assistive-communication` المرتبط بمستودع
+`ff7hpp/assistive-communication`. تحقق من اسم المشروع والنطاق قبل كل نشر.
 
 ## متغيرات الإنتاج
 
@@ -18,6 +17,7 @@ Admin بصورة كسولة وقت الطلب.
 NEXT_PUBLIC_FIREBASE_API_KEY
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
 NEXT_PUBLIC_FIREBASE_PROJECT_ID
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
 NEXT_PUBLIC_FIREBASE_APP_ID
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
 NEXT_PUBLIC_ONESIGNAL_APP_ID
@@ -49,7 +49,8 @@ APP_BASE_URL
 2. استورد `ff7hpp/assistive-communication`، وليس `ff7hpp/WEB`.
 3. اترك Root Directory على `.` لأن `package.json` في جذر المستودع.
 4. تأكد أن Framework Preset هو Next.js.
-5. أضف متغيرات Firebase Web وOneSignal العامة إلى Production وPreview.
+5. أضف متغيرات Firebase Web العامة إلى Production وPreview. استخدم تطبيق
+   OneSignal منفصلاً لكل أصل Preview؛ لا تنسخ App ID الإنتاج إلى أصل مختلف.
 6. أضف أسرار Firebase Admin وOneSignal و`APP_BASE_URL` إلى Production.
 7. اضغط Deploy.
 8. افتح Deployment ثم Domains وانسخ نطاق Production النهائي.
@@ -102,6 +103,10 @@ Redeploy؛ متغيرات `NEXT_PUBLIC_*` تُضمّن وقت البناء ول�
 
 راجع `docs/onesignal-android-testing.md` لإعداد لوحة OneSignal والاختبار
 الكامل على Android.
+
+قبل النشر وبعده شغّل `npm run verify:system`. ملف `.vercelignore` يستبعد
+ملفات البيئة والآثار المحلية من حزمة النشر. لا تعتبر البناء دليلاً على وصول
+Push؛ يلزم اشتراك متصفح حقيقي ووصول تنبيه موجّه لذلك الجهاز.
 
 ## التراجع والمراقبة
 

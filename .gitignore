@@ -57,3 +57,8 @@ next-env.d.ts
 !.env.example
 
 .env.local
+
+# local verification artifacts
+env.download
+.verify-wesal-config.mjs
+wesal-check-result.txt

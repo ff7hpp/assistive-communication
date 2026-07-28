@@ -6,11 +6,13 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { useAuth } from "@/features/auth/auth-provider";
 import {
+  clearOneSignalIdentity,
   logSafeOneSignalClientError,
   readOneSignalDeviceSnapshot,
   requestOneSignalPermission,
@@ -21,12 +23,16 @@ import {
 } from "@/features/notifications/onesignal-client";
 
 export type OneSignalUiStatus =
+  | "configuration-error"
   | "denied"
   | "disabled"
   | "enabled"
   | "error"
   | "loading"
+  | "sdk-unavailable"
+  | "service-worker-error"
   | "unconfigured"
+  | "unsubscribed"
   | "unsupported";
 
 type OneSignalContextValue = {
@@ -54,7 +60,19 @@ function statusFor(
   if (availability.kind === "unsupported" || availability.kind === "server") {
     return "unsupported";
   }
-  if (availability.kind === "error") return "error";
+  if (availability.kind === "error") {
+    if (
+      availability.reason === "app-unconfigured" ||
+      availability.reason === "origin-mismatch"
+    ) {
+      return "configuration-error";
+    }
+    if (availability.reason === "sdk-unavailable") return "sdk-unavailable";
+    if (availability.reason === "service-worker") {
+      return "service-worker-error";
+    }
+    return "error";
+  }
   if (snapshot.permission === "denied") return "denied";
   if (
     snapshot.permission === "granted" &&
@@ -63,6 +81,7 @@ function statusFor(
   ) {
     return "enabled";
   }
+  if (snapshot.permission === "granted") return "unsubscribed";
   return "disabled";
 }
 
@@ -75,6 +94,7 @@ export function OneSignalProvider({ children }: { children: ReactNode }) {
     useState<OneSignalDeviceSnapshot>(emptySnapshot);
   const [pending, setPending] = useState(false);
   const [loading, setLoading] = useState(true);
+  const hadCaregiverSession = useRef(false);
 
   const refreshFromSdk = useCallback((next: OneSignalAvailability) => {
     setAvailability(next);
@@ -88,17 +108,35 @@ export function OneSignalProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    const caregiverUid =
+      user && !user.isAnonymous && profile?.role === "caregiver"
+        ? user.uid
+        : null;
+    if (!caregiverUid) {
+      let cancelled = false;
+      queueMicrotask(() => {
+        if (cancelled) return;
+        setLoading(false);
+        setAvailability({ kind: "server" });
+        setSnapshot(emptySnapshot);
+      });
+      if (hadCaregiverSession.current) {
+        hadCaregiverSession.current = false;
+        void clearOneSignalIdentity().catch((error) => {
+          logSafeOneSignalClientError("logging out identity", error);
+        });
+      }
+      return () => {
+        cancelled = true;
+      };
+    }
+    hadCaregiverSession.current = true;
+
     let cancelled = false;
     let cleanup = () => {};
 
     async function synchronize() {
       setLoading(true);
-      const caregiverUid =
-        user &&
-        !user.isAnonymous &&
-        profile?.role === "caregiver"
-          ? user.uid
-          : null;
 
       try {
         const next = await syncOneSignalIdentity(caregiverUid);
@@ -127,7 +165,7 @@ export function OneSignalProvider({ children }: { children: ReactNode }) {
       } catch (error) {
         logSafeOneSignalClientError("synchronizing identity", error);
         if (!cancelled) {
-          setAvailability({ kind: "error" });
+          setAvailability({ kind: "error", reason: "initialization" });
         }
       } finally {
         if (!cancelled) {
@@ -150,7 +188,7 @@ export function OneSignalProvider({ children }: { children: ReactNode }) {
       refreshFromSdk(next);
     } catch (error) {
       logSafeOneSignalClientError("requesting permission", error);
-      setAvailability({ kind: "error" });
+      setAvailability({ kind: "error", reason: "initialization" });
     } finally {
       setPending(false);
     }
@@ -161,6 +199,9 @@ export function OneSignalProvider({ children }: { children: ReactNode }) {
     try {
       const next = await retryOneSignalInitialization();
       refreshFromSdk(next);
+    } catch (error) {
+      logSafeOneSignalClientError("retrying initialization", error);
+      setAvailability({ kind: "error", reason: "initialization" });
     } finally {
       setPending(false);
     }

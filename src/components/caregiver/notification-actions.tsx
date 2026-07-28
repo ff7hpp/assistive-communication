@@ -7,12 +7,16 @@ import { useAuth } from "@/features/auth/auth-provider";
 import { useOneSignal } from "@/features/notifications/onesignal-provider";
 
 const statusMessage = {
+  "configuration-error": "إعداد خدمة التنبيهات لا يطابق عنوان الموقع",
   denied: "تم رفض الإذن",
   disabled: "التنبيهات غير مفعّلة",
   enabled: "التنبيهات مفعّلة",
   error: "تعذر تفعيل التنبيهات",
   loading: "جارٍ التحقق من حالة التنبيهات...",
-  unconfigured: "تعذر تفعيل التنبيهات",
+  "sdk-unavailable": "تعذر تحميل خدمة التنبيهات",
+  "service-worker-error": "تعذر تشغيل خدمة التنبيهات في المتصفح",
+  unconfigured: "خدمة التنبيهات غير مهيأة",
+  unsubscribed: "تم منح الإذن لكن الاشتراك لم يكتمل",
   unsupported: "المتصفح لا يدعم التنبيهات",
 } as const;
 
@@ -81,7 +85,21 @@ export function NotificationActions() {
         </p>
       </div>
 
-      {status === "disabled" ? (
+      {status === "denied" ? (
+        <p className="rounded-xl bg-error-container p-4 font-bold text-on-error-container">
+          افتح إعدادات الموقع في Chrome، وغيّر الإشعارات إلى السماح، ثم
+          اضغط إعادة التحقق.
+        </p>
+      ) : null}
+
+      {status === "sdk-unavailable" ? (
+        <p className="rounded-xl bg-error-container p-4 font-bold text-on-error-container">
+          أوقف حجب OneSignal لهذا الموقع في إضافات أو حماية المتصفح، ثم
+          أعد المحاولة.
+        </p>
+      ) : null}
+
+      {status === "disabled" || status === "unsubscribed" ? (
         <button
           type="button"
           disabled={pending}
@@ -89,23 +107,28 @@ export function NotificationActions() {
           className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-bold text-on-primary disabled:cursor-wait disabled:opacity-70"
         >
           <MaterialIcon name="notifications" />
-          {pending ? "جارٍ التفعيل..." : "تفعيل التنبيهات"}
+          {pending
+            ? "جارٍ التفعيل..."
+            : status === "unsubscribed"
+              ? "إكمال تفعيل التنبيهات"
+              : "تفعيل التنبيهات"}
         </button>
       ) : null}
 
       {status === "denied" ||
+      status === "configuration-error" ||
       status === "error" ||
+      status === "sdk-unavailable" ||
+      status === "service-worker-error" ||
       status === "unconfigured" ? (
         <button
           type="button"
           disabled={pending}
-          onClick={() =>
-            void (status === "denied" ? requestPermission() : retry())
-          }
+          onClick={() => void retry()}
           className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-bold text-on-primary disabled:cursor-wait disabled:opacity-70"
         >
           <MaterialIcon name="refresh" />
-          إعادة المحاولة
+          {status === "denied" ? "إعادة التحقق" : "إعادة المحاولة"}
         </button>
       ) : null}
 
